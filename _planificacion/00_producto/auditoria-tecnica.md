@@ -13,6 +13,7 @@
 | N.º | Fecha | Título | Alcance | Archivo |
 | :-- | :---- | :----- | :------ | :------ |
 | 01 | 2026-12-08 | Revisión inicial del código | Código del commit `7817753` (rama `main`) y documentación anterior | [auditoria-01.md](auditorias/auditoria-01.md) |
+| 02 | 2026-12-08 | Revisión de diseño del sitio | Diseño, interacción y jerarquía visual de las cinco páginas (commit `7817753`) | [auditoria-02.md](auditorias/auditoria-02.md) |
 
 ## Hallazgos
 
@@ -28,3 +29,11 @@
 | AUD-01-008 | Baja | Contenido | Marca inconsistente en `<title>` y pie, y «© 2024» | Confirmar con la clienta (Épica 03) | Abierto |
 | AUD-01-009 | Baja | Mantenibilidad | Tokens sin uso y comentario «PROPUESTA» en `tailwind.config.js` | Limpiar sin cambiar el CSS compilado (iteración 01-05) | Abierto |
 | AUD-01-010 | Baja | Despliegue | Configuración de Cloudflare no versionada | Documentarla y versionarla (Épica 02) | Abierto |
+| AUD-02-001 | Media | Navegación | «Explorar catálogo completo» lleva a contacto | Enlazar a `galeria.html` (iteración 04-04) | Abierto |
+| AUD-02-002 | Media | Interacción | 8 botones sin acción en inicio y galería | Convertirlos en enlaces (iteraciones 04-05 y 04-06) | Abierto |
+| AUD-02-003 | Media | Interacción | Leyendas de obras solo visibles al pasar el mouse | Leyendas visibles y obras como enlaces (iteración 04-04) | Abierto |
+| AUD-02-004 | Media | Accesibilidad | Jerarquía de encabezados con saltos | Un `h2` por sección y citas como `blockquote` (iteraciones 04-05 y 04-06) | Abierto |
+| AUD-02-005 | Baja | Legibilidad | 44 rótulos de 9 y 10 px | Mínimo 11 px (iteraciones 04-01 a 04-07) | Abierto |
+| AUD-02-006 | Baja | Diseño | Rótulos sobre los títulos y numeración en el taller | Retirarlos (iteraciones 04-03 a 04-07) | Abierto |
+| AUD-02-007 | Baja | Diseño | Filtros que apagan 15 imágenes y 3 sombras | Tratamiento único sin sombras (iteración 04-01) | Abierto |
+| AUD-02-008 | Baja | Diseño | Composición plana del inicio y portada sin acción | Refinamiento del inicio (iteraciones 04-03 a 04-05) | Abierto |

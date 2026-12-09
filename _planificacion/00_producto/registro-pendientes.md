@@ -4,7 +4,7 @@
 
 - **Última actualización:** 2026-12-08
 - **Iteración activa:** ninguna en curso; la siguiente es 01-01
-- **Próximo hito:** cierre de la Épica 01 (línea base medida y hallazgos técnicos cerrados)
+- **Próximo hito:** cierre de la Épica 01 (línea base medida y hallazgos técnicos cerrados), que habilita la Épica 04
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
 
@@ -24,6 +24,14 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 01-03 | [Metadatos y encabezado de contacto](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-03-metadatos-y-encabezado-contacto.md) | 01 | Pendiente | 01-01 | — |
 | 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | Pendiente | 01-02 | — |
 | 01-05 | [Limpieza de tokens sin uso](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-05-limpieza-de-tokens.md) | 01 | Pendiente | — | — |
+| 04-01 | [Bases del refinamiento visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-01-bases-visuales.md) | 04 | Pendiente | 01-04, 01-05 | — |
+| 04-02 | [Navegación y pie](../10_epicas/epica-04-refinamiento-visual/iteracion-04-02-navegacion-y-pie.md) | 04 | Pendiente | 04-01 | — |
+| 04-03 | [Portada del inicio](../10_epicas/epica-04-refinamiento-visual/iteracion-04-03-portada-inicio.md) | 04 | Pendiente | 04-02 | — |
+| 04-04 | [Inicio · obras de autor y contacto](../10_epicas/epica-04-refinamiento-visual/iteracion-04-04-inicio-obras-y-contacto.md) | 04 | Pendiente | 04-01 | — |
+| 04-05 | [Inicio · taller y clases](../10_epicas/epica-04-refinamiento-visual/iteracion-04-05-inicio-taller-y-clases.md) | 04 | Pendiente | 04-01 | — |
+| 04-06 | [Páginas de galería y taller](../10_epicas/epica-04-refinamiento-visual/iteracion-04-06-galeria-y-taller.md) | 04 | Pendiente | 04-01 | — |
+| 04-07 | [Páginas de clases y contacto](../10_epicas/epica-04-refinamiento-visual/iteracion-04-07-clases-y-contacto.md) | 04 | Pendiente | 04-01, 01-03 | — |
+| 04-08 | [Verificación integral y cierre visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-08-verificacion-visual.md) | 04 | Pendiente | 04-02 a 04-07 | — |
 | 02 | [Migración a Cloudflare Workers y Web Analytics](../10_epicas/epica-02-migracion-a-workers/definicion-epica-02.md) (iteraciones por escribir) | 02 | Pendiente | Épica 01 | — |
 | 03 | [Contenido real de la clienta](../10_epicas/epica-03-contenido-real/definicion-epica-03.md) (iteraciones por escribir) | 03 | Pendiente | Datos de la clienta | — |
 
@@ -49,6 +57,11 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Dimensiones explícitas en las 18 imágenes (AUD-01-004) | Mejora | — | 01-04 | Pendiente |
 | Media | Licencias documentadas de las imágenes en uso (AUD-01-003) | Técnico | — | 01-04 | Pendiente |
 | Media | Enlaces reales de Instagram, Pinterest, términos y usuario de contacto (AUD-01-002) | Corrección | — | Épica 03 | Bloqueada |
+| Media | Refinamiento visual de las cinco páginas (RDA-009) | Mejora | — | 04-01 a 04-08 | Pendiente |
+| Media | «Explorar Catálogo Completo» enlazado a la galería (AUD-02-001) | Corrección | — | 04-04 | Pendiente |
+| Media | Botones sin acción convertidos en enlaces (AUD-02-002) | Corrección | — | 04-05, 04-06 | Pendiente |
+| Media | Leyendas de obras visibles sin pasar el mouse (AUD-02-003) | Corrección | — | 04-04 | Pendiente |
+| Media | Jerarquía de encabezados sin saltos (AUD-02-004) | Corrección | — | 04-05, 04-06 | Pendiente |
 | Media | Migrar el sitio a Cloudflare Workers con la configuración versionada (AUD-01-010) | Técnico | — | Épica 02 | Pendiente |
 | Media | Activar Cloudflare Web Analytics | Funcionalidad | — | Épica 02 | Pendiente |
 | Media | Fotografías propias de la clienta en `static/img/` | Mejora | — | Épica 03 | Bloqueada |
@@ -105,3 +118,4 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | Fecha | Cambio |
 | :---- | :----- |
 | 2026-12-08 | Creación de la documentación del proyecto: nivel pequeño, 3 épicas y 5 iteraciones previstas; Épica 00 (línea base) y [Auditoría 01](auditorias/auditoria-01.md) sobre el commit `7817753`. Los commits pasan del formato `Fase N - …` a `Épica N - Iteración NN-NN: …`. |
+| 2026-12-08 | Épica 04 · Refinamiento visual creada con 8 iteraciones, tras aprobar la vista previa del inicio ([RDA-009](decisiones.md)); [Auditoría 02](auditorias/auditoria-02.md) de diseño con 8 hallazgos. |

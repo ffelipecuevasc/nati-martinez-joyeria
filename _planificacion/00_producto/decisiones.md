@@ -12,6 +12,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 | RDA-006 | Tipografía: se mantienen Playfair Display, Cinzel y Montserrat | Aceptada |
 | RDA-007 | Favicon con la paleta v2 | Aceptada |
 | RDA-008 | Playwright MCP con uso restringido para el agente | Propuesta |
+| RDA-009 | Refinamiento visual del sitio sin cambiar estructura, paleta ni tipografía | Aceptada |
 
 ---
 
@@ -108,3 +109,23 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Decisión:** servidor `playwright` declarado en `.mcp.json` del proyecto (lo aprueba el desarrollador la primera vez que Claude Code lo detecta), con la versión de `@playwright/mcp` fijada, perfil aislado en memoria (`--isolated`) y `--allowed-origins` restringido al servidor local, al dominio de producción y a los orígenes que el sitio necesita para verse completo (Google Fonts y las imágenes remotas). En `.claude/settings.json`: prohibidas `browser_evaluate`, `browser_run_code`, `browser_file_upload` y `browser_install`; permitidas sin consulta las de observación (navegar, snapshot, captura, tamaño de ventana, consola, peticiones de red, espera y cierre); las que interactúan con la página quedan con confirmación. Se implementa en la iteración 01-01.
 **Alternativas consideradas:** no usarlo y que el desarrollador haga toda la revisión visual a mano (más lento); permitir todas sus herramientas (riesgo de ejecución de código y de fuga de archivos).
 **Consecuencias:** el filtro de orígenes de Playwright no es una frontera de seguridad ni bloquea redirecciones: la protección real son los permisos de Claude Code y la regla de `AGENTS.md`. En Windows, `npx` se invoca a través de `cmd /c` en `.mcp.json`. Las reglas de permisos ya están en `.claude/settings.json`; mientras el servidor no esté configurado, no tienen efecto.
+
+---
+
+## RDA-009 · Refinamiento visual del sitio sin cambiar estructura, paleta ni tipografía
+
+- **Fecha:** 2026-12-08
+- **Estado:** Aceptada
+
+**Contexto:** el desarrollador pidió un mejoramiento visual notorio y más elegante en todo el sitio, manteniendo la estructura de páginas y secciones, la paleta v2 (RDA-005) y la tipografía (RDA-006). La Auditoría 02 identificó fallas de interacción y una composición plana. Una vista previa de la página de inicio propuesta fue aprobada por el desarrollador el 2026-12-08, junto con sus textos nuevos y el alcance a las cinco páginas.
+**Decisión:** refinamiento, no rediseño. Se aplica en la Épica 04 con estas reglas:
+1. Sin rótulos sobre los títulos (eyebrows) ni numeración decorativa; en clases, el nivel pasa debajo del título como dato.
+2. Títulos de sección alineados a la izquierda (salvo el contacto), con una escala tipográfica más marcada y espacios entre secciones que varían; rótulos de 11 px como mínimo.
+3. Títulos de obras, niveles y secciones en Playfair Display itálica; Cinzel solo para rótulos, navegación y botones; Montserrat para el texto.
+4. Leyendas de las obras siempre visibles; todo elemento que parece enlace es un enlace con destino real.
+5. Navegación transparente sobre la portada del inicio, que se vuelve sólida con un filete al bajar; filete corto como indicador de página activa.
+6. Enlaces de texto con un filete que se dibuja al pasar el mouse; las fotografías aparecen con un único revelado al hacer scroll; un tratamiento de color único y sutil para las fotos, sin `mix-blend-luminosity` ni sombras.
+7. Superficies del navegador con la paleta: selección de texto, cursor de texto, barra de desplazamiento y anillo de foco.
+8. Textos nuevos aprobados: «Ver la colección», «Clases de orfebrería», «Reparaciones» y «Consultar».
+**Alternativas consideradas:** un rediseño con un mundo visual nuevo, descartado porque el desarrollador pidió conservar estructura, paleta y tipografía; pulir solo el inicio, descartado: el alcance son las cinco páginas.
+**Consecuencias:** `DESIGN.md` debe actualizarse con los componentes y reglas nuevas: cada iteración de la Épica 04 registra su propuesta en `propuestas-documentos-protegidos.md` y el desarrollador las aplica al cerrar la épica. Los controles del sitio (enlaces de texto, botones e íconos) pasan a tener un área táctil de 44 px como mínimo.
