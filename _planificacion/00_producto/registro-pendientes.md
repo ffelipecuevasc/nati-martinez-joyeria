@@ -1,0 +1,107 @@
+# Registro de pendientes
+
+**Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
+
+- **Última actualización:** 2026-12-08
+- **Iteración activa:** ninguna en curso; la siguiente es 01-01
+- **Próximo hito:** cierre de la Épica 01 (línea base medida y hallazgos técnicos cerrados)
+- **Entrega comprometida:** sin fecha comprometida
+- **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
+
+> Cada campo del encabezado ocupa una sola línea. El detalle va en las bitácoras y el historial, no aquí.
+
+---
+
+## 1. Estado de épicas e iteraciones
+
+Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-archivo.md` y la épica queda resumida en la sección 2.
+
+| Iteración | Nombre | Épica | Estado | Depende de | Bitácoras |
+| :-------- | :----- | :---- | :----- | :--------- | :-------- |
+| 00 | [Línea base](../10_epicas/epica-00-linea-base/definicion-epica-00.md) | 00 | Terminada | — | — |
+| 01-01 | [Playwright MCP con uso restringido](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-01-playwright-mcp.md) | 01 | Pendiente | — | — |
+| 01-02 | [Línea base de producción](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-02-linea-base-produccion.md) | 01 | Pendiente | 01-01 | — |
+| 01-03 | [Metadatos y encabezado de contacto](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-03-metadatos-y-encabezado-contacto.md) | 01 | Pendiente | 01-01 | — |
+| 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | Pendiente | 01-02 | — |
+| 01-05 | [Limpieza de tokens sin uso](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-05-limpieza-de-tokens.md) | 01 | Pendiente | — | — |
+| 02 | [Migración a Cloudflare Workers y Web Analytics](../10_epicas/epica-02-migracion-a-workers/definicion-epica-02.md) (iteraciones por escribir) | 02 | Pendiente | Épica 01 | — |
+| 03 | [Contenido real de la clienta](../10_epicas/epica-03-contenido-real/definicion-epica-03.md) (iteraciones por escribir) | 03 | Pendiente | Datos de la clienta | — |
+
+## 2. Épicas cerradas
+
+Una fila por épica cerrada, con enlace a su bitácora de cierre.
+
+| Épica | Nombre | Cerrada | Bitácora de cierre |
+| :---- | :----- | :------ | :----------------- |
+| — | — | — | — |
+
+## 3. Backlog
+
+Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignado a una iteración muestra su número; al cerrar la iteración se actualizan su fila y las de este backlog. Los terminados se quedan al final hasta que su épica se cierra; entonces pasan a `registro-archivo.md`.
+
+| Prioridad | Elemento | Tipo | Especificación | Iteración | Estado |
+| :-------- | :------- | :--- | :------------- | :-------- | :----- |
+| Alta | Reemplazar el WhatsApp de relleno de contacto por el número real, o retirarlo (AUD-01-001) | Corrección | — | — | Bloqueada |
+| Alta | Configurar Playwright MCP con uso restringido (RDA-008) | Técnico | — | 01-01 | Pendiente |
+| Alta | Medir la línea base de producción | Técnico | — | 01-02 | Pendiente |
+| Media | Metadatos (`meta description`, Open Graph, canonical) en las cinco páginas (AUD-01-005) | Mejora | — | 01-03 | Pendiente |
+| Media | `<h1>` en `contacto.html` (AUD-01-006) | Corrección | — | 01-03 | Pendiente |
+| Media | Dimensiones explícitas en las 18 imágenes (AUD-01-004) | Mejora | — | 01-04 | Pendiente |
+| Media | Licencias documentadas de las imágenes en uso (AUD-01-003) | Técnico | — | 01-04 | Pendiente |
+| Media | Enlaces reales de Instagram, Pinterest, términos y usuario de contacto (AUD-01-002) | Corrección | — | Épica 03 | Bloqueada |
+| Media | Migrar el sitio a Cloudflare Workers con la configuración versionada (AUD-01-010) | Técnico | — | Épica 02 | Pendiente |
+| Media | Activar Cloudflare Web Analytics | Funcionalidad | — | Épica 02 | Pendiente |
+| Media | Fotografías propias de la clienta en `static/img/` | Mejora | — | Épica 03 | Bloqueada |
+| Baja | Atributo `loading` en las 4 imágenes que no lo tienen (AUD-01-007) | Mejora | — | 01-04 | Pendiente |
+| Baja | Retirar `font-script`, `font-nav` y el comentario «PROPUESTA» de `tailwind.config.js` (AUD-01-009) | Técnico | — | 01-05 | Pendiente |
+| Baja | Marca unificada en `<title>` y pie, y año del pie (AUD-01-008) | Corrección | — | Épica 03 | Bloqueada |
+
+## 4. Datos pendientes del cliente
+
+Mientras falten, se usa `PENDIENTE_CLIENTE` donde corresponda. Una regla de negocio sin confirmar vive aquí como «Regla de negocio candidata: …» hasta que el desarrollador la incorpore a `reglas-de-negocio.md`; ninguna regla sin confirmar entra a ese archivo.
+
+| Dato | Hallazgo | Necesario para | Estado |
+| :--- | :------- | :------------- | :----- |
+| Número de WhatsApp | AUD-01-001 | Corrección fuera de iteración | Pendiente |
+| URL de Instagram y Pinterest, y usuario de contacto (`@nataliamartinez.cl`) | AUD-01-002 | Épica 03 (03-01) | Pendiente |
+| Si existe una página de términos y su texto | AUD-01-002 | Épica 03 (03-04) | Pendiente |
+| Confirmación del correo `hola@nataliamartinez.cl` | — | Épica 03 (03-01) | Pendiente |
+| Nombre de la marca: «Orfebrería Sustentable» o «Joyería Sustentable» (`DESIGN.md`, sección 10) | AUD-01-008 | Épica 03 (03-02) | Pendiente |
+| Si «Brazalete / Bronce Texturizado» de la galería es una pieza del portafolio, como está hoy | — | Épica 03 (03-02) | Pendiente |
+| Fotografías reales del hero, el taller, la galería y las clases | AUD-01-003 | Épica 03 (03-03) | Pendiente |
+| Aprobación de las descripciones de página y del `<h1>` de contacto | AUD-01-005, AUD-01-006 | 01-03 | Pendiente |
+| Situación y condiciones de uso del público, e indicadores de éxito (`producto.md`) | — | Revisión de `producto.md` | Pendiente |
+
+## 5. Decisiones por tomar
+
+Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten, se usa `PENDIENTE_DESARROLLADOR`.
+
+| Tema | RDA o hallazgo | Responsable |
+| :--- | :------------- | :---------- |
+| Dominio de producción (`AGENTS.md`, `README.md`, iteraciones 01-01 a 01-03) | RDA-003 | Desarrollador |
+| Si Cloudflare Pages ejecuta un comando de compilación o publica el repositorio tal cual | RDA-003, AUD-01-010 | Desarrollador |
+| Ventana visible o modo sin ventana para el navegador de Playwright MCP | RDA-008 | Desarrollador |
+| Imagen para `og:image` | AUD-01-005 | Desarrollador |
+| Qué hacer con las 2 imágenes de `lh3.googleusercontent.com` | AUD-01-003 | Desarrollador |
+| Formatos y optimización de las fotografías reales (`DESIGN.md`, sección 7) | — | Desarrollador |
+| Razones originales para no usar un framework ni subir a Tailwind 4 | RDA-002 | Desarrollador |
+| Licencia del código y reserva de marca (`README.md`, sección 8) | — | Desarrollador |
+| Propuesta o brief de la clienta como documento base (`producto.md`) | — | Desarrollador |
+| Fecha del hito de migración a Workers (`producto.md`, sección 7) | — | Desarrollador |
+
+## 6. Propuestas fuera de alcance
+
+Ideas detectadas durante el trabajo que no forman parte de lo comprometido, incluidos los documentos nuevos que un agente crea necesarios (nunca se crean sin aprobación). Se anotan aquí y las decide el desarrollador. Si se aprueba una, pasa al backlog con una fila de historial.
+
+| Propuesta | Origen | Fecha |
+| :-------- | :----- | :---- |
+| `sitemap.xml` y `robots.txt` | Auditoría 01 | 2026-12-08 |
+| Verificación automatizada mínima (formateador o validador de HTML) en `package.json` | Auditoría 01 | 2026-12-08 |
+
+## 7. Historial
+
+Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el detalle. Nada se borra: si un cambio queda sin efecto, se agrega una fila que lo dice. Cuando el historial pasa de 50 filas, las más antiguas se mueven a `registro-archivo.md`.
+
+| Fecha | Cambio |
+| :---- | :----- |
+| 2026-12-08 | Creación de la documentación del proyecto: nivel pequeño, 3 épicas y 5 iteraciones previstas; Épica 00 (línea base) y [Auditoría 01](auditorias/auditoria-01.md) sobre el commit `7817753`. Los commits pasan del formato `Fase N - …` a `Épica N - Iteración NN-NN: …`. |

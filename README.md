@@ -1,35 +1,78 @@
-# Natalia Martínez - Orfebrería Sustentable
+# Natalia Martínez · Joyería Sustentable
 
-Un proyecto web estático diseñado para exhibir el portafolio, la filosofía y los servicios de clases de la orfebre Natalia Martínez. La interfaz ha sido construida con un enfoque minimalista y de alta gama, respetando la esencia orgánica y sustentable de sus piezas de joyería.
+Sitio web estático de la orfebre chilena Natalia Martínez: su portafolio de joyería sustentable, la filosofía de su taller y sus clases, con una interfaz minimalista de alta gama en modo claro y oscuro.
 
-## Stack Tecnológico
+🔹 **Sitio:** PENDIENTE_DESARROLLADOR
+🔹 **Repositorio:** https://github.com/ffelipecuevasc/nati-martinez-joyeria
+🔹 **Desarrollo:** Felipe Cuevas (https://github.com/ffelipecuevasc)
 
-El proyecto está desarrollado bajo una arquitectura web estática moderna, priorizando el rendimiento, el diseño fluido y la mantenibilidad a largo plazo:
+---
 
-- HTML5: Estructura semántica y accesible.
-- Tailwind CSS v3.4 (+ PostCSS y Autoprefixer): Framework de estilos para la construcción de una interfaz a medida, integrando una paleta de colores estricta y tipografía premium.
-- JavaScript (Vanilla, ES Modules): Lógica de micro-interacciones y manejo del estado de la interfaz, con un punto de entrada único (`static/js/index.js`).
-- View Transitions API: Implementación nativa para un cambio de tema (Light/Dark) inmersivo y geométrico.
-- Node.js & pnpm 11.5: Gestión de paquetes y compilación/minificación de los estilos de Tailwind (el proyecto exige pnpm; no usar npm ni yarn).
+## 1. De qué trata el proyecto
 
-## Características del Proyecto
+Natalia Martínez crea joyas de autor con un enfoque sustentable y enseña el oficio. El sitio le da una vitrina propia para mostrar sus obras, contar cómo trabaja y presentar sus clases a quienes quieren aprender orfebrería, con una estética que respeta el carácter orgánico y artesanal de sus piezas.
 
-- Diseño completamente responsivo adaptado a dispositivos móviles, tablets y pantallas de escritorio.
-- Sistema tipográfico que combina fuentes Serif (Playfair Display en itálica para títulos, Cinzel para rótulos) con una Sans-serif limpia (Montserrat) para el texto corrido.
-- Paleta de colores dinámica gestionada mediante variables CSS nativas (RGB) para soportar opacidades en el modo claro y oscuro de Tailwind.
-- Estructura de navegación moderna con transiciones fluidas y animaciones de entrada controladas.
+El sitio tiene cinco páginas:
 
-## Configuración y Desarrollo Local
+- **Inicio:** presentación de la orfebre con un tríptico fotográfico (creación, reparación y clases), obras destacadas y acceso a las clases.
+- **Galería:** las obras de autor, con una barra de progreso de lectura.
+- **El Taller:** la filosofía de trabajo, los ciclos sustentables y la enseñanza.
+- **Clases:** los programas de aprendizaje, por nivel.
+- **Contacto:** correo, WhatsApp y redes sociales.
 
-Para trabajar en este proyecto y compilar los estilos de Tailwind localmente:
+## 2. Tecnologías y para qué sirve cada una
 
-1. Clonar este repositorio en tu máquina local.
-2. Abrir la terminal en el directorio del proyecto y ejecutar `pnpm install` para instalar las dependencias.
-3. Compilar los estilos: `pnpm run dev` (Tailwind en modo watch) o `pnpm run build` (compila y minifica). La entrada es `./static/css/input/styles.css` y la salida `./static/css/output/tailwind.css`, que se versiona porque GitHub Pages la sirve tal cual.
-4. Servir el sitio por HTTP (Live Server de WebStorm o `python -m http.server`). Abrir los `.html` con `file://` bloquea los ES Modules y el contenido animado queda invisible.
+🔸 **HTML5 semántico:** la estructura de cada página, pensada para lectores de pantalla y buscadores.
+🔸 **Tailwind CSS 3.4, con PostCSS y Autoprefixer:** los estilos de la interfaz, a partir de un sistema de tokens de color y tipografía documentado en `DESIGN.md`.
+🔸 **JavaScript (ES Modules, sin frameworks):** las microinteracciones (cambio de tema, menú móvil, revelado al hacer scroll, progreso de la galería), cada una en su propio módulo.
+🔸 **View Transitions API:** la transición del cambio entre modo claro y oscuro, en los navegadores que la soportan.
+🔸 **Node.js y pnpm:** compilar y minificar los estilos de Tailwind.
+🔸 **Cloudflare:** el hosting del sitio publicado.
 
-El sistema de diseño (tokens, paleta, componentes, accesibilidad) está documentado en `DESIGN.md`, y las reglas de trabajo en `AGENTS.md`.
+## 3. Cómo está construido
 
-## Autor
+Es un sitio estático: cada página es un archivo HTML independiente que el navegador recibe tal cual, sin servidor de aplicación ni base de datos. Los estilos se escriben como utilidades de Tailwind en el HTML y como componentes propios en una hoja de entrada; Tailwind los compila en una sola hoja minificada, que se versiona junto al código.
 
-Diseñado y desarrollado por Felipe Cuevas.
+Los colores se organizan en tres capas: una paleta cruda, unos roles semánticos (fondo, texto, título, acento, ornamento) que cambian según el modo claro u oscuro, y los componentes que consumen esos roles. Así, cambiar de tema es alternar una sola clase en la página.
+
+Todas las páginas comparten un único punto de entrada de JavaScript, que arranca cada módulo solo si su parte de la página existe. Sin JavaScript, el contenido sigue visible.
+
+## 4. Organización del repositorio
+
+```text
+/
+├── index.html · galeria.html · taller.html · clases.html · contacto.html   Las cinco páginas
+├── tailwind.config.js · postcss.config.js                                  Configuración de los estilos
+├── package.json · pnpm-lock.yaml                                           Dependencias de desarrollo
+├── static/
+│   ├── css/input/styles.css       Tokens y componentes propios (fuente)
+│   ├── css/output/tailwind.css    Hoja compilada que se publica
+│   ├── img/                       Imágenes y favicon
+│   └── js/
+│       ├── index.js               Punto de entrada único
+│       ├── modules/               Un módulo por funcionalidad (tema, revelado, galería, contacto, menú)
+│       └── utils/                 Utilidades compartidas
+├── AGENTS.md · DESIGN.md · README.md
+├── .claude/                       Permisos y protecciones para Claude Code
+└── _planificacion/                Producto, backlog, decisiones, auditorías, épicas e iteraciones
+```
+
+## 5. Qué necesitas para trabajar con el proyecto
+
+Node.js y pnpm para compilar los estilos, y un servidor HTTP local para ver el sitio (abrir los archivos directamente en el navegador bloquea los módulos de JavaScript). Los comandos de desarrollo y compilación están en `AGENTS.md`.
+
+## 6. Cómo se publica
+
+Cloudflare sirve el repositorio como sitio estático: entrega las páginas, la hoja de estilos compilada y los módulos de JavaScript tal como están en el repositorio, con rutas relativas entre ellos.
+
+## 7. Metodología de trabajo
+
+El desarrollo se organiza en épicas e iteraciones documentadas en `_planificacion/`, a partir de un backlog priorizado. Cada iteración deja una bitácora con lo que se hizo, cómo se verificó y qué se aprendió, y las decisiones técnicas se registran como RDA (Registro de Decisión Arquitectónica). El detalle está en `_planificacion/README.md`.
+
+Los agentes de IA que colaboran en el proyecto siguen las reglas de `AGENTS.md`. Los commits, pushes y merges los hace exclusivamente el desarrollador.
+
+## 8. Autoría y licencia
+
+Desarrollado por **Felipe Cuevas (https://github.com/ffelipecuevasc)** para **Natalia Martínez (orfebre)**.
+
+Licencia y reserva de marca: PENDIENTE_DESARROLLADOR.

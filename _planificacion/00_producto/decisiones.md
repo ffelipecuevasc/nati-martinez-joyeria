@@ -1,0 +1,110 @@
+# Registro de Decisiones Arquitectónicas (RDA)
+
+Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/README.md` (sección 5.3) y plantilla en `_planificacion/plantillas/rda.md`.
+
+| RDA | Título | Estado |
+| :-- | :----- | :----- |
+| RDA-001 | Nivel de proceso | Aceptada |
+| RDA-002 | Stack: HTML, Tailwind CSS 3.4 y JavaScript sin frameworks | Aceptada |
+| RDA-003 | Hosting en Cloudflare Pages con el CSS compilado versionado | Aceptada |
+| RDA-004 | Configuración de Tailwind en ESM con alias de compatibilidad | Aceptada |
+| RDA-005 | Paleta v2, roles semánticos y filetes centralizados | Aceptada |
+| RDA-006 | Tipografía: se mantienen Playfair Display, Cinzel y Montserrat | Aceptada |
+| RDA-007 | Favicon con la paleta v2 | Aceptada |
+| RDA-008 | Playwright MCP con uso restringido para el agente | Propuesta |
+
+---
+
+## RDA-001 · Nivel de proceso
+
+- **Fecha:** 2026-12-08
+- **Estado:** Aceptada
+
+**Contexto:** el proceso de trabajo (especificaciones, contrato de la API, auditorías, plan técnico) se ajusta a la complejidad del proyecto para no crear documentos que no aportan.
+**Decisión:** nivel **pequeño**. Factores: alcance bajo (cinco páginas de contenido), sin integraciones externas propias (solo Google Fonts e imágenes remotas), sin persistencia ni base de datos, sin autenticación, sin datos sensibles (solo el correo y el WhatsApp públicos de la clienta), arquitectura estática, riesgo técnico bajo (stack con que se construyó el sitio), despliegue en hosting estático y mantenimiento medio (evoluciona por etapas: migración a Workers, analítica, contenido real). Componentes activos: `AGENTS.md`, `DESIGN.md` **completo** (por decisión del desarrollador, en vez de la versión breve del nivel), `README.md`, `.claude/` con sus hooks y comandos, `producto.md` breve, backlog en `registro-pendientes.md`, RDA, auditorías (el proyecto ya tenía código: Épica 00 y Auditoría 01) y línea base de producción (el sitio ya está publicado).
+**Alternativas consideradas:** nivel mediano. No se justifica: solo el mantenimiento está en «medio», y la migración a Workers sigue sirviendo archivos estáticos.
+**Consecuencias:** quedan fuera a propósito las especificaciones (`20_especificaciones/`), `reglas-de-negocio.md`, el contrato OpenAPI y el plan técnico obligatorio en las iteraciones. El nivel se revisa si aparece un factor que lo decidió: formularios con datos personales, reservas o pagos, una integración nueva o más personas en el proyecto.
+
+---
+
+## RDA-002 · Stack: HTML, Tailwind CSS 3.4 y JavaScript sin frameworks
+
+- **Fecha:** 2026-12-08
+- **Estado:** Aceptada
+
+**Contexto:** decisión previa a la adopción de esta documentación, deducida de `package.json`, `pnpm-lock.yaml`, `tailwind.config.js` y la estructura de `static/js/`.
+**Decisión:** HTML5 semántico, Tailwind CSS 3.4 (3.4.19 en el archivo de bloqueo) con PostCSS y Autoprefixer, JavaScript vanilla con ES Modules y un punto de entrada único (`static/js/index.js`), sin frameworks ni bundler. Node.js con pnpm 11.5, exigido por `devEngines`. No se actualiza a Tailwind 4.
+**Alternativas consideradas:** Astro con Tailwind y PNPM (la recomendación por defecto para frontend): no se evaluó, porque el sitio ya estaba construido. Las razones originales para no usar un framework ni subir a Tailwind 4 no quedaron escritas: PENDIENTE_DESARROLLADOR.
+**Consecuencias:** las reglas comunes de cada página (head, nav y pie) se repiten en los cinco HTML, así que una página nueva o un cambio del nav se replica a mano en todas. `.claude/` se adaptó a mano desde el fragmento de Astro, porque la skill no trae uno para HTML sin framework.
+
+---
+
+## RDA-003 · Hosting en Cloudflare Pages con el CSS compilado versionado
+
+- **Fecha:** 2026-12-08
+- **Estado:** Aceptada
+
+**Contexto:** el sitio está publicado en Cloudflare Pages, según confirmó el desarrollador. La documentación anterior nombraba GitHub Pages y una futura migración a Netlify; ninguna de las dos está vigente.
+**Decisión:** Cloudflare Pages como hosting de producción. El CSS compilado (`static/css/output/tailwind.css`) se versiona en el repositorio y se publica tal cual. Rutas relativas en todo el sitio.
+**Alternativas consideradas:** GitHub Pages y Netlify, descartadas por el desarrollador.
+**Consecuencias:** el agente nunca despliega ni ejecuta `wrangler`. Queda por confirmar si el proyecto de Cloudflare Pages ejecuta un comando de compilación o publica el repositorio sin compilar, y cuál es el dominio de producción: PENDIENTE_DESARROLLADOR. La migración a Cloudflare Workers con Web Analytics se trabaja en la Épica 02 y se registrará como una RDA nueva que reemplace a esta.
+
+---
+
+## RDA-004 · Configuración de Tailwind en ESM con alias de compatibilidad
+
+- **Fecha:** 2026-12-08
+- **Estado:** Aceptada
+
+**Contexto:** decisión previa, documentada en el `DESIGN.md` anterior. La configuración sugerida originalmente usaba `module.exports`, globs de Next.js y fuentes comerciales, y eliminaba los alias de color y tipografía en uso.
+**Decisión:** `tailwind.config.js` y `postcss.config.js` con `export default`; `content: ["./*.html", "./static/**/*.js"]`; se conservan los alias `primary`, `secondary` y `body` (fuentes) y los roles `background`, `main`, `title`, `secondary`, `accent`, más `ornament`; en las pilas de fuentes solo van fuentes que se pueden cargar.
+**Alternativas consideradas:** la configuración sugerida tal cual. Se descartó porque, con `"type": "module"`, `module.exports` no carga y Tailwind compila sin utilidades; los globs de Next.js no escanean nada; quitar los alias rompía unos 300 usos en el HTML, y las fuentes comerciales nunca resuelven en el navegador.
+**Consecuencias:** la configuración nueva generó el mismo conjunto de 462 selectores que la anterior. Quedan tokens sin uso (`font-script`, `font-nav`, `brand.light` fuera del favicon) y un comentario «PROPUESTA» sobre `brand.deep`, ya aceptado (RDA-005); su limpieza está en el backlog.
+
+---
+
+## RDA-005 · Paleta v2, roles semánticos y filetes centralizados
+
+- **Fecha:** 2026-12-08
+- **Estado:** Aceptada
+
+**Contexto:** decisiones previas (D-1, D-2, D-5 y D-6 del `DESIGN.md` anterior). El fondo claro blanco lo pidió la clienta por correo el 2026-09-20 («más blanco»).
+**Decisión:** acento `brand.deep` `#7d6340` en claro (5,63:1 sobre blanco) y `brand.base` `#b69a74` en oscuro (6,10:1); `brand.base` también como `ornament`. Títulos en `content.*.primary` (`#202020` en claro, `#f5f5f5` en oscuro). Fondo oscuro `surface.dark` `#202020`; fondo claro `surface.light` `#ffffff`, sin aclarar el modo oscuro. Opacidad de los filetes centralizada en las variables `--hairline-*`, calibradas para igualar el contraste de los filetes anteriores.
+**Alternativas consideradas:** los valores anteriores (fondo claro `#F5F1E8`, acento `#A76545`, títulos `#5A4035`, fondo oscuro `#161412`), reemplazados por la paleta v2.
+**Consecuencias:** los valores vigentes y sus contrastes viven en `DESIGN.md`, secciones 2.2 y 2.3. Un `border-secondary` directo ya no se usa en el HTML.
+
+---
+
+## RDA-006 · Tipografía: se mantienen Playfair Display, Cinzel y Montserrat
+
+- **Fecha:** 2026-12-08
+- **Estado:** Aceptada
+
+**Contexto:** decisiones previas (D-3 y D-4 del `DESIGN.md` anterior). La configuración v2 proponía `font-nav` para los rótulos y `font-script` (Pinyon Script) para el logotipo.
+**Decisión:** los rótulos siguen en Cinzel (`font-secondary`) y el logotipo en Playfair Display itálica (`font-primary`). No se cargan fuentes nuevas.
+**Alternativas consideradas:** migrar rótulos y logotipo a `font-nav` y `font-script`, descartado.
+**Consecuencias:** `font-script` y `font-nav` quedan sin uso en la configuración hasta su limpieza (backlog).
+
+---
+
+## RDA-007 · Favicon con la paleta v2
+
+- **Fecha:** 2026-12-08
+- **Estado:** Aceptada
+
+**Contexto:** decisión previa (D-7 del `DESIGN.md` anterior), aprobada por el desarrollador.
+**Decisión:** medallón `brand.light` `#f5efe8` en claro (no blanco, para conservar la silueta en pestañas claras) y `surface.dark` `#202020` en oscuro; anillo y chispa en `brand.base`; monograma `#202020` en claro y `#f5f5f5` en oscuro.
+**Alternativas consideradas:** medallón blanco, descartado por perder la silueta en pestañas claras.
+**Consecuencias:** sus hex son la única excepción de color fuera de `styles.css`, porque un SVG usado como favicon no puede leer las variables del sitio.
+
+---
+
+## RDA-008 · Playwright MCP con uso restringido para el agente
+
+- **Fecha:** 2026-12-08
+- **Estado:** Propuesta
+
+**Contexto:** el desarrollador quiere que el agente verifique el sitio en un navegador real (capturas en claro y oscuro, consola, peticiones, medición de la línea base) con Playwright MCP, limitando su uso para evitar riesgos: un navegador controlado por el agente puede ejecutar código en páginas, subir archivos locales o visitar sitios con instrucciones maliciosas.
+**Decisión:** servidor `playwright` declarado en `.mcp.json` del proyecto (lo aprueba el desarrollador la primera vez que Claude Code lo detecta), con la versión de `@playwright/mcp` fijada, perfil aislado en memoria (`--isolated`) y `--allowed-origins` restringido al servidor local, al dominio de producción y a los orígenes que el sitio necesita para verse completo (Google Fonts y las imágenes remotas). En `.claude/settings.json`: prohibidas `browser_evaluate`, `browser_run_code`, `browser_file_upload` y `browser_install`; permitidas sin consulta las de observación (navegar, snapshot, captura, tamaño de ventana, consola, peticiones de red, espera y cierre); las que interactúan con la página quedan con confirmación. Se implementa en la iteración 01-01.
+**Alternativas consideradas:** no usarlo y que el desarrollador haga toda la revisión visual a mano (más lento); permitir todas sus herramientas (riesgo de ejecución de código y de fuga de archivos).
+**Consecuencias:** el filtro de orígenes de Playwright no es una frontera de seguridad ni bloquea redirecciones: la protección real son los permisos de Claude Code y la regla de `AGENTS.md`. En Windows, `npx` se invoca a través de `cmd /c` en `.mcp.json`. Las reglas de permisos ya están en `.claude/settings.json`; mientras el servidor no esté configurado, no tienen efecto.
