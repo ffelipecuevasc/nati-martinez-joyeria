@@ -23,8 +23,8 @@
 | AUD-01-002 | Media | Navegación | 13 enlaces `href="#"` (redes, términos y `@nataliamartinez.cl`) | Poner las URL reales o retirar los enlaces (Épica 03) | Abierto |
 | AUD-01-003 | Media | Imágenes y licencias | 18 imágenes remotas de maqueta; 6 sin licencia documentada | Documentar o reemplazar cada imagen (iteración 01-04) | Abierto |
 | AUD-01-004 | Media | Rendimiento | 18 `<img>` sin `width` ni `height` (riesgo de CLS) | Agregar dimensiones y medir el CLS (iteración 01-04) | Abierto |
-| AUD-01-005 | Media | SEO | Sin `meta description`, Open Graph ni canonical | Agregarlos con textos aprobados (iteración 01-03) | Abierto |
-| AUD-01-006 | Media | Accesibilidad | `contacto.html` sin `<h1>` ni encabezados | Agregar un `<h1>` aprobado (iteración 01-03) | Abierto |
+| AUD-01-005 | Media | SEO | Sin `meta description`, Open Graph ni canonical | Agregarlos con textos aprobados (iteración 01-03) | Cerrado 2026-12-10 (01-03): cada etiqueta aparece 1 vez en las cinco páginas; [bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-03.md) |
+| AUD-01-006 | Media | Accesibilidad | `contacto.html` sin `<h1>` ni encabezados | Agregar un `<h1>` aprobado (iteración 01-03) | Cerrado 2026-12-10 (01-03): `<h1 class="sr-only">Contacto</h1>`, presente en el árbol de accesibilidad; título visible en la 04-07; [bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-03.md) |
 | AUD-01-007 | Baja | Rendimiento | 4 imágenes sin atributo `loading` | Definir `eager` o `lazy` (iteración 01-04) | Abierto |
 | AUD-01-008 | Baja | Contenido | Marca inconsistente en `<title>` y pie, y «© 2024» | Confirmar con la clienta (Épica 03) | Abierto |
 | AUD-01-009 | Baja | Mantenibilidad | Tokens sin uso y comentario «PROPUESTA» en `tailwind.config.js` | Limpiar sin cambiar el CSS compilado (iteración 01-05) | Abierto |

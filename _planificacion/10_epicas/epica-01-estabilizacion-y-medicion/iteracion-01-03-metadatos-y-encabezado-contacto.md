@@ -1,7 +1,7 @@
 # Iteración 01-03 · Metadatos y encabezado de contacto
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-03-metadatos-y-encabezado-contacto
 - **Depende de:** 01-01
 - **Especificación:** —
@@ -25,9 +25,18 @@ Que las cinco páginas tengan descripción, Open Graph y URL canónica, y que `c
 
 ## Contenido aprobado (copiar tal cual)
 
-> Lo completa el agente con su propuesta en la tarea 1 y el desarrollador la aprueba antes de implementar. Hasta entonces, no se publica nada.
+> Aprobado por el desarrollador el 2026-12-10. `og:title` repite el `<title>` actual de cada página y `og:description` repite su `meta description`.
 
-- PENDIENTE_CLIENTE
+| Página | `meta description` | Caracteres |
+| :----- | :----------------- | :--------- |
+| `index.html` | Joyas de autor forjadas a mano con metales reciclados en Chile. Conoce la galería, el taller sustentable y las clases de orfebrería de Natalia Martínez. | 152 |
+| `galeria.html` | Recorre las piezas únicas de Natalia Martínez, forjadas a mano con metales reciclados, texturas orgánicas y la inspiración del indómito paisaje chileno. | 152 |
+| `taller.html` | Conoce el taller de Natalia Martínez: fuego, martillo y respeto por el oficio tradicional para crear joyas sustentables con metales reciclados en Chile. | 152 |
+| `clases.html` | Aprende orfebrería con Natalia Martínez: cursos por niveles, desde la iniciación al metal hasta el taller libre, en un ambiente de creación consciente. | 151 |
+| `contacto.html` | Escríbele a Natalia Martínez para encargar una joya personalizada, alianzas de matrimonio, reparaciones o asesorías sobre orfebrería sustentable en Chile. | 154 |
+
+- `<h1>` de contacto: `<h1 class="sr-only">Contacto</h1>` (solo para lectores de pantalla). La 04-07 le da un título visible y retira `sr-only`.
+- `og:image`: `https://nataliamartinez.cl/static/img/og-imagen.jpg`, 1200 × 630, recorte del colgante «Tierra Nómada» (Unsplash, Lena Laurentez, Unsplash License); `og:image:alt`: «Colgante de piedra translúcida sobre una bandeja de piedra y un tejido» (el `alt` que ya usa `index.html`).
 
 ## Tareas
 
@@ -40,11 +49,11 @@ Que las cinco páginas tengan descripción, Open Graph y URL canónica, y que `c
 
 ## Criterios de aceptación
 
-- [ ] Cada una de las cinco páginas tiene exactamente un `meta description`, un `og:title`, un `og:description`, un `og:url`, un `og:image` y un `<link rel="canonical">`, con URL absolutas del dominio de producción (conteo con `grep`).
-- [ ] Los textos publicados son idénticos a los de «Contenido aprobado».
-- [ ] `contacto.html` tiene exactamente un `<h1>`, y la jerarquía de encabezados de las cinco páginas no tiene saltos.
-- [ ] Las capturas de `contacto.html` antes y después solo difieren en lo aprobado para el `<h1>`.
-- [ ] `pnpm run build` termina sin errores ni la advertencia `No utility classes were detected`.
+- [x] Cada una de las cinco páginas tiene exactamente un `meta description`, un `og:title`, un `og:description`, un `og:url`, un `og:image` y un `<link rel="canonical">`, con URL absolutas del dominio de producción (conteo con `grep`).
+- [x] Los textos publicados son idénticos a los de «Contenido aprobado».
+- [x] `contacto.html` tiene un único `<h1>` y ningún salto de encabezados nuevo (criterio ajustado con aprobación del desarrollador el 2026-12-10; el salto `h2`→`h4` de `index.html` es AUD-02-004, de las iteraciones 04-05 y 04-06).
+- [x] Las capturas de `contacto.html` antes y después solo difieren en lo aprobado para el `<h1>`.
+- [x] `pnpm run build` termina sin errores ni la advertencia `No utility classes were detected`.
 
 ## Fuera de alcance
 
