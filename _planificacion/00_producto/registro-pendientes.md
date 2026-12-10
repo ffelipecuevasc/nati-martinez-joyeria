@@ -3,7 +3,7 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-10
-- **Iteración activa:** 01-05 (en revisión)
+- **Iteración activa:** ninguna
 - **Próximo hito:** cierre de la Épica 01 (línea base medida y hallazgos técnicos cerrados), que habilita la Épica 04
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
@@ -23,7 +23,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 01-02 | [Línea base de producción](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-02-linea-base-produccion.md) | 01 | Terminada | 01-01 | [bitacora-01-02.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-02.md) |
 | 01-03 | [Metadatos y encabezado de contacto](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-03-metadatos-y-encabezado-contacto.md) | 01 | Terminada | 01-01 | [bitacora-01-03.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-03.md) · [bitacora-01-03-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-03-produccion.md) |
 | 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | Terminada | 01-02 | [bitacora-01-04.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04.md) · [bitacora-01-04-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04-produccion.md) |
-| 01-05 | [Limpieza de tokens sin uso](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-05-limpieza-de-tokens.md) | 01 | En revisión | — | [bitacora-01-05.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md) |
+| 01-05 | [Limpieza de tokens sin uso](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-05-limpieza-de-tokens.md) | 01 | Terminada | — | [bitacora-01-05.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md) · [bitacora-01-05-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05-produccion.md) |
 | 01-06 | [Reducción de la fuente de íconos](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-06-reduccion-fuente-iconos.md) | 01 | Pendiente | 01-02 | — |
 | 04-01 | [Bases del refinamiento visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-01-bases-visuales.md) | 04 | Pendiente | 01-04, 01-05, 01-06 | — |
 | 04-02 | [Navegación y pie](../10_epicas/epica-04-refinamiento-visual/iteracion-04-02-navegacion-y-pie.md) | 04 | Pendiente | 04-01 | — |
@@ -62,7 +62,6 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Cloudflare Web Analytics: ya activo en producción, inyectado por Cloudflare y ausente del repositorio (línea base 01-02); decidir en una RDA si se versiona y verificarlo tras la migración | Técnico | — | Épica 02 (02-04) | Pendiente |
 | Media | Decidir si `natalia-martinez.pages.dev` redirige al canónico (hoy `200`, sin redirigir) | Técnico | — | Épica 02 | Pendiente |
 | Media | Fotografías propias de la clienta en `static/img/` | Mejora | — | Épica 03 | Bloqueada |
-| Baja | Retirar `font-script`, `font-nav` y el comentario «PROPUESTA» de `tailwind.config.js` (AUD-01-009) | Técnico | — | 01-05 | En revisión |
 | Baja | Marca unificada en `<title>` y pie, y año del pie (AUD-01-008) | Corrección | — | Épica 03 | Bloqueada |
 | Alta | Configurar Playwright MCP con uso restringido (RDA-008) | Técnico | — | 01-01 | Terminada |
 | Alta | Medir la línea base de producción | Técnico | — | 01-02 | Terminada |
@@ -71,6 +70,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Dimensiones explícitas en las 18 imágenes (AUD-01-004) | Mejora | — | 01-04 | Terminada |
 | Media | Licencias documentadas de las imágenes en uso (AUD-01-003) | Técnico | — | 01-04 | Terminada |
 | Baja | Atributo `loading` en las imágenes que no lo tienen (AUD-01-007; eran 5, no 4) | Mejora | — | 01-04 | Terminada |
+| Baja | Retirar `font-script`, `font-nav` y el comentario «PROPUESTA» de `tailwind.config.js` (AUD-01-009) | Técnico | — | 01-05 | Terminada |
 
 ## 4. Datos pendientes del cliente
 
@@ -136,3 +136,4 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-10 | Iteración 01-04 en revisión: `width`/`height` medidos y `loading` en las 18 `<img>` (eran 5 sin `loading`), CLS 0,000 en 15/15 corridas, inventario de licencias y de ranuras de foto; AUD-01-003, 004 y 007 cerrados; propuesta P-006 ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04.md)). |
 | 2026-12-10 | Iteración 01-04 Terminada tras verificarla en producción: 18 `<img>` con `width`, `height` y `loading`, idénticas al repositorio; consola solo con el beacon bloqueado ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04-produccion.md)). |
 | 2026-12-10 | Iteración 01-05 en revisión: `font-script`, `font-nav` y el comentario «PROPUESTA» retirados de `tailwind.config.js` con el CSS idéntico (mismo SHA-256); AUD-01-009 cerrado; actualización en RDA-004 y RDA-006; propuesta P-007 ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md)). |
+| 2026-12-10 | Iteración 01-05 Terminada tras verificarla en producción: CSS publicado con el mismo SHA-256 (`E681B79F…3CC6`); consola de las cinco páginas solo con el beacon bloqueado ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05-produccion.md)). |

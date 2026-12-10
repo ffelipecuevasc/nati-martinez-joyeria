@@ -1,7 +1,7 @@
 # Iteración 01-05 · Limpieza de tokens sin uso
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** En revisión
+- **Estado:** Terminada
 - **Rama sugerida:** iteracion/01-05-limpieza-de-tokens
 - **Depende de:** —
 - **Especificación:** —
