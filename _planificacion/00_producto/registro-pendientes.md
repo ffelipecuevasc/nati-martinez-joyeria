@@ -91,9 +91,8 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 
 | Tema | RDA o hallazgo | Responsable |
 | :--- | :------------- | :---------- |
-| Dominio de producción (`AGENTS.md`, `README.md`, iteraciones 01-01 a 01-03) | RDA-003 | Desarrollador |
+| Cuál de los tres dominios es el canónico (`https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl`, `https://www.nataliamartinez.cl`) y cuáles redirigen a él (condiciona `canonical` y Open Graph en 01-03 y las URL que mide 01-02) | RDA-003 | Desarrollador |
 | Si Cloudflare Pages ejecuta un comando de compilación o publica el repositorio tal cual | RDA-003, AUD-01-010 | Desarrollador |
-| Ventana visible o modo sin ventana para el navegador de Playwright MCP | RDA-008 | Desarrollador |
 | Imagen para `og:image` | AUD-01-005 | Desarrollador |
 | Qué hacer con las 2 imágenes de `lh3.googleusercontent.com` | AUD-01-003 | Desarrollador |
 | Formatos y optimización de las fotografías reales (`DESIGN.md`, sección 7) | — | Desarrollador |
@@ -109,10 +108,6 @@ Ideas detectadas durante el trabajo que no forman parte de lo comprometido, incl
 | Propuesta | Origen | Fecha |
 | :-------- | :----- | :---- |
 | `sitemap.xml` y `robots.txt` | Auditoría 01 | 2026-12-08 |
-| RDA-008, «Consecuencias»: cambiar «En Windows, `npx` se invoca a través de `cmd /c` en `.mcp.json`» por «En Windows, `pnpm dlx` se invoca a través de `cmd /c` en `.mcp.json`; `npx` no sirve porque el `devEngines` de `package.json` lo rechaza (EBADDEVENGINES)» | Iteración 01-01 | 2026-12-10 |
-| Iteración 01-01, «Plan técnico»: cambiar `"/c", "npx", "-y", "@playwright/mcp@<version>"` por `"/c", "pnpm", "dlx", "@playwright/mcp@<version>"` y la nota «para que Claude Code pueda ejecutar `npx`» por «… ejecutar `pnpm dlx`» | Iteración 01-01 | 2026-12-10 |
-| RDA-008, «Consecuencias»: agregar «Cada cambio de versión de `@playwright/mcp` obliga a revisar los nombres de las herramientas que expone y las reglas `deny` de `.claude/settings.json`: en la 0.0.86 no existen `browser_evaluate`, `browser_run_code`, `browser_file_upload` ni `browser_install`, y aparece `browser_run_code_unsafe` sin regla» | Iteración 01-01 | 2026-12-10 |
-| `.claude/settings.json`, `deny`: agregar `mcp__playwright__browser_run_code_unsafe` (ejecuta código en la página; hoy sin regla) y `mcp__playwright__browser_drop` (acepta `paths` de archivos locales y los suelta en la página: posible fuga de archivos; hoy sin regla). Conservar las cuatro reglas actuales por si vuelven en otra versión. Si no se agregan, ambas quedan en «pedir confirmación» y dependen de que el desarrollador las rechace | Iteración 01-01 | 2026-12-10 |
 | `.claude/settings.json` o `.mcp.json`: las herramientas permitidas `browser_take_screenshot`, `browser_snapshot`, `browser_console_messages`, `browser_network_requests` (y las sin regla `browser_find` y `browser_network_request`) aceptan `filename` y escriben archivos relativos a la raíz del proyecto. Evaluar fijar `--output-dir` fuera del repositorio o pasar esas escrituras a revisión | Iteración 01-01 | 2026-12-10 |
 | Verificación automatizada mínima (formateador o validador de HTML) en `package.json` | Auditoría 01 | 2026-12-08 |
 
@@ -125,3 +120,5 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-08 | Creación de la documentación del proyecto: nivel pequeño, 3 épicas y 5 iteraciones previstas; Épica 00 (línea base) y [Auditoría 01](auditorias/auditoria-01.md) sobre el commit `7817753`. Los commits pasan del formato `Fase N - …` a `Épica N - Iteración NN-NN: …`. |
 | 2026-12-08 | Épica 04 · Refinamiento visual creada con 8 iteraciones, tras aprobar la vista previa del inicio ([RDA-009](decisiones.md)); [Auditoría 02](auditorias/auditoria-02.md) de diseño con 8 hallazgos. |
 | 2026-12-10 | Iteración 01-01 en revisión: `.mcp.json` con `@playwright/mcp@0.0.86` vía `pnpm dlx`; el desarrollador aplicó la propuesta de `deny` para `browser_run_code_unsafe` y `browser_drop`; RDA-008 aceptada ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)). |
+| 2026-12-10 | Se cierra el `PENDIENTE_DESARROLLADOR` del dominio de producción: `https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl`, ya en `--allowed-origins` de `.mcp.json`. Queda por decidir el canónico y las redirecciones. |
+| 2026-12-10 | Se aplican las propuestas de la 01-01: actualización de RDA-008 (`pnpm dlx`, `deny` nuevo, `--bind 127.0.0.1`, sin `filename`), plan técnico de la iteración con `pnpm dlx` y navegador con ventana visible; queda solo la propuesta de `--output-dir` ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)). |

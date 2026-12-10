@@ -68,9 +68,10 @@ Evidencia: `settings.json`, líneas 222-223, tiene `browser_run_code_unsafe` y `
 
 - **Resultado frente al objetivo:** cumplido. El agente observa el sitio en local, el filtro bloquea orígenes ajenos y las herramientas que ejecutan código o leen archivos locales están prohibidas.
 - **Qué se aprendió:** los nombres de las herramientas cambian entre versiones de `@playwright/mcp`; una regla `deny` sobre un nombre que no existe no protege nada. Cada cambio de versión exige repetir el inventario.
-- **Qué cambia para lo que sigue:** la 01-02 puede usar Playwright para medir producción, pero el dominio sigue `PENDIENTE_DESARROLLADOR` y no está en `--allowed-origins`; hay que agregarlo (con consulta) antes de medir.
+- **Qué cambia para lo que sigue:** la 01-02 puede usar Playwright para medir producción: los tres dominios (`https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl`) ya están en `--allowed-origins`. Antes de medir conviene que el desarrollador defina cuál es el canónico y cuáles redirigen, para medir la URL que se publica y no una redirección.
 
 ## Pendientes y riesgos
 
-- Propuestas sin aplicar (en `registro-pendientes.md`): ajustar la mención de `npx` en RDA-008 y en el plan técnico, la nota sobre revisar el inventario en cada versión, y `--output-dir` para las escrituras con `filename`.
-- Dominio de producción y modo con o sin ventana: siguen `PENDIENTE_DESARROLLADOR`.
+- Propuestas aplicadas el 2026-12-10 con aprobación del desarrollador: el cambio de `npx` a `pnpm dlx` en RDA-008 (línea de actualización) y en el plan técnico de la iteración, y la nota sobre revisar el inventario en cada versión. Sigue abierta en `registro-pendientes.md` la de `--output-dir` para las escrituras con `filename`.
+- Modo del navegador: resuelto, ventana visible (sin `--headless`).
+- Sigue `PENDIENTE_DESARROLLADOR`: cuál de los tres dominios es el canónico y cuáles redirigen.

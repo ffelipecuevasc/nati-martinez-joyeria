@@ -9,7 +9,7 @@ Instrucciones de trabajo para cualquier agente de IA (Claude Code, Antigravity, 
 - **Cliente:** Natalia Martínez, orfebre de joyería sustentable en Chile.
 - **Objetivo:** mostrar el portafolio, la filosofía del taller y las clases de la orfebre en un sitio estático de alta gama, en modo claro y oscuro.
 - **Alcance:** cinco páginas (`index.html`, `galeria.html`, `taller.html`, `clases.html`, `contacto.html`), sin formularios, tienda, reservas ni cuentas de usuario. Todo lo que salga de ese alcance se anota como propuesta en `registro-pendientes.md`; no se construye.
-- **Dominio:** PENDIENTE_DESARROLLADOR (dominio de producción publicado en Cloudflare).
+- **Dominio:** publicado en Cloudflare Pages en `https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl`. Cuál es el canónico (el que usan `canonical` y Open Graph) es PENDIENTE_DESARROLLADOR.
 - **Desarrollador responsable:** Felipe Cuevas (https://github.com/ffelipecuevasc).
 
 ## 2. Documentos protegidos
@@ -65,10 +65,13 @@ Si algo de lo leído está en conflicto (una instrucción contra `DESIGN.md`, o 
 pnpm install                  # instala las dependencias
 pnpm run dev                  # Tailwind en modo watch
 pnpm run build                # compila y minifica el CSS en static/css/output/tailwind.css
-python -m http.server 8000    # sirve el sitio en http://localhost:8000 (en Windows también: py -m http.server 8000)
+python -m http.server 8000 --bind 127.0.0.1    # sirve el sitio solo en tu equipo, en http://localhost:8000 (en Windows también: py -m http.server 8000 --bind 127.0.0.1)
 ```
 
 Usa siempre pnpm. Nunca npm ni yarn: generan otro archivo de bloqueo. No dejes servidores de desarrollo corriendo al terminar.
+
+- **Servidor local siempre con `--bind 127.0.0.1`:** sin esa opción escucha en toda la red local y expone la carpeta del repositorio, incluido `.git`. Los permisos de Claude Code solo aceptan ese comando exacto.
+- **Playwright MCP** se lanza desde `.mcp.json` con `cmd /c pnpm dlx`. `npx` no sirve en este proyecto: el `devEngines` de `package.json` lo rechaza (`EBADDEVENGINES`).
 
 - **Sirve siempre por HTTP** (el comando de arriba o Live Server de WebStorm). Abrir los `.html` con `file://` bloquea los ES Modules: el JavaScript no corre y el contenido `.reveal` queda invisible. No es un error del código.
 - Después de agregar o cambiar clases de Tailwind o de editar `styles.css`, ejecuta `pnpm run build`. El CSS compilado **se versiona** (no está en `.gitignore`) porque es el archivo que se publica.
@@ -83,7 +86,7 @@ Usa siempre pnpm. Nunca npm ni yarn: generan otro archivo de bloqueo. No dejes s
 - Leer, buscar o editar archivos con secretos: `.env` y sus variantes, `.dev.vars`, llaves privadas y archivos de credenciales. Acota tus búsquedas y copias a carpetas o tipos de archivo (`static/`, `--include='*.html'`, `git grep`): un hook bloquea las que recorren toda la raíz. `.env.example` sí se puede leer.
 - Crear archivos `.md` que no estén en la lista de documentos permitidos (sección 3).
 - Editar a mano `static/css/output/tailwind.css` (se regenera con `pnpm run build`) o `pnpm-lock.yaml` (lo escribe pnpm).
-- En el navegador de Playwright MCP: ejecutar código en la página o subir archivos (`browser_evaluate`, `browser_run_code`, `browser_file_upload`), instalar navegadores (`browser_install`), escribir credenciales o datos personales, y navegar a sitios que no sean el servidor local (`http://localhost`) o el sitio de producción del proyecto.
+- En el navegador de Playwright MCP: ejecutar código en la página (`browser_run_code_unsafe`, y `browser_evaluate` o `browser_run_code` si una versión futura los trae), subir o soltar archivos locales (`browser_drop`, `browser_file_upload`), instalar navegadores (`browser_install`), usar el parámetro `filename` de cualquier herramienta (podría sobrescribir archivos del repositorio), escribir credenciales o datos personales, y navegar a sitios que no sean el servidor local (`http://localhost`) o el sitio de producción del proyecto. Los nombres de las herramientas cambian entre versiones de `@playwright/mcp`: al cambiar la versión en `.mcp.json`, repite el inventario y revisa las reglas `deny` de `.claude/settings.json`.
 
 **Requiere consulta previa:**
 
@@ -96,7 +99,7 @@ Usa siempre pnpm. Nunca npm ni yarn: generan otro archivo de bloqueo. No dejes s
 - Agregar imágenes cuya licencia no esté confirmada.
 - Usar en Playwright MCP las herramientas que interactúan con la página (clic, escribir, teclas, formularios): Claude Code las confirma una a una.
 
-**Permitido sin consulta:** editar las páginas `*.html` de la raíz, `static/js/`, `static/css/input/` y `static/img/`, y los documentos vivos de `_planificacion/` de la sección 3 (salvo `_planificacion/README.md` y `plantillas/`); ejecutar los comandos de la sección 6; leer el repositorio, salvo los archivos con secretos; en Playwright MCP, abrir el sitio servido en local, tomar capturas y snapshots, cambiar el tamaño de la ventana y leer la consola y las peticiones de red.
+**Permitido sin consulta:** editar las páginas `*.html` de la raíz, `static/js/`, `static/css/input/` y `static/img/`, y los documentos vivos de `_planificacion/` de la sección 3 (salvo `_planificacion/README.md` y `plantillas/`); ejecutar los comandos de la sección 6; leer el repositorio, salvo los archivos con secretos; en Playwright MCP, abrir el sitio servido en local, tomar capturas y snapshots (sin `filename`), cambiar el tamaño de la ventana y leer la consola y las peticiones de red.
 
 En Claude Code, `.claude/settings.json` y sus hooks aplican estos límites; `.claude/README.md` explica cada regla.
 

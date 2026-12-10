@@ -37,7 +37,7 @@ Archivo propuesto (los valores entre `<…>` se completan con los datos requerid
     "playwright": {
       "command": "cmd",
       "args": [
-        "/c", "npx", "-y", "@playwright/mcp@<version>",
+        "/c", "pnpm", "dlx", "@playwright/mcp@<version>",
         "--isolated",
         "--allowed-origins",
         "http://localhost:*;https://fonts.googleapis.com;https://fonts.gstatic.com;https://images.unsplash.com;https://lh3.googleusercontent.com;https://<dominio-de-produccion>"
@@ -47,7 +47,7 @@ Archivo propuesto (los valores entre `<…>` se completan con los datos requerid
 }
 ```
 
-- `cmd /c` es necesario en Windows para que Claude Code pueda ejecutar `npx`.
+- `cmd /c` es necesario en Windows para que Claude Code pueda ejecutar `pnpm dlx`. `npx` no sirve: el `devEngines` de `package.json` lo rechaza (`EBADDEVENGINES`).
 - Google Fonts y las imágenes remotas están en la lista porque `--allowed-origins` filtra **todas** las peticiones del navegador: sin ellos, las capturas saldrían sin fuentes ni fotos. Cuando las fotos sean propias, se quitan los orígenes de imágenes.
 - El filtro de orígenes no es una frontera de seguridad ni bloquea redirecciones: la protección real son los permisos de Claude Code (RDA-008).
 - Riesgo: una página visitada puede traer instrucciones para el agente. Por eso las herramientas que interactúan con la página piden confirmación y las que ejecutan código están prohibidas.
@@ -57,7 +57,7 @@ Archivo propuesto (los valores entre `<…>` se completan con los datos requerid
 1. Consulta la versión vigente de `@playwright/mcp` con `pnpm view @playwright/mcp version` y anótala en la bitácora.
 2. Propón al desarrollador el contenido final de `.mcp.json` (versión, dominio y modo con ventana o sin ella) y espera su aprobación: editarlo requiere consulta.
 3. Crea `.mcp.json` con el contenido aprobado.
-4. Con el servidor aprobado por el desarrollador, sirve el sitio (`python -m http.server 8000`), abre `http://localhost:8000/index.html` y toma capturas a 390 y 1440 px, en claro y en oscuro.
+4. Con el servidor aprobado por el desarrollador, sirve el sitio (`python -m http.server 8000 --bind 127.0.0.1`), abre `http://localhost:8000/index.html` y toma capturas a 390 y 1440 px, en claro y en oscuro.
 5. Comprueba el bloqueo de orígenes: intenta abrir `https://example.com` y anota el resultado.
 6. Verifica por inventario y lectura de reglas, sin llamar herramientas que ejecutan código: lista las herramientas `mcp__playwright__*` que expone la versión fijada, clasifícalas según `.claude/settings.json` (allow, deny o sin regla) y marca las que ejecutan código o tocan archivos. Deja la tabla en la bitácora y registra como propuesta toda herramienta peligrosa que no esté en `deny`. (Reescrita el 2026-12-10 con aprobación del desarrollador: `browser_evaluate` no existe en la 0.0.86.)
 7. Lee la consola y las peticiones de red de `index.html` en local y anota los errores, si los hay.
@@ -91,5 +91,5 @@ Evidencia de cada criterio en [bitacora-01-01.md](bitacoras/bitacora-01-01.md), 
 
 ### Del desarrollador
 
-- Dominio de producción (PENDIENTE_DESARROLLADOR).
-- Ventana visible o modo sin ventana (`--headless`) para el navegador (PENDIENTE_DESARROLLADOR).
+- Dominio de producción: `https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl` (confirmado el 2026-12-10). El canónico sigue PENDIENTE_DESARROLLADOR.
+- Ventana visible o modo sin ventana (`--headless`) para el navegador: resuelto el 2026-12-10, ventana visible (sin `--headless`).

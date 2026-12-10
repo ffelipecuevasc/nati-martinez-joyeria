@@ -1,0 +1,130 @@
+# Propuestas de cambio a documentos protegidos
+
+Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_planificacion/README.md`, `_planificacion/plantillas/`, `_planificacion/00_producto/reglas-de-negocio.md` o `.claude/`. **Ningún agente los aplica:** los revisa y aplica el desarrollador. Es la única fuente vigente de propuestas: no se repiten en las bitácoras, que solo enlazan aquí.
+
+## Cómo aplicarlas
+
+1. Revisa la tabla de estado y abre cada propuesta `Pendiente`.
+2. Comprueba que el «Texto actual» siga igual en el documento. Si cambió, la propuesta ya no vale: pídele al agente que la rehaga.
+3. Aplica el «Texto propuesto» o descártala, y cambia su estado en la tabla con la fecha.
+
+## Estado de las propuestas
+
+| ID | Documento y sección | Origen | Fecha | Estado |
+| :- | :------------------ | :----- | :---- | :----- |
+| P-001 | `.claude/README.md` · secciones 2, 3 y 5 | Iteración 01-01 | 2026-12-10 | Pendiente |
+| P-002 | `AGENTS.md` · secciones 1, 6 y 7 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 |
+
+## P-001 · Tabla de permisos al día con `settings.json`
+
+- **Documento:** `.claude/README.md`
+- **Sección:** 2 «Cómo se resuelven las reglas», 3 «`allow` · Sin consulta» (fila «Comandos del proyecto») y 5 «`deny` · Prohibido» (filas «Comandos del proyecto», «Git», «Sistema y servicios» y «Sistema y servicios (HTML y Tailwind)»).
+- **Por qué:** en la iteración 01-01 el desarrollador cambió `.claude/settings.json`: el servidor local quedó en `allow` solo con `--bind 127.0.0.1`, el `deny` sumó reglas de PowerShell y las herramientas `browser_run_code_unsafe` y `browser_drop`, y se agregó `"disableBypassPermissionsMode": "disable"`. El README todavía describe `python -m http.server *` y no menciona nada de lo demás. Si no se aplica, quien lea el README cree que cualquier forma del servidor está permitida, que esas reglas de PowerShell no existen y que el modo que aprueba todo sigue disponible.
+
+**Texto actual** (sección 2, cuarta viñeta, copiado literalmente):
+
+```text
+- Los hooks se ejecutan **antes** de los permisos y su bloqueo vale incluso en los modos que aprueban todo.
+```
+
+**Texto propuesto:**
+
+```text
+- Los hooks se ejecutan **antes** de los permisos y su bloqueo vale incluso en los modos que aprueban todo.
+- `"disableBypassPermissionsMode": "disable"` impide activar el modo que aprueba todo (`bypassPermissions`, `--dangerously-skip-permissions`): así las listas `ask` y `deny` siempre se aplican.
+```
+
+**Texto actual** (sección 3, fila «Comandos del proyecto», celda «Reglas», copiado literalmente):
+
+```text
+`Bash(pnpm install)`, `Bash(pnpm dev)`, `Bash(pnpm run dev)`, `Bash(pnpm build)`, `Bash(pnpm run build)`, `Bash(pnpm list *)`, `Bash(pnpm outdated)`, `Bash(pnpm view *)`, `Bash(pnpm --version)`, `Bash(node --version)`, `Bash(python -m http.server *)`, `Bash(py -m http.server *)`, `PowerShell(pnpm install)`, `PowerShell(pnpm run dev)`, `PowerShell(pnpm run build)`, `PowerShell(python -m http.server *)`, `PowerShell(py -m http.server *)`
+```
+
+**Texto propuesto** (celda «Reglas», y una frase al final de la celda «Por qué»):
+
+```text
+`Bash(pnpm install)`, `Bash(pnpm dev)`, `Bash(pnpm run dev)`, `Bash(pnpm build)`, `Bash(pnpm run build)`, `Bash(pnpm list *)`, `Bash(pnpm outdated)`, `Bash(pnpm view *)`, `Bash(pnpm --version)`, `Bash(node --version)`, `Bash(python -m http.server 8000 --bind 127.0.0.1)`, `Bash(py -m http.server 8000 --bind 127.0.0.1)`, `PowerShell(pnpm install)`, `PowerShell(pnpm run dev)`, `PowerShell(pnpm run build)`, `PowerShell(python -m http.server 8000 --bind 127.0.0.1)`, `PowerShell(py -m http.server 8000 --bind 127.0.0.1)`
+
+«Por qué», agregar al final: El servidor se permite solo con ese comando exacto: sin `--bind 127.0.0.1` escucha en toda la red local y expone la carpeta del repositorio, incluido `.git`.
+```
+
+**Texto actual** (sección 5, fila «Comandos del proyecto», final de la celda «Reglas», copiado literalmente):
+
+```text
+`PowerShell(npm install *)`, `PowerShell(npm i *)`, `PowerShell(yarn *)`, `PowerShell(wrangler *)`, `PowerShell(pnpm dlx wrangler *)`, `PowerShell(pnpm exec wrangler *)`, `PowerShell(npx wrangler *)`
+```
+
+**Texto propuesto:**
+
+```text
+`PowerShell(npm install *)`, `PowerShell(npm i *)`, `PowerShell(yarn *)`, `PowerShell(wrangler *)`, `PowerShell(pnpm dlx wrangler *)`, `PowerShell(pnpm exec wrangler *)`, `PowerShell(npx wrangler *)`, `PowerShell(npm publish *)`, `PowerShell(pnpm publish *)`, `PowerShell(pnpm dlx vercel *)`, `PowerShell(npx vercel *)`, `PowerShell(pnpm dlx netlify-cli *)`, `PowerShell(npx netlify-cli *)`
+```
+
+**Texto actual** (sección 5, fila «Git», final de la celda «Reglas», copiado literalmente):
+
+```text
+`PowerShell(git commit *)`, `PowerShell(git push *)`, `PowerShell(git merge *)`, `PowerShell(git pull *)`, `PowerShell(git rebase *)`, `PowerShell(git cherry-pick *)`, `PowerShell(git revert *)`, `PowerShell(git reset *)`, `PowerShell(git tag *)`, `PowerShell(git clean *)`, `PowerShell(git apply *)`, `PowerShell(git filter-branch *)`, `PowerShell(git filter-repo *)`
+```
+
+**Texto propuesto:**
+
+```text
+`PowerShell(git commit)`, `PowerShell(git commit *)`, `PowerShell(git push)`, `PowerShell(git push *)`, `PowerShell(git merge)`, `PowerShell(git merge *)`, `PowerShell(git pull)`, `PowerShell(git pull *)`, `PowerShell(git rebase *)`, `PowerShell(git cherry-pick *)`, `PowerShell(git revert *)`, `PowerShell(git reset *)`, `PowerShell(git tag *)`, `PowerShell(git clean *)`, `PowerShell(git apply *)`, `PowerShell(git filter-branch *)`, `PowerShell(git filter-repo *)`, `PowerShell(git config *)`, `PowerShell(git remote *)`, `PowerShell(git -C *)`, `PowerShell(git update-index *)`, `PowerShell(git branch -d *)`, `PowerShell(git branch -D *)`, `PowerShell(git branch --delete *)`, `PowerShell(gh pr merge *)`, `PowerShell(gh repo *)`, `PowerShell(gh release *)`
+```
+
+**Texto actual** (sección 5, fila «Sistema y servicios», celda «Reglas», copiado literalmente):
+
+```text
+`Bash(sudo *)`, `Bash(rm -rf *)`, `Bash(wrangler *)`, `Bash(vercel *)`, `Bash(netlify *)`, `Bash(railway *)`, `Bash(flyctl *)`, `Bash(heroku *)`, `Bash(gcloud *)`, `Bash(aws *)`, `Bash(az *)`, `Bash(docker push *)`, `Bash(kubectl *)`
+```
+
+**Texto propuesto:**
+
+```text
+`Bash(sudo *)`, `Bash(rm -rf *)`, `Bash(wrangler *)`, `Bash(vercel *)`, `Bash(netlify *)`, `Bash(railway *)`, `Bash(flyctl *)`, `Bash(heroku *)`, `Bash(gcloud *)`, `Bash(aws *)`, `Bash(az *)`, `Bash(docker push *)`, `Bash(kubectl *)`, `PowerShell(vercel *)`, `PowerShell(netlify *)`, `PowerShell(railway *)`, `PowerShell(flyctl *)`, `PowerShell(heroku *)`, `PowerShell(gcloud *)`, `PowerShell(aws *)`, `PowerShell(az *)`, `PowerShell(docker push *)`, `PowerShell(kubectl *)`
+```
+
+**Texto actual** (sección 5, fila «Sistema y servicios (HTML y Tailwind)», copiado literalmente):
+
+```text
+| Sistema y servicios (HTML y Tailwind) | `mcp__playwright__browser_evaluate`, `mcp__playwright__browser_run_code`, `mcp__playwright__browser_file_upload`, `mcp__playwright__browser_install` | Playwright MCP (RDA-008): ejecutar JavaScript o código de Playwright en la página, subir archivos locales a un sitio e instalar navegadores. Son las vías por las que una página con instrucciones maliciosas podría ejecutar código o sacar archivos del equipo. El filtro `--allowed-origins` de `.mcp.json` no es una frontera de seguridad: la protección son estas reglas. |
+```
+
+**Texto propuesto:**
+
+```text
+| Sistema y servicios (HTML y Tailwind) | `mcp__playwright__browser_evaluate`, `mcp__playwright__browser_run_code`, `mcp__playwright__browser_file_upload`, `mcp__playwright__browser_install`, `mcp__playwright__browser_run_code_unsafe`, `mcp__playwright__browser_drop` | Playwright MCP (RDA-008): ejecutar JavaScript o código de Playwright en la página, subir o soltar archivos locales en un sitio e instalar navegadores. Son las vías por las que una página con instrucciones maliciosas podría ejecutar código o sacar archivos del equipo. En la 0.0.86 solo existen `browser_run_code_unsafe` y `browser_drop`; las otras cuatro se conservan por si vuelven en otra versión. Al cambiar la versión en `.mcp.json`, repite el inventario de herramientas. El filtro `--allowed-origins` de `.mcp.json` no es una frontera de seguridad: la protección son estas reglas. |
+```
+
+## P-002 · Dominio, servidor local y Playwright MCP en `AGENTS.md`
+
+- **Documento:** `AGENTS.md`
+- **Sección:** 1 «Contexto en 30 segundos» (Dominio), 6 «Comandos» y 7 «Límites de actuación» (Playwright MCP).
+- **Por qué:** después de la iteración 01-01, `AGENTS.md` decía que el dominio estaba pendiente, servía el sitio sin `--bind 127.0.0.1` (que los permisos ya no aceptan) y nombraba herramientas de Playwright que no existen en la 0.0.86. **Aplicada por el desarrollador el 2026-12-10**; se deja registrada aquí como constancia.
+
+**Texto actual** (antes del cambio, copiado literalmente):
+
+```text
+- **Dominio:** PENDIENTE_DESARROLLADOR (dominio de producción publicado en Cloudflare).
+
+python -m http.server 8000    # sirve el sitio en http://localhost:8000 (en Windows también: py -m http.server 8000)
+
+- En el navegador de Playwright MCP: ejecutar código en la página o subir archivos (`browser_evaluate`, `browser_run_code`, `browser_file_upload`), instalar navegadores (`browser_install`), escribir credenciales o datos personales, y navegar a sitios que no sean el servidor local (`http://localhost`) o el sitio de producción del proyecto.
+
+… en Playwright MCP, abrir el sitio servido en local, tomar capturas y snapshots, cambiar el tamaño de la ventana y leer la consola y las peticiones de red.
+```
+
+**Texto propuesto** (el que quedó en el documento):
+
+```text
+- **Dominio:** publicado en Cloudflare Pages en `https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl`. Cuál es el canónico (el que usan `canonical` y Open Graph) es PENDIENTE_DESARROLLADOR.
+
+python -m http.server 8000 --bind 127.0.0.1    # sirve el sitio solo en tu equipo, en http://localhost:8000 (en Windows también: py -m http.server 8000 --bind 127.0.0.1)
+
+- **Servidor local siempre con `--bind 127.0.0.1`:** sin esa opción escucha en toda la red local y expone la carpeta del repositorio, incluido `.git`. Los permisos de Claude Code solo aceptan ese comando exacto.
+- **Playwright MCP** se lanza desde `.mcp.json` con `cmd /c pnpm dlx`. `npx` no sirve en este proyecto: el `devEngines` de `package.json` lo rechaza (`EBADDEVENGINES`).
+
+- En el navegador de Playwright MCP: ejecutar código en la página (`browser_run_code_unsafe`, y `browser_evaluate` o `browser_run_code` si una versión futura los trae), subir o soltar archivos locales (`browser_drop`, `browser_file_upload`), instalar navegadores (`browser_install`), usar el parámetro `filename` de cualquier herramienta (podría sobrescribir archivos del repositorio), escribir credenciales o datos personales, y navegar a sitios que no sean el servidor local (`http://localhost`) o el sitio de producción del proyecto. Los nombres de las herramientas cambian entre versiones de `@playwright/mcp`: al cambiar la versión en `.mcp.json`, repite el inventario y revisa las reglas `deny` de `.claude/settings.json`.
+
+… en Playwright MCP, abrir el sitio servido en local, tomar capturas y snapshots (sin `filename`), cambiar el tamaño de la ventana y leer la consola y las peticiones de red.
+```
