@@ -1,7 +1,7 @@
 # Iteración 01-01 · Playwright MCP con uso restringido
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-01-playwright-mcp
 - **Depende de:** —
 - **Especificación:** —
@@ -59,7 +59,7 @@ Archivo propuesto (los valores entre `<…>` se completan con los datos requerid
 3. Crea `.mcp.json` con el contenido aprobado.
 4. Con el servidor aprobado por el desarrollador, sirve el sitio (`python -m http.server 8000`), abre `http://localhost:8000/index.html` y toma capturas a 390 y 1440 px, en claro y en oscuro.
 5. Comprueba el bloqueo de orígenes: intenta abrir `https://example.com` y anota el resultado.
-6. Comprueba que `browser_evaluate` queda rechazado por los permisos y anota el mensaje.
+6. Verifica por inventario y lectura de reglas, sin llamar herramientas que ejecutan código: lista las herramientas `mcp__playwright__*` que expone la versión fijada, clasifícalas según `.claude/settings.json` (allow, deny o sin regla) y marca las que ejecutan código o tocan archivos. Deja la tabla en la bitácora y registra como propuesta toda herramienta peligrosa que no esté en `deny`. (Reescrita el 2026-12-10 con aprobación del desarrollador: `browser_evaluate` no existe en la 0.0.86.)
 7. Lee la consola y las peticiones de red de `index.html` en local y anota los errores, si los hay.
 8. Detén el servidor local, escribe la bitácora con lo comprobado y marca RDA-008 como `Aceptada` con una línea de actualización.
 
@@ -70,11 +70,13 @@ Archivo propuesto (los valores entre `<…>` se completan con los datos requerid
 
 ## Criterios de aceptación
 
-- [ ] `.mcp.json` es JSON válido, usa una versión fija de `@playwright/mcp` (no `@latest`) e incluye `--isolated` y `--allowed-origins` con exactamente los orígenes aprobados.
-- [ ] El agente obtiene capturas de `index.html` servido en local a 390 y 1440 px, en claro y en oscuro, con fuentes e imágenes cargadas.
-- [ ] Abrir `https://example.com` queda bloqueado por el filtro de orígenes (mensaje anotado en la bitácora).
-- [ ] Una llamada a `browser_evaluate` queda rechazada por los permisos de Claude Code (mensaje anotado en la bitácora).
-- [ ] No queda ningún servidor local corriendo al terminar.
+- [x] `.mcp.json` es JSON válido, usa una versión fija de `@playwright/mcp` (no `@latest`) e incluye `--isolated` y `--allowed-origins` con exactamente los orígenes aprobados.
+- [x] El agente obtiene capturas de `index.html` servido en local a 390 y 1440 px, en claro y en oscuro, con fuentes e imágenes cargadas.
+- [x] Abrir `https://example.com` queda bloqueado por el filtro de orígenes (mensaje anotado en la bitácora).
+- [x] La bitácora tiene la tabla de inventario de las herramientas `mcp__playwright__*` de la versión fijada, clasificada según `.claude/settings.json`, y toda herramienta que ejecuta código o toca archivos está en `deny` (o propuesta para estarlo). Incluye la nota de que `browser_evaluate` no existe en la 0.0.86.
+- [x] No queda ningún servidor local corriendo al terminar.
+
+Evidencia de cada criterio en [bitacora-01-01.md](bitacoras/bitacora-01-01.md), sección «Verificación».
 
 ## Fuera de alcance
 

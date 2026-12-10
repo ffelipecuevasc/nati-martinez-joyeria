@@ -107,3 +107,6 @@ desktop.ini
 # Archivos de reportes de cobertura de tests (si en el futuro haces testing)
 coverage/
 .nyc_output/
+
+# Salidas de Playwright MCP (capturas y snapshots del agente)
+.playwright-mcp/

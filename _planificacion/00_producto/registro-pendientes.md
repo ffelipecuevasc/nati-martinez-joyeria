@@ -2,8 +2,8 @@
 
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
-- **Última actualización:** 2026-12-08
-- **Iteración activa:** ninguna en curso; la siguiente es 01-01
+- **Última actualización:** 2026-12-10
+- **Iteración activa:** 01-01 (En revisión)
 - **Próximo hito:** cierre de la Épica 01 (línea base medida y hallazgos técnicos cerrados), que habilita la Épica 04
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
@@ -19,7 +19,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | Iteración | Nombre | Épica | Estado | Depende de | Bitácoras |
 | :-------- | :----- | :---- | :----- | :--------- | :-------- |
 | 00 | [Línea base](../10_epicas/epica-00-linea-base/definicion-epica-00.md) | 00 | Terminada | — | — |
-| 01-01 | [Playwright MCP con uso restringido](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-01-playwright-mcp.md) | 01 | Pendiente | — | — |
+| 01-01 | [Playwright MCP con uso restringido](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-01-playwright-mcp.md) | 01 | En revisión | — | — |
 | 01-02 | [Línea base de producción](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-02-linea-base-produccion.md) | 01 | Pendiente | 01-01 | — |
 | 01-03 | [Metadatos y encabezado de contacto](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-03-metadatos-y-encabezado-contacto.md) | 01 | Pendiente | 01-01 | — |
 | 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | Pendiente | 01-02 | — |
@@ -50,7 +50,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Prioridad | Elemento | Tipo | Especificación | Iteración | Estado |
 | :-------- | :------- | :--- | :------------- | :-------- | :----- |
 | Alta | Reemplazar el WhatsApp de relleno de contacto por el número real, o retirarlo (AUD-01-001) | Corrección | — | — | Bloqueada |
-| Alta | Configurar Playwright MCP con uso restringido (RDA-008) | Técnico | — | 01-01 | Pendiente |
+| Alta | Configurar Playwright MCP con uso restringido (RDA-008) | Técnico | — | 01-01 | En revisión |
 | Alta | Medir la línea base de producción | Técnico | — | 01-02 | Pendiente |
 | Media | Metadatos (`meta description`, Open Graph, canonical) en las cinco páginas (AUD-01-005) | Mejora | — | 01-03 | Pendiente |
 | Media | `<h1>` en `contacto.html` (AUD-01-006) | Corrección | — | 01-03 | Pendiente |
@@ -109,6 +109,11 @@ Ideas detectadas durante el trabajo que no forman parte de lo comprometido, incl
 | Propuesta | Origen | Fecha |
 | :-------- | :----- | :---- |
 | `sitemap.xml` y `robots.txt` | Auditoría 01 | 2026-12-08 |
+| RDA-008, «Consecuencias»: cambiar «En Windows, `npx` se invoca a través de `cmd /c` en `.mcp.json`» por «En Windows, `pnpm dlx` se invoca a través de `cmd /c` en `.mcp.json`; `npx` no sirve porque el `devEngines` de `package.json` lo rechaza (EBADDEVENGINES)» | Iteración 01-01 | 2026-12-10 |
+| Iteración 01-01, «Plan técnico»: cambiar `"/c", "npx", "-y", "@playwright/mcp@<version>"` por `"/c", "pnpm", "dlx", "@playwright/mcp@<version>"` y la nota «para que Claude Code pueda ejecutar `npx`» por «… ejecutar `pnpm dlx`» | Iteración 01-01 | 2026-12-10 |
+| RDA-008, «Consecuencias»: agregar «Cada cambio de versión de `@playwright/mcp` obliga a revisar los nombres de las herramientas que expone y las reglas `deny` de `.claude/settings.json`: en la 0.0.86 no existen `browser_evaluate`, `browser_run_code`, `browser_file_upload` ni `browser_install`, y aparece `browser_run_code_unsafe` sin regla» | Iteración 01-01 | 2026-12-10 |
+| `.claude/settings.json`, `deny`: agregar `mcp__playwright__browser_run_code_unsafe` (ejecuta código en la página; hoy sin regla) y `mcp__playwright__browser_drop` (acepta `paths` de archivos locales y los suelta en la página: posible fuga de archivos; hoy sin regla). Conservar las cuatro reglas actuales por si vuelven en otra versión. Si no se agregan, ambas quedan en «pedir confirmación» y dependen de que el desarrollador las rechace | Iteración 01-01 | 2026-12-10 |
+| `.claude/settings.json` o `.mcp.json`: las herramientas permitidas `browser_take_screenshot`, `browser_snapshot`, `browser_console_messages`, `browser_network_requests` (y las sin regla `browser_find` y `browser_network_request`) aceptan `filename` y escriben archivos relativos a la raíz del proyecto. Evaluar fijar `--output-dir` fuera del repositorio o pasar esas escrituras a revisión | Iteración 01-01 | 2026-12-10 |
 | Verificación automatizada mínima (formateador o validador de HTML) en `package.json` | Auditoría 01 | 2026-12-08 |
 
 ## 7. Historial
@@ -119,3 +124,4 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | :---- | :----- |
 | 2026-12-08 | Creación de la documentación del proyecto: nivel pequeño, 3 épicas y 5 iteraciones previstas; Épica 00 (línea base) y [Auditoría 01](auditorias/auditoria-01.md) sobre el commit `7817753`. Los commits pasan del formato `Fase N - …` a `Épica N - Iteración NN-NN: …`. |
 | 2026-12-08 | Épica 04 · Refinamiento visual creada con 8 iteraciones, tras aprobar la vista previa del inicio ([RDA-009](decisiones.md)); [Auditoría 02](auditorias/auditoria-02.md) de diseño con 8 hallazgos. |
+| 2026-12-10 | Iteración 01-01 en revisión: `.mcp.json` con `@playwright/mcp@0.0.86` vía `pnpm dlx`; el desarrollador aplicó la propuesta de `deny` para `browser_run_code_unsafe` y `browser_drop`; RDA-008 aceptada ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)). |

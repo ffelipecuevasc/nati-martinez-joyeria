@@ -11,7 +11,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 | RDA-005 | Paleta v2, roles semánticos y filetes centralizados | Aceptada |
 | RDA-006 | Tipografía: se mantienen Playfair Display, Cinzel y Montserrat | Aceptada |
 | RDA-007 | Favicon con la paleta v2 | Aceptada |
-| RDA-008 | Playwright MCP con uso restringido para el agente | Propuesta |
+| RDA-008 | Playwright MCP con uso restringido para el agente | Aceptada |
 | RDA-009 | Refinamiento visual del sitio sin cambiar estructura, paleta ni tipografía | Aceptada |
 
 ---
@@ -103,7 +103,8 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 ## RDA-008 · Playwright MCP con uso restringido para el agente
 
 - **Fecha:** 2026-12-08
-- **Estado:** Propuesta
+- **Estado:** Aceptada
+- **Actualización (2026-12-10):** aceptada al cerrar la iteración 01-01 con todos sus criterios verificados ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)); `.mcp.json` usa `pnpm dlx` en vez de `npx`, y el `deny` suma `browser_run_code_unsafe` y `browser_drop`, que reemplazan en la 0.0.86 a herramientas que ya no existen.
 
 **Contexto:** el desarrollador quiere que el agente verifique el sitio en un navegador real (capturas en claro y oscuro, consola, peticiones, medición de la línea base) con Playwright MCP, limitando su uso para evitar riesgos: un navegador controlado por el agente puede ejecutar código en páginas, subir archivos locales o visitar sitios con instrucciones maliciosas.
 **Decisión:** servidor `playwright` declarado en `.mcp.json` del proyecto (lo aprueba el desarrollador la primera vez que Claude Code lo detecta), con la versión de `@playwright/mcp` fijada, perfil aislado en memoria (`--isolated`) y `--allowed-origins` restringido al servidor local, al dominio de producción y a los orígenes que el sitio necesita para verse completo (Google Fonts y las imágenes remotas). En `.claude/settings.json`: prohibidas `browser_evaluate`, `browser_run_code`, `browser_file_upload` y `browser_install`; permitidas sin consulta las de observación (navegar, snapshot, captura, tamaño de ventana, consola, peticiones de red, espera y cierre); las que interactúan con la página quedan con confirmación. Se implementa en la iteración 01-01.
