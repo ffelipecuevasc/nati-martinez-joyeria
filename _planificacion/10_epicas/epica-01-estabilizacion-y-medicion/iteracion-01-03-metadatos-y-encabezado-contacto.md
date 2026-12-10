@@ -1,7 +1,7 @@
 # Iteración 01-03 · Metadatos y encabezado de contacto
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** En revisión
+- **Estado:** Terminada
 - **Rama sugerida:** iteracion/01-03-metadatos-y-encabezado-contacto
 - **Depende de:** 01-01
 - **Especificación:** —
