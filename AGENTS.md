@@ -9,7 +9,7 @@ Instrucciones de trabajo para cualquier agente de IA (Claude Code, Antigravity, 
 - **Cliente:** Natalia Martínez, orfebre de joyería sustentable en Chile.
 - **Objetivo:** mostrar el portafolio, la filosofía del taller y las clases de la orfebre en un sitio estático de alta gama, en modo claro y oscuro.
 - **Alcance:** cinco páginas (`index.html`, `galeria.html`, `taller.html`, `clases.html`, `contacto.html`), sin formularios, tienda, reservas ni cuentas de usuario. Todo lo que salga de ese alcance se anota como propuesta en `registro-pendientes.md`; no se construye.
-- **Dominio:** publicado en Cloudflare Pages en `https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl`. Cuál es el canónico (el que usan `canonical` y Open Graph) es PENDIENTE_DESARROLLADOR.
+- **Dominio:** publicado en Cloudflare Pages. El canónico es `https://nataliamartinez.cl` (el que usan `canonical` y Open Graph, con la URL limpia que sirve Cloudflare, por ejemplo `https://nataliamartinez.cl/galeria`); `https://www.nataliamartinez.cl` redirige a él con `301`. `https://natalia-martinez.pages.dev` sirve el mismo sitio sin redirigir: se resuelve en la Épica 02.
 - **Desarrollador responsable:** Felipe Cuevas (https://github.com/ffelipecuevasc).
 
 ## 2. Documentos protegidos
