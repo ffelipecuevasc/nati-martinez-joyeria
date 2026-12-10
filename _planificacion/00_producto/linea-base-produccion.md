@@ -51,7 +51,7 @@ Solo la fuente de íconos (Material Symbols) representa entre el 66 % (inicio) y
 | :----- | ------: | -----------: | :--- |
 | Las cinco | 1 | 0 | `net::ERR_BLOCKED_BY_CLIENT` en `https://static.cloudflareinsights.com/beacon.min.js` |
 
-Ese error lo provoca el filtro `--allowed-origins` de Playwright, no el sitio. Lo relevante es que **producción ya inyecta el *beacon* de Cloudflare Web Analytics**, aunque el repositorio no lo incluye. Con Lighthouse, que no tiene ese filtro, el *beacon* sí se descarga.
+**Ese error no es un defecto del sitio.** Lo causa el filtro `--allowed-origins` de Playwright MCP, que bloquea el script de Cloudflare Web Analytics (`static.cloudflareinsights.com` no está entre los orígenes permitidos). Un visitante normal no ve ese error. El sitio, por su parte, no genera errores ni advertencias en la consola. Producción inyecta ese script desde Cloudflare; el repositorio no lo incluye. Con Lighthouse, que no usa ese filtro, el script se descarga normalmente.
 
 ### 1.4 CSS publicado frente al repositorio (`curl` + `sha1sum`, 2026-12-10)
 
@@ -89,21 +89,26 @@ Las 18 responden `200`. Hay 9 fotos distintas de Unsplash, no 8 como estimaba la
 
 ### 1.6 Lighthouse móvil (Lighthouse 12.8.2, 2026-12-10, solo categoría Rendimiento)
 
-| Página | Puntaje | FCP | LCP | CLS | TBT | Speed Index | Peticiones | Peso total (B) |
-| :----- | ------: | --: | --: | --: | --: | ----------: | ---------: | -------------: |
-| `/` | 56 | 9,0 s | 10,1 s | 0,001 | 0 ms | 9,0 s | 30 | 1 765 316 |
-| `/galeria` | 73 | 1,9 s | 9,9 s | 0,016 | 0 ms | 3,2 s | 25 | 1 756 156 |
-| `/taller` | 69 | 3,0 s | 9,4 s | 0,002 | 0 ms | 3,6 s | 24 | 1 418 783 |
-| `/clases` | 70 | 2,8 s | 9,0 s | 0 | 0 ms | 3,3 s | 24 | 1 409 160 |
-| `/contacto` | 70 | 2,8 s | 9,0 s | 0 | 0 ms | 3,3 s | 23 | 1 344 722 |
+**Cifra de referencia: mediana de 3 corridas por página** (rango mín.–máx. entre corchetes). Corridas del 2026-12-10, entre 19:01 y 19:05 UTC, en el orden inicio → contacto, repetido tres veces.
 
-- Una sola corrida por página, entre 18:01 y 18:03 UTC. Las cifras de Lighthouse varían entre corridas; para comparar, usa las mismas condiciones y, si puedes, la mediana de varias corridas.
-- En cuatro de las cinco corridas (todas menos el inicio), Lighthouse advirtió que la CPU del equipo es más lenta de lo que espera, lo que puede bajar el puntaje.
+| Página | Puntaje | FCP | LCP | CLS | TBT | Speed Index |
+| :----- | ------: | --: | --: | --: | --: | ----------: |
+| `/` | 70 [56–86] | 2,7 s [1,9–8,8] | 10,0 s [4,0–10,2] | 0,000 [0,000–0,052] | 0 ms [0–0] | 3,2 s [2,0–8,8] |
+| `/galeria` | 73 [73–73] | 2,0 s [2,0–2,0] | 10,0 s [10,0–10,1] | 0,000 [0,000–0,000] | 0 ms [0–0] | 2,6 s [2,6–2,7] |
+| `/taller` | 73 [73–74] | 1,9 s [1,8–2,0] | 9,3 s [9,3–9,4] | 0,000 [0,000–0,000] | 0 ms [0–0] | 2,9 s [2,9–3,0] |
+| `/clases` | 73 [73–74] | 2,0 s [1,9–2,0] | 9,0 s [8,8–9,1] | 0,000 [0,000–0,000] | 0 ms [0–0] | 2,5 s [2,5–2,6] |
+| `/contacto` | 74 [73–88] | 2,0 s [1,8–2,9] | 8,8 s [3,1–9,0] | 0,000 [0,000–0,000] | 0 ms [0–0] | 2,8 s [2,6–3,1] |
+
+- **Advertencia de CPU** («The tested device appears to have a slower CPU than Lighthouse expects»): 0 de 15 corridas en esta tanda. En la primera corrida única (18:01–18:03 UTC) apareció en 4 de 5 (todas menos el inicio). El equipo es el mismo; la carga del equipo varía entre momentos.
+- El inicio y el contacto tienen rangos amplios: una de sus tres corridas salió mucho mejor (LCP de 4,0 s y 3,1 s). La mediana descarta esos extremos. Para comparar una mejora, repite 3 corridas con este mismo comando y compara medianas.
+- Comando: `pnpm dlx lighthouse@12.8.2 <url> --form-factor=mobile --only-categories=performance --output=json --chrome-flags="--headless=new" --quiet`.
+
+Corrida única previa (18:01–18:03 UTC), como referencia, no como cifra base: puntaje 56 / 73 / 69 / 70 / 70; LCP 10,1 / 9,9 / 9,4 / 9,0 / 9,0 s; CLS 0,001 / 0,016 / 0,002 / 0 / 0, en el orden inicio, galería, taller, clases, contacto. Peticiones según Lighthouse: 30 / 25 / 24 / 24 / 23, y peso total: 1 765 316 / 1 756 156 / 1 418 783 / 1 409 160 / 1 344 722 B.
 - Elemento LCP: en el inicio, la imagen de la portada (`header.hero … figure.hero-pane > img`); en la galería, la primera obra (`article.reveal > figure > img`).
 - Lighthouse cuenta más peticiones que Playwright porque incluye el *beacon* y sus consecuencias, y mide en 412 px.
 
 ## 2. Lo que no se pudo medir
 
-- **INP:** necesita interacción de personas reales (datos de campo); Lighthouse no lo mide. PENDIENTE_DESARROLLADOR: pedido en «Evidencia del desarrollador» de la iteración 01-02.
-- **Datos de campo (CrUX) de LCP, CLS e INP:** con un sitio de poco tráfico, PageSpeed Insights probablemente no los tiene; queda incluido en el mismo pedido.
+- **INP: sin datos.** Necesita interacción de personas reales (datos de campo), y Lighthouse no lo mide. Tampoco hay cifra del desarrollador al 2026-12-10. Si más adelante aparece en el panel de Cloudflare Web Analytics, se agrega con su fecha y su fuente.
+- **Datos de campo de LCP y CLS:** sin datos, por el mismo motivo.
 - **Peso de las imágenes diferidas** que se cargan al desplazarse: no se desplazó la página, porque hacerlo con Playwright requiere herramientas que interactúan con ella. Sus bytes individuales están en la tabla 1.5.

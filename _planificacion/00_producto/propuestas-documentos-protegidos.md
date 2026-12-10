@@ -14,6 +14,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | :- | :------------------ | :----- | :---- | :----- |
 | P-001 | `.claude/README.md` · secciones 2, 3 y 5 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
 | P-002 | `AGENTS.md` · secciones 1, 6 y 7 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 |
+| P-003 | `AGENTS.md` · sección 1 (Dominio) | Iteración 01-02 | 2026-12-10 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -128,4 +129,23 @@ python -m http.server 8000 --bind 127.0.0.1    # sirve el sitio solo en tu equip
 - En el navegador de Playwright MCP: ejecutar código en la página (`browser_run_code_unsafe`, y `browser_evaluate` o `browser_run_code` si una versión futura los trae), subir o soltar archivos locales (`browser_drop`, `browser_file_upload`), instalar navegadores (`browser_install`), usar el parámetro `filename` de cualquier herramienta (podría sobrescribir archivos del repositorio), escribir credenciales o datos personales, y navegar a sitios que no sean el servidor local (`http://localhost`) o el sitio de producción del proyecto. Los nombres de las herramientas cambian entre versiones de `@playwright/mcp`: al cambiar la versión en `.mcp.json`, repite el inventario y revisa las reglas `deny` de `.claude/settings.json`.
 
 … en Playwright MCP, abrir el sitio servido en local, tomar capturas y snapshots (sin `filename`), cambiar el tamaño de la ventana y leer la consola y las peticiones de red.
+```
+
+## P-003 · Dominio canónico decidido en `AGENTS.md`
+
+- **Documento:** `AGENTS.md`
+- **Sección:** 1 «Contexto en 30 segundos», viñeta «Dominio».
+- **Por qué:** el 2026-12-10, al iniciar la iteración 01-02, el desarrollador definió el canónico: `https://nataliamartinez.cl`. La medición mostró que `www` y `http` redirigen a él con `301`, que `natalia-martinez.pages.dev` no redirige (se tratará en la Épica 02) y que Cloudflare Pages sirve URL limpias (`/galeria`). El desarrollador decidió que los enlaces internos siguen con `.html` y que `canonical` y `og:url` usan la URL limpia. Si no se aplica, `AGENTS.md` sigue diciendo que el canónico está pendiente y un agente podría detener la 01-03 o elegir otro dominio.
+- **Estado:** Pendiente.
+
+**Texto actual** (copiado literalmente):
+
+```text
+- **Dominio:** publicado en Cloudflare Pages en `https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl`. Cuál es el canónico (el que usan `canonical` y Open Graph) es PENDIENTE_DESARROLLADOR.
+```
+
+**Texto propuesto:**
+
+```text
+- **Dominio:** publicado en Cloudflare Pages. El canónico es `https://nataliamartinez.cl` (el que usan `canonical` y Open Graph, con la URL limpia que sirve Cloudflare, por ejemplo `https://nataliamartinez.cl/galeria`); `https://www.nataliamartinez.cl` redirige a él con `301`. `https://natalia-martinez.pages.dev` sirve el mismo sitio sin redirigir: se resuelve en la Épica 02.
 ```

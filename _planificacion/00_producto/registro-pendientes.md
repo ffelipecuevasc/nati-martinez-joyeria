@@ -54,6 +54,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Metadatos (`meta description`, Open Graph, canonical) en las cinco páginas (AUD-01-005) | Mejora | — | 01-03 | Pendiente |
 | Media | `<h1>` en `contacto.html` (AUD-01-006) | Corrección | — | 01-03 | Pendiente |
 | Media | Dimensiones explícitas en las 18 imágenes (AUD-01-004) | Mejora | — | 01-04 | Pendiente |
+| Media | Reducir Material Symbols (1 146 960 B, el 66 % al 89 % del peso de cada página, línea base 01-02) | Mejora | — | Épica 01, iteración por crear | Pendiente |
 | Media | Licencias documentadas de las imágenes en uso (AUD-01-003) | Técnico | — | 01-04 | Pendiente |
 | Media | Enlaces reales de Instagram, Pinterest, términos y usuario de contacto (AUD-01-002) | Corrección | — | Épica 03 | Bloqueada |
 | Media | Refinamiento visual de las cinco páginas (RDA-009) | Mejora | — | 04-01 a 04-08 | Pendiente |
@@ -62,7 +63,8 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Leyendas de obras visibles sin pasar el mouse (AUD-02-003) | Corrección | — | 04-04 | Pendiente |
 | Media | Jerarquía de encabezados sin saltos (AUD-02-004) | Corrección | — | 04-05, 04-06 | Pendiente |
 | Media | Migrar el sitio a Cloudflare Workers con la configuración versionada (AUD-01-010) | Técnico | — | Épica 02 | Pendiente |
-| Media | Activar Cloudflare Web Analytics | Funcionalidad | — | Épica 02 | Pendiente |
+| Media | Cloudflare Web Analytics: ya activo en producción, inyectado por Cloudflare y ausente del repositorio (línea base 01-02); decidir en una RDA si se versiona y verificarlo tras la migración | Técnico | — | Épica 02 (02-04) | Pendiente |
+| Media | Decidir si `natalia-martinez.pages.dev` redirige al canónico (hoy `200`, sin redirigir) | Técnico | — | Épica 02 | Pendiente |
 | Media | Fotografías propias de la clienta en `static/img/` | Mejora | — | Épica 03 | Bloqueada |
 | Baja | Atributo `loading` en las 4 imágenes que no lo tienen (AUD-01-007) | Mejora | — | 01-04 | Pendiente |
 | Baja | Retirar `font-script`, `font-nav` y el comentario «PROPUESTA» de `tailwind.config.js` (AUD-01-009) | Técnico | — | 01-05 | Pendiente |
@@ -91,9 +93,6 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 
 | Tema | RDA o hallazgo | Responsable |
 | :--- | :------------- | :---------- |
-| Si `https://natalia-martinez.pages.dev` debe redirigir al canónico `https://nataliamartinez.cl`: hoy responde `200` con el sitio completo (`www` y `http` ya redirigen con `301`) | RDA-003, 01-02 | Desarrollador |
-| INP y datos de campo desde Cloudflare Web Analytics (PENDIENTE_DESARROLLADOR, pedido en «Evidencia del desarrollador» de la 01-02) | 01-02 | Desarrollador |
-| Si los enlaces internos pasan a URL limpias (`galeria`) para evitar el `308` de Cloudflare Pages, lo que exige cambiar AGENTS.md §9.7 | 01-02 | Desarrollador |
 | Si Cloudflare Pages ejecuta un comando de compilación o publica el repositorio tal cual | RDA-003, AUD-01-010 | Desarrollador |
 | Imagen para `og:image` | AUD-01-005 | Desarrollador |
 | Qué hacer con las 2 imágenes de `lh3.googleusercontent.com` | AUD-01-003 | Desarrollador |
@@ -112,8 +111,6 @@ Ideas detectadas durante el trabajo que no forman parte de lo comprometido, incl
 | `sitemap.xml` y `robots.txt` | Auditoría 01 | 2026-12-08 |
 | `.claude/settings.json` o `.mcp.json`: las herramientas permitidas `browser_take_screenshot`, `browser_snapshot`, `browser_console_messages`, `browser_network_requests` (y las sin regla `browser_find` y `browser_network_request`) aceptan `filename` y escriben archivos relativos a la raíz del proyecto. Evaluar fijar `--output-dir` fuera del repositorio o pasar esas escrituras a revisión | Iteración 01-01 | 2026-12-10 |
 | Verificación automatizada mínima (formateador o validador de HTML) en `package.json` | Auditoría 01 | 2026-12-08 |
-| Reducir Material Symbols (1 146 960 B, el 66 % al 89 % del peso de cada página): subconjunto con solo los íconos usados o SVG en línea. Cambia un recurso de terceros: requiere consulta | Iteración 01-02 | 2026-12-10 |
-| Revisar la fila «Activar Cloudflare Web Analytics» de la Épica 02: producción ya inyecta el *beacon* (y `email-decode.min.js`), aunque el repositorio no lo declara | Iteración 01-02 | 2026-12-10 |
 
 ## 7. Historial
 
@@ -128,4 +125,6 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-10 | Se aplican las propuestas de la 01-01: actualización de RDA-008 (`pnpm dlx`, `deny` nuevo, `--bind 127.0.0.1`, sin `filename`), plan técnico de la iteración con `pnpm dlx` y navegador con ventana visible; queda solo la propuesta de `--output-dir` ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)). |
 | 2026-12-10 | Iteración 01-01 Terminada tras la revisión del desarrollador ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)). |
 | 2026-12-10 | El desarrollador fija el dominio canónico `https://nataliamartinez.cl` al iniciar la 01-02. |
-| 2026-12-10 | Iteración 01-02 en revisión: [línea base de producción](linea-base-produccion.md) creada, con Material Symbols como principal peso y Lighthouse móvil 56–73 ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-02.md)). |
+| 2026-12-10 | Iteración 01-02 en revisión: [línea base de producción](linea-base-produccion.md) creada, con Material Symbols como principal peso y Lighthouse móvil 56–73 en una corrida única ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-02.md)). |
+| 2026-12-10 | Ajustes de la revisión de la 01-02: Lighthouse móvil pasa a mediana de 3 corridas por página (puntaje 70–74, LCP 8,8–10,0 s) e INP queda «sin datos» ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-02.md)). |
+| 2026-12-10 | Decisiones del desarrollador: `pages.dev` no redirige por ahora (Épica 02); los enlaces siguen con `.html` y `canonical`/`og:url` de la 01-03 usan la URL limpia; se reduce Material Symbols en una iteración nueva de la Épica 01; Web Analytics de la Épica 02 se reformula porque ya está activo. Propuesta P-003 para `AGENTS.md` §1. |

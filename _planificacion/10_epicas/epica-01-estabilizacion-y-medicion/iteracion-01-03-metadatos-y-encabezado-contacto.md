@@ -59,5 +59,6 @@ Que las cinco páginas tengan descripción, Open Graph y URL canónica, y que `c
 
 ### Del desarrollador
 
-- Dominio de producción (PENDIENTE_DESARROLLADOR).
+- Dominio de producción: resuelto el 2026-12-10. El canónico es `https://nataliamartinez.cl`.
+- URL de `canonical` y `og:url`: la URL limpia que sirve Cloudflare Pages, no la de `.html` (decisión del desarrollador del 2026-12-10, a partir de la línea base 01-02, donde `galeria.html` responde `308` a `/galeria`). Las cinco son `https://nataliamartinez.cl/`, `https://nataliamartinez.cl/galeria`, `https://nataliamartinez.cl/taller`, `https://nataliamartinez.cl/clases` y `https://nataliamartinez.cl/contacto`. Los enlaces internos siguen con `.html` (AGENTS.md §9.7).
 - Imagen para `og:image`: una foto propia de la clienta o una de las imágenes de maqueta con licencia documentada (PENDIENTE_DESARROLLADOR).

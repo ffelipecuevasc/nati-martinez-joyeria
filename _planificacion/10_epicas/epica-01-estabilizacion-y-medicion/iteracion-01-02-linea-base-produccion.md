@@ -33,7 +33,7 @@ Medir el sitio publicado en Cloudflare Pages y dejar sus cifras en `00_producto/
 
 - [x] `linea-base-produccion.md` tiene, para cada una de las cinco páginas, número de peticiones y peso transferido (o el motivo por el que no se midió), con fecha y fuente. Evidencia: tabla 1.2 (Playwright + `curl`, 2026-12-10).
 - [x] La tabla de imágenes remotas tiene las 18 imágenes con su código HTTP. Evidencia: tabla 1.5, 18 filas obtenidas con `grep` sobre `*.html`, todas `200`.
-- [x] Hay una cifra de LCP, CLS y Lighthouse móvil por página, o su pedido en «Evidencia del desarrollador». Evidencia: tabla 1.6 (Lighthouse 12.8.2, aprobado por el desarrollador). INP, que no es criterio, queda pedido abajo.
+- [x] Hay una cifra de LCP, CLS y Lighthouse móvil por página, o su pedido en «Evidencia del desarrollador». Evidencia: tabla 1.6 (Lighthouse 12.8.2, aprobado por el desarrollador; mediana y rango de 3 corridas por página). INP, que no es criterio, queda pedido abajo.
 - [x] El documento no contiene datos personales: solo conteos, tamaños, tiempos, fechas y estados. Evidencia: revisado; no cita correos, teléfonos ni contenido de las páginas.
 
 ## Evidencia del desarrollador
@@ -50,7 +50,7 @@ Medir el sitio publicado en Cloudflare Pages y dejar sus cifras en `00_producto/
 ### Qué necesita del desarrollador
 
 1. **Dato:** INP (y, si aparecen, LCP y CLS de campo) de `nataliamartinez.cl` · **Para qué criterio:** completa la línea base (no bloquea los criterios) · **Cómo obtenerlo:** producción ya inyecta el *beacon* de Cloudflare Web Analytics. En el panel de Cloudflare → Analytics & Logs → Web Analytics → sitio `nataliamartinez.cl` → pestaña «Core Web Vitals», últimos 7 días: anota INP, LCP y CLS (p75) y el número de visitas. Si no hay datos, prueba https://pagespeed.web.dev con `https://nataliamartinez.cl/` en «Móvil» y anota si muestra «Datos de usuarios reales» o dice que no hay suficientes.
-   - **Respuesta:**
+   - **Respuesta (2026-12-10):** el desarrollador no tiene la cifra. INP queda como «sin datos» en la línea base; no se estima.
 
 ## Fuera de alcance
 
