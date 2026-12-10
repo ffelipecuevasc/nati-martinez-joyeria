@@ -1,7 +1,7 @@
 # Iteración 01-02 · Línea base de producción
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-02-linea-base-produccion
 - **Depende de:** 01-01
 - **Especificación:** —
@@ -31,10 +31,26 @@ Medir el sitio publicado en Cloudflare Pages y dejar sus cifras en `00_producto/
 
 ## Criterios de aceptación
 
-- [ ] `linea-base-produccion.md` tiene, para cada una de las cinco páginas, número de peticiones y peso transferido (o el motivo por el que no se midió), con fecha y fuente.
-- [ ] La tabla de imágenes remotas tiene las 18 imágenes con su código HTTP.
-- [ ] Hay una cifra de LCP, CLS y Lighthouse móvil por página, o su pedido en «Evidencia del desarrollador».
-- [ ] El documento no contiene datos personales: solo conteos, tamaños, tiempos, fechas y estados.
+- [x] `linea-base-produccion.md` tiene, para cada una de las cinco páginas, número de peticiones y peso transferido (o el motivo por el que no se midió), con fecha y fuente. Evidencia: tabla 1.2 (Playwright + `curl`, 2026-12-10).
+- [x] La tabla de imágenes remotas tiene las 18 imágenes con su código HTTP. Evidencia: tabla 1.5, 18 filas obtenidas con `grep` sobre `*.html`, todas `200`.
+- [x] Hay una cifra de LCP, CLS y Lighthouse móvil por página, o su pedido en «Evidencia del desarrollador». Evidencia: tabla 1.6 (Lighthouse 12.8.2, aprobado por el desarrollador). INP, que no es criterio, queda pedido abajo.
+- [x] El documento no contiene datos personales: solo conteos, tamaños, tiempos, fechas y estados. Evidencia: revisado; no cita correos, teléfonos ni contenido de las páginas.
+
+## Evidencia del desarrollador
+
+- **Fecha y hora de las pruebas:** 2026-12-10 17:40–18:03 UTC
+- **Commit desplegado:** no se puede verificar desde fuera; el CSS publicado coincide byte a byte con el de `0a9cd49`.
+
+### Qué intentó el agente
+
+| Dato | Qué intentó | Por qué no pudo |
+| :--- | :---------- | :-------------- |
+| INP por página | Lighthouse 12.8.2 (navegación) | INP requiere interacciones reales; Lighthouse en modo navegación no lo reporta, y simular clics con Playwright no da un dato de campo |
+
+### Qué necesita del desarrollador
+
+1. **Dato:** INP (y, si aparecen, LCP y CLS de campo) de `nataliamartinez.cl` · **Para qué criterio:** completa la línea base (no bloquea los criterios) · **Cómo obtenerlo:** producción ya inyecta el *beacon* de Cloudflare Web Analytics. En el panel de Cloudflare → Analytics & Logs → Web Analytics → sitio `nataliamartinez.cl` → pestaña «Core Web Vitals», últimos 7 días: anota INP, LCP y CLS (p75) y el número de visitas. Si no hay datos, prueba https://pagespeed.web.dev con `https://nataliamartinez.cl/` en «Móvil» y anota si muestra «Datos de usuarios reales» o dice que no hay suficientes.
+   - **Respuesta:**
 
 ## Fuera de alcance
 
@@ -48,4 +64,4 @@ Medir el sitio publicado en Cloudflare Pages y dejar sus cifras en `00_producto/
 
 ### Del desarrollador
 
-- Dominio de producción (PENDIENTE_DESARROLLADOR).
+- Dominio de producción: resuelto el 2026-12-10, canónico `https://nataliamartinez.cl`.

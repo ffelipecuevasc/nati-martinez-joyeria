@@ -3,7 +3,7 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-10
-- **Iteración activa:** ninguna (siguiente: 01-02, Pendiente)
+- **Iteración activa:** 01-02 (En revisión)
 - **Próximo hito:** cierre de la Épica 01 (línea base medida y hallazgos técnicos cerrados), que habilita la Épica 04
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
@@ -20,7 +20,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | :-------- | :----- | :---- | :----- | :--------- | :-------- |
 | 00 | [Línea base](../10_epicas/epica-00-linea-base/definicion-epica-00.md) | 00 | Terminada | — | — |
 | 01-01 | [Playwright MCP con uso restringido](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-01-playwright-mcp.md) | 01 | Terminada | — | [bitacora-01-01.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md) |
-| 01-02 | [Línea base de producción](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-02-linea-base-produccion.md) | 01 | Pendiente | 01-01 | — |
+| 01-02 | [Línea base de producción](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-02-linea-base-produccion.md) | 01 | En revisión | 01-01 | [bitacora-01-02.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-02.md) |
 | 01-03 | [Metadatos y encabezado de contacto](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-03-metadatos-y-encabezado-contacto.md) | 01 | Pendiente | 01-01 | — |
 | 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | Pendiente | 01-02 | — |
 | 01-05 | [Limpieza de tokens sin uso](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-05-limpieza-de-tokens.md) | 01 | Pendiente | — | — |
@@ -50,7 +50,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Prioridad | Elemento | Tipo | Especificación | Iteración | Estado |
 | :-------- | :------- | :--- | :------------- | :-------- | :----- |
 | Alta | Reemplazar el WhatsApp de relleno de contacto por el número real, o retirarlo (AUD-01-001) | Corrección | — | — | Bloqueada |
-| Alta | Medir la línea base de producción | Técnico | — | 01-02 | Pendiente |
+| Alta | Medir la línea base de producción | Técnico | — | 01-02 | En revisión |
 | Media | Metadatos (`meta description`, Open Graph, canonical) en las cinco páginas (AUD-01-005) | Mejora | — | 01-03 | Pendiente |
 | Media | `<h1>` en `contacto.html` (AUD-01-006) | Corrección | — | 01-03 | Pendiente |
 | Media | Dimensiones explícitas en las 18 imágenes (AUD-01-004) | Mejora | — | 01-04 | Pendiente |
@@ -91,7 +91,9 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 
 | Tema | RDA o hallazgo | Responsable |
 | :--- | :------------- | :---------- |
-| Cuál de los tres dominios es el canónico (`https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl`, `https://www.nataliamartinez.cl`) y cuáles redirigen a él (condiciona `canonical` y Open Graph en 01-03 y las URL que mide 01-02) | RDA-003 | Desarrollador |
+| Si `https://natalia-martinez.pages.dev` debe redirigir al canónico `https://nataliamartinez.cl`: hoy responde `200` con el sitio completo (`www` y `http` ya redirigen con `301`) | RDA-003, 01-02 | Desarrollador |
+| INP y datos de campo desde Cloudflare Web Analytics (PENDIENTE_DESARROLLADOR, pedido en «Evidencia del desarrollador» de la 01-02) | 01-02 | Desarrollador |
+| Si los enlaces internos pasan a URL limpias (`galeria`) para evitar el `308` de Cloudflare Pages, lo que exige cambiar AGENTS.md §9.7 | 01-02 | Desarrollador |
 | Si Cloudflare Pages ejecuta un comando de compilación o publica el repositorio tal cual | RDA-003, AUD-01-010 | Desarrollador |
 | Imagen para `og:image` | AUD-01-005 | Desarrollador |
 | Qué hacer con las 2 imágenes de `lh3.googleusercontent.com` | AUD-01-003 | Desarrollador |
@@ -110,6 +112,8 @@ Ideas detectadas durante el trabajo que no forman parte de lo comprometido, incl
 | `sitemap.xml` y `robots.txt` | Auditoría 01 | 2026-12-08 |
 | `.claude/settings.json` o `.mcp.json`: las herramientas permitidas `browser_take_screenshot`, `browser_snapshot`, `browser_console_messages`, `browser_network_requests` (y las sin regla `browser_find` y `browser_network_request`) aceptan `filename` y escriben archivos relativos a la raíz del proyecto. Evaluar fijar `--output-dir` fuera del repositorio o pasar esas escrituras a revisión | Iteración 01-01 | 2026-12-10 |
 | Verificación automatizada mínima (formateador o validador de HTML) en `package.json` | Auditoría 01 | 2026-12-08 |
+| Reducir Material Symbols (1 146 960 B, el 66 % al 89 % del peso de cada página): subconjunto con solo los íconos usados o SVG en línea. Cambia un recurso de terceros: requiere consulta | Iteración 01-02 | 2026-12-10 |
+| Revisar la fila «Activar Cloudflare Web Analytics» de la Épica 02: producción ya inyecta el *beacon* (y `email-decode.min.js`), aunque el repositorio no lo declara | Iteración 01-02 | 2026-12-10 |
 
 ## 7. Historial
 
@@ -123,3 +127,5 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-10 | Se cierra el `PENDIENTE_DESARROLLADOR` del dominio de producción: `https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl`, ya en `--allowed-origins` de `.mcp.json`. Queda por decidir el canónico y las redirecciones. |
 | 2026-12-10 | Se aplican las propuestas de la 01-01: actualización de RDA-008 (`pnpm dlx`, `deny` nuevo, `--bind 127.0.0.1`, sin `filename`), plan técnico de la iteración con `pnpm dlx` y navegador con ventana visible; queda solo la propuesta de `--output-dir` ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)). |
 | 2026-12-10 | Iteración 01-01 Terminada tras la revisión del desarrollador ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)). |
+| 2026-12-10 | El desarrollador fija el dominio canónico `https://nataliamartinez.cl` al iniciar la 01-02. |
+| 2026-12-10 | Iteración 01-02 en revisión: [línea base de producción](linea-base-produccion.md) creada, con Material Symbols como principal peso y Lighthouse móvil 56–73 ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-02.md)). |
