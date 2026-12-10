@@ -1,7 +1,7 @@
 # Iteración 01-02 · Línea base de producción
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** En revisión
+- **Estado:** Terminada
 - **Rama sugerida:** iteracion/01-02-linea-base-produccion
 - **Depende de:** 01-01
 - **Especificación:** —
