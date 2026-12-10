@@ -10,6 +10,7 @@
 3. Metadatos para buscadores y redes (`meta description`, Open Graph y canonical) y `<h1>` en contacto (AUD-01-005, AUD-01-006).
 4. Imágenes con dimensiones explícitas, carga diferida correcta e inventario de licencias (AUD-01-003, AUD-01-004, AUD-01-007).
 5. Limpieza de tokens sin uso en `tailwind.config.js` (AUD-01-009).
+6. Reducción de la fuente de íconos Material Symbols a los íconos en uso, con `icon_names` (hallazgo de la línea base 01-02, decisión del desarrollador del 2026-12-10).
 
 ## Fuera de alcance
 
@@ -26,6 +27,7 @@
 | 01-03 | Metadatos y encabezado de contacto |
 | 01-04 | Dimensiones, carga y licencias de las imágenes |
 | 01-05 | Limpieza de tokens sin uso |
+| 01-06 | Reducción de la fuente de íconos (depende de 01-02; la 04-01 depende de ella) |
 
 ## Decisiones de la épica
 
@@ -39,7 +41,7 @@
 
 ## Criterio de término
 
-- Las cinco iteraciones están `Terminada`.
+- Las seis iteraciones están `Terminada`.
 - `linea-base-produccion.md` tiene cifras con fecha y fuente para las cinco páginas.
 - AUD-01-003 a AUD-01-007 y AUD-01-009 figuran como `Resuelto en 01-NN` en `auditoria-tecnica.md`, o como `Riesgo aceptado` con su constancia.
 

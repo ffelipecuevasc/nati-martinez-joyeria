@@ -24,7 +24,8 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 01-03 | [Metadatos y encabezado de contacto](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-03-metadatos-y-encabezado-contacto.md) | 01 | Pendiente | 01-01 | — |
 | 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | Pendiente | 01-02 | — |
 | 01-05 | [Limpieza de tokens sin uso](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-05-limpieza-de-tokens.md) | 01 | Pendiente | — | — |
-| 04-01 | [Bases del refinamiento visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-01-bases-visuales.md) | 04 | Pendiente | 01-04, 01-05 | — |
+| 01-06 | [Reducción de la fuente de íconos](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-06-reduccion-fuente-iconos.md) | 01 | Pendiente | 01-02 | — |
+| 04-01 | [Bases del refinamiento visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-01-bases-visuales.md) | 04 | Pendiente | 01-04, 01-05, 01-06 | — |
 | 04-02 | [Navegación y pie](../10_epicas/epica-04-refinamiento-visual/iteracion-04-02-navegacion-y-pie.md) | 04 | Pendiente | 04-01 | — |
 | 04-03 | [Portada del inicio](../10_epicas/epica-04-refinamiento-visual/iteracion-04-03-portada-inicio.md) | 04 | Pendiente | 04-02 | — |
 | 04-04 | [Inicio · obras de autor y contacto](../10_epicas/epica-04-refinamiento-visual/iteracion-04-04-inicio-obras-y-contacto.md) | 04 | Pendiente | 04-01 | — |
@@ -54,7 +55,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Metadatos (`meta description`, Open Graph, canonical) en las cinco páginas (AUD-01-005) | Mejora | — | 01-03 | Pendiente |
 | Media | `<h1>` en `contacto.html` (AUD-01-006) | Corrección | — | 01-03 | Pendiente |
 | Media | Dimensiones explícitas en las 18 imágenes (AUD-01-004) | Mejora | — | 01-04 | Pendiente |
-| Media | Reducir Material Symbols (1 146 960 B, el 66 % al 89 % del peso de cada página, línea base 01-02) | Mejora | — | Épica 01, iteración por crear | Pendiente |
+| Media | Reducir Material Symbols (1 146 960 B, el 66 % al 89 % del peso de cada página, línea base 01-02) | Mejora | — | 01-06 | Pendiente |
 | Media | Licencias documentadas de las imágenes en uso (AUD-01-003) | Técnico | — | 01-04 | Pendiente |
 | Media | Enlaces reales de Instagram, Pinterest, términos y usuario de contacto (AUD-01-002) | Corrección | — | Épica 03 | Bloqueada |
 | Media | Refinamiento visual de las cinco páginas (RDA-009) | Mejora | — | 04-01 a 04-08 | Pendiente |
@@ -128,3 +129,4 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-10 | Iteración 01-02 en revisión: [línea base de producción](linea-base-produccion.md) creada, con Material Symbols como principal peso y Lighthouse móvil 56–73 en una corrida única ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-02.md)). |
 | 2026-12-10 | Ajustes de la revisión de la 01-02: Lighthouse móvil pasa a mediana de 3 corridas por página (puntaje 70–74, LCP 8,8–10,0 s) e INP queda «sin datos» ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-02.md)). |
 | 2026-12-10 | Decisiones del desarrollador: `pages.dev` no redirige por ahora (Épica 02); los enlaces siguen con `.html` y `canonical`/`og:url` de la 01-03 usan la URL limpia; se reduce Material Symbols en una iteración nueva de la Épica 01; Web Analytics de la Épica 02 se reformula porque ya está activo. Propuesta P-003 para `AGENTS.md` §1. |
+| 2026-12-10 | Iteración [01-06 · Reducción de la fuente de íconos](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-06-reduccion-fuente-iconos.md) creada (Pendiente, depende de 01-02); la 04-01 pasa a depender también de 01-06. Regla de `icon_names` en las iteraciones 04-01 a 04-07 y propuesta P-004 para `DESIGN.md`. |

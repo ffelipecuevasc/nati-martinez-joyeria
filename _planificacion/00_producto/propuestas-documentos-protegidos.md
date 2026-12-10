@@ -15,6 +15,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-001 | `.claude/README.md` · secciones 2, 3 y 5 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
 | P-002 | `AGENTS.md` · secciones 1, 6 y 7 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 |
 | P-003 | `AGENTS.md` · sección 1 (Dominio) | Iteración 01-02 | 2026-12-10 | Pendiente |
+| P-004 | `DESIGN.md` · sección 6 «Iconografía» | Planificación de la 01-06 | 2026-12-10 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -148,4 +149,23 @@ python -m http.server 8000 --bind 127.0.0.1    # sirve el sitio solo en tu equip
 
 ```text
 - **Dominio:** publicado en Cloudflare Pages. El canónico es `https://nataliamartinez.cl` (el que usan `canonical` y Open Graph, con la URL limpia que sirve Cloudflare, por ejemplo `https://nataliamartinez.cl/galeria`); `https://www.nataliamartinez.cl` redirige a él con `301`. `https://natalia-martinez.pages.dev` sirve el mismo sitio sin redirigir: se resuelve en la Épica 02.
+```
+
+## P-004 · Todo ícono nuevo se agrega a `icon_names`
+
+- **Documento:** `DESIGN.md`
+- **Sección:** 6 «Iconografía», primer párrafo.
+- **Por qué:** la iteración 01-06 pedirá a Google Fonts solo los íconos en uso con el parámetro `icon_names`, porque la fuente completa pesa 1 146 960 B (línea base 01-02). Con ese parámetro, un ícono que no está en la lista no tiene glifo y se ve como texto (por ejemplo, la palabra «east»). Si no se aplica, una iteración de la Épica 04 que sume un ícono lo romperá sin que `DESIGN.md` lo advierta. Conviene aplicarla cuando la 01-06 esté `Terminada`, porque antes el `<link>` no tiene `icon_names`.
+- **Estado:** Pendiente.
+
+**Texto actual** (copiado literalmente):
+
+```text
+Material Symbols Outlined, por Google Fonts (eje de peso 100–700 y relleno 0–1), como ligaduras dentro de `<span class="material-symbols-outlined">`.
+```
+
+**Texto propuesto:**
+
+```text
+Material Symbols Outlined, por Google Fonts (eje de peso 100–700 y relleno 0–1), como ligaduras dentro de `<span class="material-symbols-outlined">`. El `<link>` pide solo los íconos en uso con el parámetro `icon_names`, en orden alfabético. **Todo ícono nuevo, incluido el que el JavaScript escribe en `textContent`, se agrega a `icon_names` en las cinco páginas y a la tabla de abajo**; si no, se ve como texto.
 ```

@@ -63,4 +63,4 @@ Dar a las secciones de taller y clases del inicio una jerarquía clara y una com
 
 ### Del desarrollador
 
-- Ninguno.
+- Si la iteración agrega un ícono de Material Symbols, su nombre se suma a `icon_names` del `<link>` de las cinco páginas, en orden alfabético (regla de la 01-06; propuesta P-004 para `DESIGN.md`). Sin eso, el ícono se ve como texto.
