@@ -1,7 +1,7 @@
 # Iteración 01-04 · Dimensiones, carga y licencias de las imágenes
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** En revisión
+- **Estado:** Terminada
 - **Rama sugerida:** iteracion/01-04-imagenes-dimensiones-y-licencias
 - **Depende de:** 01-02
 - **Especificación:** —
