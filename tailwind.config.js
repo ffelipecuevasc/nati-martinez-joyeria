@@ -31,7 +31,7 @@ export default {
                     base: "#b69a74",   // camel tostado
                     dark: "#9e815d",   // sombra cálida
                     accent: "#c9b496", // arena / beige medio
-                    deep: "#7d6340",   // PROPUESTA · camel profundo apto para texto (AA sobre crema)
+                    deep: "#7d6340",   // acento de texto e interacción en claro (rol accent)
                 },
                 surface: {
                     light: "#ffffff",
@@ -51,9 +51,7 @@ export default {
                 primary: ['"Playfair Display"', "serif"],   // títulos, en itálica
                 secondary: ["Cinzel", "serif"],             // rótulos en mayúsculas
                 body: ["Montserrat", "sans-serif"],         // texto corrido (light/regular)
-                /* v2 — adoptados de la config sugerida, solo con fuentes cargables */
-                script: ['"Pinyon Script"', '"Great Vibes"', "cursive"], // logotipo. Requiere cargarla en el <link> de Google Fonts.
-                nav: ["Montserrat", "Jost", '"Tenor Sans"', "sans-serif"],
+                /* Pila por defecto del documento */
                 sans: ["Montserrat", "Inter", "-apple-system", "sans-serif"],
                 // Inspiración comercial NO usable sin licencia: 'Shelley Script', 'Werdet Script', 'Brilliant Cut Pro'
             },

@@ -18,6 +18,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-004 | `DESIGN.md` · sección 6 «Iconografía» | Planificación de la 01-06 | 2026-12-10 | Pendiente |
 | P-005 | `DESIGN.md` · sección 7 «Imágenes» | Iteración 01-03 | 2026-12-10 | Pendiente |
 | P-006 | `DESIGN.md` · sección 7 «Imágenes» (licencias e inventario de ranuras) | Iteración 01-04 | 2026-12-10 | Pendiente |
+| P-007 | `DESIGN.md` · secciones 3 y 9 (tokens de fuente retirados) | Iteración 01-05 | 2026-12-10 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -243,4 +244,31 @@ Material Symbols Outlined, por Google Fonts (eje de peso 100–700 y relleno 0�
 | Imagen Open Graph | `<head>` | 1 | 1200 × 630 (1,91:1) | — |
 
 Al reemplazar una foto, se miden de nuevo su `width` y su `height` sobre lo que entrega la URL o el archivo.
+```
+
+## P-007 · `DESIGN.md` sin los tokens de fuente retirados
+
+- **Documento:** `DESIGN.md`
+- **Secciones:** 3 «Tipografía» (párrafo de `font-script` y `font-nav`) y 9 «Implementación de los tokens» (lista de `fontFamily`).
+- **Por qué:** la iteración 01-05 retiró `fontFamily.script` y `fontFamily.nav` de `tailwind.config.js` ([bitácora 01-05](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md)). Si no se aplica, `DESIGN.md` describe tokens que ya no existen, y un agente podría usar `font-script` sin que genere CSS.
+- **Estado:** Pendiente.
+
+**Texto actual** (copiado literalmente):
+
+```text
+`font-script` (Pinyon Script, Great Vibes) y `font-nav` (Montserrat, Jost, Tenor Sans) existen en la configuración pero **no se usan**: el logotipo va en Playfair Display itálica y los rótulos en Cinzel. No se cargan fuentes para ellos.
+```
+
+```text
+junto con `fontFamily` (`primary`, `secondary`, `body`, `script`, `nav`, `sans`),
+```
+
+**Texto propuesto:**
+
+```text
+No hay otras familias: el logotipo va en Playfair Display itálica y los rótulos en Cinzel. Los tokens `font-script` y `font-nav` se retiraron en la iteración 01-05 (RDA-006); no se agregan fuentes sin una RDA.
+```
+
+```text
+junto con `fontFamily` (`primary`, `secondary`, `body`, `sans`),
 ```

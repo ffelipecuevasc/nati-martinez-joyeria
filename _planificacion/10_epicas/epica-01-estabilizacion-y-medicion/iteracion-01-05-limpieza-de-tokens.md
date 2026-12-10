@@ -1,7 +1,7 @@
 # Iteración 01-05 · Limpieza de tokens sin uso
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-05-limpieza-de-tokens
 - **Depende de:** —
 - **Especificación:** —
@@ -35,10 +35,10 @@ Retirar de `tailwind.config.js` los tokens que el sitio no usa y el comentario �
 
 ## Criterios de aceptación
 
-- [ ] `grep` no encuentra `font-script` ni `font-nav` en `*.html`, `static/` ni `tailwind.config.js`.
-- [ ] `git diff --stat static/css/output/tailwind.css` no muestra cambios después de `pnpm run build`.
-- [ ] `pnpm run build` termina sin errores ni la advertencia `No utility classes were detected`.
-- [ ] La propuesta para `DESIGN.md` está registrada.
+- [x] `grep` no encuentra `font-script` ni `font-nav` en `*.html`, `static/` ni `tailwind.config.js`.
+- [x] `git diff --stat static/css/output/tailwind.css` no muestra cambios después de `pnpm run build`.
+- [x] `pnpm run build` termina sin errores ni la advertencia `No utility classes were detected`.
+- [x] La propuesta para `DESIGN.md` está registrada.
 
 ## Fuera de alcance
 

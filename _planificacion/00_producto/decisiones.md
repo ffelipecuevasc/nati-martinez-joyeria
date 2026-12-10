@@ -61,6 +61,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Decisión:** `tailwind.config.js` y `postcss.config.js` con `export default`; `content: ["./*.html", "./static/**/*.js"]`; se conservan los alias `primary`, `secondary` y `body` (fuentes) y los roles `background`, `main`, `title`, `secondary`, `accent`, más `ornament`; en las pilas de fuentes solo van fuentes que se pueden cargar.
 **Alternativas consideradas:** la configuración sugerida tal cual. Se descartó porque, con `"type": "module"`, `module.exports` no carga y Tailwind compila sin utilidades; los globs de Next.js no escanean nada; quitar los alias rompía unos 300 usos en el HTML, y las fuentes comerciales nunca resuelven en el navegador.
 **Consecuencias:** la configuración nueva generó el mismo conjunto de 462 selectores que la anterior. Quedan tokens sin uso (`font-script`, `font-nav`, `brand.light` fuera del favicon) y un comentario «PROPUESTA» sobre `brand.deep`, ya aceptado (RDA-005); su limpieza está en el backlog.
+**Actualización 2026-12-10:** la iteración 01-05 retiró `font-script` y `font-nav` y el comentario «PROPUESTA» de `tailwind.config.js`, con el CSS compilado idéntico (mismo SHA-256). `brand.light` se conserva (favicon y 04-02). La decisión no cambia ([bitácora 01-05](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md)).
 
 ---
 
@@ -85,6 +86,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Decisión:** los rótulos siguen en Cinzel (`font-secondary`) y el logotipo en Playfair Display itálica (`font-primary`). No se cargan fuentes nuevas.
 **Alternativas consideradas:** migrar rótulos y logotipo a `font-nav` y `font-script`, descartado.
 **Consecuencias:** `font-script` y `font-nav` quedan sin uso en la configuración hasta su limpieza (backlog).
+**Actualización 2026-12-10:** la iteración 01-05 retiró `font-script` y `font-nav` de `tailwind.config.js`; la tipografía en uso no cambia ([bitácora 01-05](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md)).
 
 ---
 
