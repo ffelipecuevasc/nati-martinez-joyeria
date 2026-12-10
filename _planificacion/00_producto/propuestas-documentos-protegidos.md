@@ -17,6 +17,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-003 | `AGENTS.md` · sección 1 (Dominio) | Iteración 01-02 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
 | P-004 | `DESIGN.md` · sección 6 «Iconografía» | Planificación de la 01-06 | 2026-12-10 | Pendiente |
 | P-005 | `DESIGN.md` · sección 7 «Imágenes» | Iteración 01-03 | 2026-12-10 | Pendiente |
+| P-006 | `DESIGN.md` · sección 7 «Imágenes» (licencias e inventario de ranuras) | Iteración 01-04 | 2026-12-10 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -196,4 +197,50 @@ Material Symbols Outlined, por Google Fonts (eje de peso 100–700 y relleno 0�
 
 ```text
 | Colgante «Tierra Nómada» (index, galería y `static/img/og-imagen.jpg` para `og:image`) | `images.unsplash.com/photo-1746458258667-63bf641e4db3` | Lena Laurentez |
+```
+
+## P-006 · Licencias completas e inventario de ranuras en `DESIGN.md`
+
+- **Documento:** `DESIGN.md`
+- **Sección:** 7 «Imágenes», punto 4 (tabla de licencias) y un punto nuevo 6.
+- **Por qué:** la iteración 01-04 inventarió las 11 fotos en uso y las 8 ranuras de imagen del sitio ([bitácora 01-04](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04.md)). Hoy la tabla de §7 cubre 4 de las 11 fotos y no dice que **todas** son marcadores de posición. Si no se aplica, el próximo agente no sabrá qué imágenes son provisionales ni en qué formato pedirle las fotos a la clienta (Épica 03). Si se aplica P-005 antes, combina las dos.
+- **Estado:** Pendiente.
+
+**Texto actual** (copiado literalmente):
+
+```text
+4. **Licencias:** no se usan imágenes con derechos de terceros sin licencia confirmada. Imágenes de maqueta documentadas, todas de Unsplash con Unsplash License (uso comercial gratuito, sin atribución obligatoria):
+```
+
+**Texto propuesto** (reemplaza el párrafo y la tabla del punto 4, y agrega el punto 6):
+
+```text
+4. **Licencias:** no se usan imágenes con derechos de terceros sin licencia confirmada. **Todas las imágenes actuales son marcadores de posición ficticios, no de la clienta; se reemplazan en la Épica 03.** Inventario (iteración 01-04):
+
+| Uso | URL base | Licencia |
+| :-- | :------- | :------- |
+| Portada panel 1 (index), taller fila 3, clases nivel 01, fondo de contacto | `images.unsplash.com/photo-1617038220319` | Unsplash License, autor sin registrar, provisional |
+| Portada panel 2 (index) | `images.unsplash.com/photo-1600003263720` | Unsplash License, autor sin registrar, provisional |
+| Obra «Génesis» (index, galería) | `images.unsplash.com/photo-1611591437281` | Unsplash License, autor sin registrar, provisional |
+| Colgante «Tierra Nómada» (index, galería, `static/img/og-imagen.jpg`) | `images.unsplash.com/photo-1746458258667-63bf641e4db3` | Unsplash License, Lena Laurentez |
+| Obra «Luz de Viento» (index, galería) | `images.unsplash.com/photo-1535632066927` | Unsplash License, autor sin registrar, provisional |
+| Brazalete «Erosión» (galería) | `images.unsplash.com/photo-1708221235482-a6e2a807198f` | Unsplash License, Oscar Ramirez |
+| Orfebre en su banco (clases nivel 02, taller fila 2) | `images.unsplash.com/photo-1772442125267-7640b4b5f2fe` | Unsplash License, GN Group |
+| Mesa de trabajo con herramientas (clases nivel 03, taller fila 1) | `images.unsplash.com/photo-1659032882718-3e54e7da86ab` | Unsplash License, Ruan Richard Rodrigues |
+| Portada panel 3 y marco «Raíces & Materia» (index) | `lh3.googleusercontent.com/aida-public/…` (2) | Desconocida y URL no permanente; riesgo aceptado por el desarrollador hasta la Épica 03 |
+
+6. **Ranuras de imagen** (para pedir fotos a la clienta; relaciones de las clases actuales y de la Épica 04):
+
+| Ranura | Página | Fotos | Relación | Ancho máx. a 1440 px |
+| :----- | :----- | :---- | :------- | :------------------- |
+| Portada (tríptico) | index | 3 | Vertical, ~3:4 (llena 1/3 de la portada) | ≈ 477 px |
+| Obras de autor | index | 3 | 3:4 (04-04: «Génesis» 4:5, las otras 3:4) | ≈ 368 px |
+| Marco «Raíces & Materia» | index | 1 | 4:5 | ≈ 437 px |
+| Obras de la galería | galeria | 4 | 4:5 móvil, 3:4 desde `md` | ≈ 705 px |
+| Filas del taller | taller | 3 | 4:5 | 552 px |
+| Niveles de clases | clases | 3 | 1:1, 3:4 desde `xl` | ≈ 420 px |
+| Fondo de contacto | contacto | 1 | La de la ventana (`fixed inset-0`) | Ancho de la ventana |
+| Imagen Open Graph | `<head>` | 1 | 1200 × 630 (1,91:1) | — |
+
+Al reemplazar una foto, se miden de nuevo su `width` y su `height` sobre lo que entrega la URL o el archivo.
 ```

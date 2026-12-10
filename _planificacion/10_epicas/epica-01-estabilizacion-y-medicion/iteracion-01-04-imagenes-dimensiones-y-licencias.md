@@ -1,7 +1,7 @@
 # Iteración 01-04 · Dimensiones, carga y licencias de las imágenes
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-04-imagenes-dimensiones-y-licencias
 - **Depende de:** 01-02
 - **Especificación:** —
@@ -39,11 +39,11 @@ Que todas las imágenes tengan dimensiones explícitas, el atributo de carga cor
 
 ## Criterios de aceptación
 
-- [ ] 0 `<img>` sin `width` y `height`, y 0 sin `loading` en las cinco páginas (conteo con un script o `grep`).
-- [ ] Cada imagen en uso tiene licencia documentada en el inventario; ninguna queda como «desconocida» sin decisión del desarrollador.
-- [ ] Las capturas antes y después no muestran diferencias.
-- [ ] El CLS de cada página es igual o menor que el de `linea-base-produccion.md`.
-- [ ] La propuesta para `DESIGN.md` está registrada.
+- [x] 0 `<img>` sin `width` y `height`, y 0 sin `loading` en las cinco páginas (conteo con un script o `grep`).
+- [x] Cada imagen en uso tiene licencia documentada en el inventario; ninguna queda como «desconocida» sin decisión del desarrollador.
+- [x] Las capturas antes y después no muestran diferencias.
+- [x] El CLS de cada página es igual o menor que el de `linea-base-produccion.md`.
+- [x] La propuesta para `DESIGN.md` está registrada.
 
 ## Fuera de alcance
 

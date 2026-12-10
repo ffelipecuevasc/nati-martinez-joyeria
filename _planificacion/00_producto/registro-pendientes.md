@@ -3,7 +3,7 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-10
-- **Iteración activa:** ninguna
+- **Iteración activa:** 01-04 (en revisión)
 - **Próximo hito:** cierre de la Épica 01 (línea base medida y hallazgos técnicos cerrados), que habilita la Épica 04
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
@@ -22,7 +22,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 01-01 | [Playwright MCP con uso restringido](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-01-playwright-mcp.md) | 01 | Terminada | — | [bitacora-01-01.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md) |
 | 01-02 | [Línea base de producción](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-02-linea-base-produccion.md) | 01 | Terminada | 01-01 | [bitacora-01-02.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-02.md) |
 | 01-03 | [Metadatos y encabezado de contacto](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-03-metadatos-y-encabezado-contacto.md) | 01 | Terminada | 01-01 | [bitacora-01-03.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-03.md) · [bitacora-01-03-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-03-produccion.md) |
-| 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | Pendiente | 01-02 | — |
+| 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | En revisión | 01-02 | [bitacora-01-04.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04.md) |
 | 01-05 | [Limpieza de tokens sin uso](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-05-limpieza-de-tokens.md) | 01 | Pendiente | — | — |
 | 01-06 | [Reducción de la fuente de íconos](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-06-reduccion-fuente-iconos.md) | 01 | Pendiente | 01-02 | — |
 | 04-01 | [Bases del refinamiento visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-01-bases-visuales.md) | 04 | Pendiente | 01-04, 01-05, 01-06 | — |
@@ -51,9 +51,9 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Prioridad | Elemento | Tipo | Especificación | Iteración | Estado |
 | :-------- | :------- | :--- | :------------- | :-------- | :----- |
 | Alta | Reemplazar el WhatsApp de relleno de contacto por el número real, o retirarlo (AUD-01-001) | Corrección | — | — | Bloqueada |
-| Media | Dimensiones explícitas en las 18 imágenes (AUD-01-004) | Mejora | — | 01-04 | Pendiente |
+| Media | Dimensiones explícitas en las 18 imágenes (AUD-01-004) | Mejora | — | 01-04 | En revisión |
 | Media | Reducir Material Symbols (1 146 960 B, el 66 % al 89 % del peso de cada página, línea base 01-02) | Mejora | — | 01-06 | Pendiente |
-| Media | Licencias documentadas de las imágenes en uso (AUD-01-003) | Técnico | — | 01-04 | Pendiente |
+| Media | Licencias documentadas de las imágenes en uso (AUD-01-003) | Técnico | — | 01-04 | En revisión |
 | Media | Enlaces reales de Instagram, Pinterest, términos y usuario de contacto (AUD-01-002) | Corrección | — | Épica 03 | Bloqueada |
 | Media | Refinamiento visual de las cinco páginas (RDA-009) | Mejora | — | 04-01 a 04-08 | Pendiente |
 | Media | «Explorar Catálogo Completo» enlazado a la galería (AUD-02-001) | Corrección | — | 04-04 | Pendiente |
@@ -64,7 +64,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Cloudflare Web Analytics: ya activo en producción, inyectado por Cloudflare y ausente del repositorio (línea base 01-02); decidir en una RDA si se versiona y verificarlo tras la migración | Técnico | — | Épica 02 (02-04) | Pendiente |
 | Media | Decidir si `natalia-martinez.pages.dev` redirige al canónico (hoy `200`, sin redirigir) | Técnico | — | Épica 02 | Pendiente |
 | Media | Fotografías propias de la clienta en `static/img/` | Mejora | — | Épica 03 | Bloqueada |
-| Baja | Atributo `loading` en las 4 imágenes que no lo tienen (AUD-01-007) | Mejora | — | 01-04 | Pendiente |
+| Baja | Atributo `loading` en las imágenes que no lo tienen (AUD-01-007; eran 5, no 4) | Mejora | — | 01-04 | En revisión |
 | Baja | Retirar `font-script`, `font-nav` y el comentario «PROPUESTA» de `tailwind.config.js` (AUD-01-009) | Técnico | — | 01-05 | Pendiente |
 | Baja | Marca unificada en `<title>` y pie, y año del pie (AUD-01-008) | Corrección | — | Épica 03 | Bloqueada |
 | Alta | Configurar Playwright MCP con uso restringido (RDA-008) | Técnico | — | 01-01 | Terminada |
@@ -95,7 +95,6 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 | Tema | RDA o hallazgo | Responsable |
 | :--- | :------------- | :---------- |
 | Si Cloudflare Pages ejecuta un comando de compilación o publica el repositorio tal cual | RDA-003, AUD-01-010 | Desarrollador |
-| Qué hacer con las 2 imágenes de `lh3.googleusercontent.com` | AUD-01-003 | Desarrollador |
 | Formatos y optimización de las fotografías reales (`DESIGN.md`, sección 7) | — | Desarrollador |
 | Razones originales para no usar un framework ni subir a Tailwind 4 | RDA-002 | Desarrollador |
 | Licencia del código y reserva de marca (`README.md`, sección 8) | — | Desarrollador |
@@ -132,3 +131,5 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-10 | Iteración 01-02 Terminada tras la revisión del desarrollador ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-02.md)). |
 | 2026-12-10 | Iteración 01-03 en revisión: description, canonical y Open Graph en las cinco páginas; `og-imagen.jpg` de 1200 × 630 (206 677 B); `<h1 class="sr-only">` en contacto; AUD-01-005 y AUD-01-006 cerrados; se decide `og:image` y se propone P-005 ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-03.md)). |
 | 2026-12-10 | Iteración 01-03 Terminada tras verificarla en producción: 11 metaetiquetas una vez por página, `canonical` = `og:url` = URL final sin redirección, `og-imagen.jpg` con `200` `image/jpeg` de 206 677 B ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-03-produccion.md)). |
+| 2026-12-10 | Decisión del desarrollador: todas las imágenes actuales son marcadores de posición que se reemplazan en la Épica 03; las 2 de `lh3` se mantienen con su riesgo aceptado (licencia desconocida, URL no permanente) y los autores de Unsplash no se investigan. |
+| 2026-12-10 | Iteración 01-04 en revisión: `width`/`height` medidos y `loading` en las 18 `<img>` (eran 5 sin `loading`), CLS 0,000 en 15/15 corridas, inventario de licencias y de ranuras de foto; AUD-01-003, 004 y 007 cerrados; propuesta P-006 ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04.md)). |
