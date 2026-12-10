@@ -72,7 +72,6 @@ Usa siempre pnpm. Nunca npm ni yarn: generan otro archivo de bloqueo. No dejes s
 
 - **Servidor local siempre con `--bind 127.0.0.1`:** sin esa opción escucha en toda la red local y expone la carpeta del repositorio, incluido `.git`. Los permisos de Claude Code solo aceptan ese comando exacto.
 - **Playwright MCP** se lanza desde `.mcp.json` con `cmd /c pnpm dlx`. `npx` no sirve en este proyecto: el `devEngines` de `package.json` lo rechaza (`EBADDEVENGINES`).
-
 - **Sirve siempre por HTTP** (el comando de arriba o Live Server de WebStorm). Abrir los `.html` con `file://` bloquea los ES Modules: el JavaScript no corre y el contenido `.reveal` queda invisible. No es un error del código.
 - Después de agregar o cambiar clases de Tailwind o de editar `styles.css`, ejecuta `pnpm run build`. El CSS compilado **se versiona** (no está en `.gitignore`) porque es el archivo que se publica.
 

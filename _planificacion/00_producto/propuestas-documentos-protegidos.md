@@ -12,7 +12,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 
 | ID | Documento y sección | Origen | Fecha | Estado |
 | :- | :------------------ | :----- | :---- | :----- |
-| P-001 | `.claude/README.md` · secciones 2, 3 y 5 | Iteración 01-01 | 2026-12-10 | Pendiente |
+| P-001 | `.claude/README.md` · secciones 2, 3 y 5 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
 | P-002 | `AGENTS.md` · secciones 1, 6 y 7 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
@@ -20,6 +20,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 - **Documento:** `.claude/README.md`
 - **Sección:** 2 «Cómo se resuelven las reglas», 3 «`allow` · Sin consulta» (fila «Comandos del proyecto») y 5 «`deny` · Prohibido» (filas «Comandos del proyecto», «Git», «Sistema y servicios» y «Sistema y servicios (HTML y Tailwind)»).
 - **Por qué:** en la iteración 01-01 el desarrollador cambió `.claude/settings.json`: el servidor local quedó en `allow` solo con `--bind 127.0.0.1`, el `deny` sumó reglas de PowerShell y las herramientas `browser_run_code_unsafe` y `browser_drop`, y se agregó `"disableBypassPermissionsMode": "disable"`. El README todavía describe `python -m http.server *` y no menciona nada de lo demás. Si no se aplica, quien lea el README cree que cualquier forma del servidor está permitida, que esas reglas de PowerShell no existen y que el modo que aprueba todo sigue disponible.
+- **Estado:** Aplicada 2026-12-10, aplicada por el desarrollador.
 
 **Texto actual** (sección 2, cuarta viñeta, copiado literalmente):
 
