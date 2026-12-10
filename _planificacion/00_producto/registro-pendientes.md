@@ -3,7 +3,7 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-10
-- **Iteración activa:** 01-01 (En revisión)
+- **Iteración activa:** ninguna (siguiente: 01-02, Pendiente)
 - **Próximo hito:** cierre de la Épica 01 (línea base medida y hallazgos técnicos cerrados), que habilita la Épica 04
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
@@ -19,7 +19,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | Iteración | Nombre | Épica | Estado | Depende de | Bitácoras |
 | :-------- | :----- | :---- | :----- | :--------- | :-------- |
 | 00 | [Línea base](../10_epicas/epica-00-linea-base/definicion-epica-00.md) | 00 | Terminada | — | — |
-| 01-01 | [Playwright MCP con uso restringido](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-01-playwright-mcp.md) | 01 | En revisión | — | — |
+| 01-01 | [Playwright MCP con uso restringido](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-01-playwright-mcp.md) | 01 | Terminada | — | [bitacora-01-01.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md) |
 | 01-02 | [Línea base de producción](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-02-linea-base-produccion.md) | 01 | Pendiente | 01-01 | — |
 | 01-03 | [Metadatos y encabezado de contacto](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-03-metadatos-y-encabezado-contacto.md) | 01 | Pendiente | 01-01 | — |
 | 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | Pendiente | 01-02 | — |
@@ -50,7 +50,6 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Prioridad | Elemento | Tipo | Especificación | Iteración | Estado |
 | :-------- | :------- | :--- | :------------- | :-------- | :----- |
 | Alta | Reemplazar el WhatsApp de relleno de contacto por el número real, o retirarlo (AUD-01-001) | Corrección | — | — | Bloqueada |
-| Alta | Configurar Playwright MCP con uso restringido (RDA-008) | Técnico | — | 01-01 | En revisión |
 | Alta | Medir la línea base de producción | Técnico | — | 01-02 | Pendiente |
 | Media | Metadatos (`meta description`, Open Graph, canonical) en las cinco páginas (AUD-01-005) | Mejora | — | 01-03 | Pendiente |
 | Media | `<h1>` en `contacto.html` (AUD-01-006) | Corrección | — | 01-03 | Pendiente |
@@ -68,6 +67,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Baja | Atributo `loading` en las 4 imágenes que no lo tienen (AUD-01-007) | Mejora | — | 01-04 | Pendiente |
 | Baja | Retirar `font-script`, `font-nav` y el comentario «PROPUESTA» de `tailwind.config.js` (AUD-01-009) | Técnico | — | 01-05 | Pendiente |
 | Baja | Marca unificada en `<title>` y pie, y año del pie (AUD-01-008) | Corrección | — | Épica 03 | Bloqueada |
+| Alta | Configurar Playwright MCP con uso restringido (RDA-008) | Técnico | — | 01-01 | Terminada |
 
 ## 4. Datos pendientes del cliente
 
@@ -122,3 +122,4 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-10 | Iteración 01-01 en revisión: `.mcp.json` con `@playwright/mcp@0.0.86` vía `pnpm dlx`; el desarrollador aplicó la propuesta de `deny` para `browser_run_code_unsafe` y `browser_drop`; RDA-008 aceptada ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)). |
 | 2026-12-10 | Se cierra el `PENDIENTE_DESARROLLADOR` del dominio de producción: `https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl`, ya en `--allowed-origins` de `.mcp.json`. Queda por decidir el canónico y las redirecciones. |
 | 2026-12-10 | Se aplican las propuestas de la 01-01: actualización de RDA-008 (`pnpm dlx`, `deny` nuevo, `--bind 127.0.0.1`, sin `filename`), plan técnico de la iteración con `pnpm dlx` y navegador con ventana visible; queda solo la propuesta de `--output-dir` ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)). |
+| 2026-12-10 | Iteración 01-01 Terminada tras la revisión del desarrollador ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-01.md)). |

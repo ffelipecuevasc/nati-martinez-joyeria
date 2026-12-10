@@ -1,7 +1,7 @@
 # Iteración 01-01 · Playwright MCP con uso restringido
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** En revisión
+- **Estado:** Terminada
 - **Rama sugerida:** iteracion/01-01-playwright-mcp
 - **Depende de:** —
 - **Especificación:** —
