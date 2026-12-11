@@ -1,0 +1,73 @@
+# Iteración 02-06 · Rendimiento en Workers contra la línea base
+
+- **Épica:** 02 · Migración a Cloudflare Workers y Web Analytics
+- **Estado:** Pendiente
+- **Rama sugerida:** iteracion/02-06-rendimiento-contra-linea-base
+- **Depende de:** 02-05
+- **Especificación:** —
+- **Reglas de negocio:** —
+- **RDA relacionadas:** RDA de la 02-03
+- **Hallazgos que cierra:** —
+
+## Objetivo
+
+Medir el sitio servido desde Workers con los mismos métodos de la línea base §1.7 y comprobar que el peso, las peticiones y las métricas de Lighthouse móvil no empeoraron con la migración.
+
+## Punto de partida
+
+- Cifra vigente: `linea-base-produccion.md` §1.7 (2026-12-10, después de la 01-06). La §1.2 queda como referencia histórica; no se compara contra ella.
+- §1.7, Lighthouse 12.8.2 (mediana [mín.–máx.]), en el orden inicio, galería, taller, clases, contacto:
+  - Puntaje: 80 [80–82], 90 [87–96], 86 [86–89], 90 [88–91], 91 [88–97].
+  - LCP: 4,0 s [3,8–4,1], 3,3 s [2,1–3,4], 3,4 s [3,3–3,5], 3,4 s [3,3–3,4], 3,1 s [2,2–3,2].
+  - Peso total: 621 173, 621 980, 274 735, 275 061, 200 632 B. Peticiones: 30, 25, 24, 24, 23.
+- §1.7, `woff2`: 143 752 B en el inicio y 105 348 B en las otras cuatro.
+- Comando de Lighthouse de la 01-06: `pnpm dlx lighthouse@12.8.2 <url> --form-factor=mobile --only-categories=performance --output=json --chrome-flags="--headless=new" --quiet`.
+- El *beacon* de Web Analytics sigue presente tras la 02-05, así que la medición es comparable con §1.7, que lo incluye.
+
+## Alcance y entregables
+
+- Sección 1.8 de `linea-base-produccion.md` con la medición en Workers, sin borrar las anteriores.
+- Tabla de comparación en `bitacora-02-06.md` con la regla «no concluyente».
+
+## Plan técnico
+
+- **Lighthouse:** 3 tandas en el orden inicio → contacto, con el comando de la 01-06, en el equipo del desarrollador y sin otras cargas pesadas. Cifra: mediana de 3 por página; rango mín.–máx. entre corchetes. JSON en el scratchpad, fuera del repositorio. Se registra la advertencia de CPU por corrida.
+- **Regla de comparación** (la misma de `bitacora-01-06-produccion.md`): si los rangos [mín.–máx.] de §1.7 y de la medición nueva se tocan o se solapan, el resultado es **no concluyente**. Solo «empeoró» si el rango nuevo queda entero por encima (tiempos, peso, peticiones) o por debajo (puntaje) del de §1.7.
+- **Peso y peticiones:** los de Lighthouse (`total-byte-weight` y `network-requests`), comparables con §1.7. `woff2` con Playwright (390 × 844, navegador cerrado entre páginas) y bytes con `curl`, como en §1.7.
+- Sin cambios en el sitio: si algo empeora, se registra y se propone, no se corrige aquí.
+
+## Tareas
+
+1. Confirma con `curl` que el canónico responde desde el Worker (criterios de la 02-05 vigentes) y anota el commit desplegado.
+2. Pide aprobación para `pnpm dlx lighthouse@12.8.2` y ejecuta las 15 corridas (3 por página); comprueba `exit=0` y `lighthouseVersion` 12.8.2 en cada JSON.
+3. Calcula mediana y rango por página de puntaje, FCP, LCP, CLS, TBT, Speed Index, peso total y peticiones.
+4. Mide el `woff2` por página con Playwright y `curl`.
+5. Agrega la sección 1.8 a la línea base y escribe la comparación en la bitácora con la regla de arriba.
+6. Si es la última iteración pendiente de la épica, sigue con el cierre (AGENTS.md §11.10); si no, actualiza el registro.
+
+## Criterios de aceptación
+
+- [ ] 15 corridas de Lighthouse 12.8.2 con `exit=0` y el comando de la 01-06; mediana de 3 por página registrada en §1.8.
+- [ ] Ninguna métrica de Lighthouse (puntaje, FCP, LCP, CLS, TBT, Speed Index) queda como «empeoró» frente a §1.7; las de rangos solapados quedan como «no concluyente», sin afirmar mejora ni empeoramiento.
+- [ ] Peso total y peticiones (Lighthouse) por página iguales o menores que §1.7, o con rangos solapados.
+- [ ] `woff2` por página igual al de §1.7 (143 752 B en el inicio y 105 348 B en las otras cuatro), medido con `curl`.
+
+## Riesgos
+
+- La variabilidad del equipo puede dar rangos amplios (pasó en la 01-02). La regla «no concluyente» evita afirmar cambios que la medición no sostiene; si una página queda no concluyente en todo, se puede repetir la tanda con aprobación.
+- Si una métrica empeora, la causa probable son cabeceras de caché o de compresión distintas entre Pages y Workers: se compara con el inventario 02-01 y se propone el ajuste.
+
+## Fuera de alcance
+
+- Optimizar imágenes, fuentes o caché.
+- INP y datos de campo (sin datos, línea base §2).
+
+## Datos requeridos
+
+### Del cliente
+
+- Ninguno.
+
+### Del desarrollador
+
+- Aprobación para ejecutar `pnpm dlx lighthouse@12.8.2`.

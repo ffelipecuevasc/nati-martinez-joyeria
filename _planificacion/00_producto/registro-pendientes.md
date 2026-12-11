@@ -33,7 +33,12 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 04-06 | [Páginas de galería y taller](../10_epicas/epica-04-refinamiento-visual/iteracion-04-06-galeria-y-taller.md) | 04 | Pendiente | 04-01 | — |
 | 04-07 | [Páginas de clases y contacto](../10_epicas/epica-04-refinamiento-visual/iteracion-04-07-clases-y-contacto.md) | 04 | Pendiente | 04-01, 01-03 | — |
 | 04-08 | [Verificación integral y cierre visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-08-verificacion-visual.md) | 04 | Pendiente | 04-02 a 04-07 | — |
-| 02 | [Migración a Cloudflare Workers y Web Analytics](../10_epicas/epica-02-migracion-a-workers/definicion-epica-02.md) (iteraciones por escribir) | 02 | Pendiente | Épica 01 | — |
+| 02-01 | [Inventario de la configuración actual de Cloudflare Pages](../10_epicas/epica-02-migracion-a-workers/iteracion-02-01-inventario-cloudflare-pages.md) | 02 | Pendiente | 01-06 | — |
+| 02-02 | [Sitio publicable en la carpeta `public/`](../10_epicas/epica-02-migracion-a-workers/iteracion-02-02-sitio-en-carpeta-public.md) | 02 | Pendiente | 02-01 | — |
+| 02-03 | [Configuración de Workers con recursos estáticos](../10_epicas/epica-02-migracion-a-workers/iteracion-02-03-configuracion-workers.md) | 02 | Pendiente | 02-02 | — |
+| 02-04 | [Cloudflare Web Analytics decidido para la migración](../10_epicas/epica-02-migracion-a-workers/iteracion-02-04-web-analytics-para-la-migracion.md) | 02 | Pendiente | 02-01 | — |
+| 02-05 | [Despliegue en Workers y cambio de DNS](../10_epicas/epica-02-migracion-a-workers/iteracion-02-05-despliegue-workers-y-dns.md) | 02 | Pendiente | 02-03, 02-04 | — |
+| 02-06 | [Rendimiento en Workers contra la línea base](../10_epicas/epica-02-migracion-a-workers/iteracion-02-06-rendimiento-contra-linea-base.md) | 02 | Pendiente | 02-05 | — |
 | 03 | [Contenido real de la clienta](../10_epicas/epica-03-contenido-real/definicion-epica-03.md) (iteraciones por escribir) | 03 | Pendiente | Datos de la clienta | — |
 
 ## 2. Épicas cerradas
@@ -57,9 +62,12 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Botones sin acción convertidos en enlaces (AUD-02-002) | Corrección | — | 04-05, 04-06 | Pendiente |
 | Media | Leyendas de obras visibles sin pasar el mouse (AUD-02-003) | Corrección | — | 04-04 | Pendiente |
 | Media | Jerarquía de encabezados sin saltos (AUD-02-004) | Corrección | — | 04-05, 04-06 | Pendiente |
-| Media | Migrar el sitio a Cloudflare Workers con la configuración versionada (AUD-01-010) | Técnico | — | Épica 02 | Pendiente |
-| Media | Cloudflare Web Analytics: ya activo en producción, inyectado por Cloudflare y ausente del repositorio (línea base 01-02); decidir en una RDA si se versiona y verificarlo tras la migración | Técnico | — | Épica 02 (02-04) | Pendiente |
-| Media | Decidir si `natalia-martinez.pages.dev` redirige al canónico (hoy `200`, sin redirigir) | Técnico | — | Épica 02 | Pendiente |
+| Media | Inventario de la configuración actual de Cloudflare Pages: compilación, rutas, cabeceras, redirecciones, scripts inyectados y archivos internos publicados (AUD-01-010) | Técnico | — | 02-01 | Pendiente |
+| Media | Sitio publicable en `public/`, con `.dev.vars` y `.wrangler/` en `.gitignore` | Técnico | — | 02-02 | Pendiente |
+| Media | Migrar el sitio a Cloudflare Workers con la configuración versionada y URL limpias (AUD-01-010) | Técnico | — | 02-03, 02-05 | Pendiente |
+| Media | Cloudflare Web Analytics: ya activo en producción, inyectado por Cloudflare y ausente del repositorio (línea base 01-02); decidir en una RDA si se versiona, antes del cambio de DNS, y verificarlo tras la migración | Técnico | — | 02-04, 02-05 | Pendiente |
+| Media | `natalia-martinez.pages.dev` (hoy `200`, sin redirigir) y `*.workers.dev` desactivados o con redirección al canónico | Técnico | — | 02-05 | Pendiente |
+| Media | Rendimiento en Workers igual o mejor que la línea base §1.7 (peso, peticiones y Lighthouse móvil, mediana de 3) | Técnico | — | 02-06 | Pendiente |
 | Media | Fotografías propias de la clienta en `static/img/` | Mejora | — | Épica 03 | Bloqueada |
 | Baja | Marca unificada en `<title>` y pie, y año del pie (AUD-01-008) | Corrección | — | Épica 03 | Bloqueada |
 | Alta | Configurar Playwright MCP con uso restringido (RDA-008) | Técnico | — | 01-01 | Terminada |
@@ -94,7 +102,11 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 
 | Tema | RDA o hallazgo | Responsable |
 | :--- | :------------- | :---------- |
-| Si Cloudflare Pages ejecuta un comando de compilación o publica el repositorio tal cual | RDA-003, AUD-01-010 | Desarrollador |
+| Directorio de salida actual de Cloudflare Pages (el comando es `pnpm run build`, decidido el 2026-12-10) | RDA-003, 02-01 | Desarrollador |
+| Nombre del Worker y `not_found_handling` (`none` o `404-page`) | 02-03 | Desarrollador |
+| Activación de Web Analytics tras la migración: inyectado por la zona (A) o versionado en el HTML (B) | 02-04 | Desarrollador |
+| Mecanismo de despliegue (manual con `pnpm dlx wrangler@<versión> deploy` o Workers Builds) y comportamiento final de `pages.dev` | 02-05 | Desarrollador |
+| Orden entre la 02-02 (mueve el sitio a `public/`) y la Épica 04, cuyas iteraciones citan rutas de la raíz | 02-02, Épica 04 | Desarrollador |
 | Formatos y optimización de las fotografías reales (`DESIGN.md`, sección 7) | — | Desarrollador |
 | Razones originales para no usar un framework ni subir a Tailwind 4 | RDA-002 | Desarrollador |
 | Licencia del código y reserva de marca (`README.md`, sección 8) | — | Desarrollador |
@@ -141,3 +153,4 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-10 | Iteración 01-05 Terminada tras verificarla en producción: CSS publicado con el mismo SHA-256 (`E681B79F…3CC6`); consola de las cinco páginas solo con el beacon bloqueado ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05-produccion.md)). |
 | 2026-12-10 | Iteración 01-06 en revisión: `icon_names` con 6 íconos en las cinco páginas; Material Symbols 2 684 B; `woff2` por página 105 348 B (inicio 143 752 B) en local, meta ≤ 150 000 B cumplida; 2 propuestas de diseño previas ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-06.md)). |
 | 2026-12-10 | Iteración 01-06 Terminada tras verificarla en producción: `icon_names` publicado, `woff2` 105 348 B por página (inicio 143 752 B); Lighthouse 12.8.2: LCP 3,3–3,4 s en galería, taller y clases (antes 9,0–10,0 s), inicio y contacto no concluyentes ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-06-produccion.md)). |
+| 2026-12-10 | Épica 02 planificada en 6 iteraciones (02-01 a 02-06, [definición](../10_epicas/epica-02-migracion-a-workers/definicion-epica-02.md)); decisiones: Pages compila con `pnpm run build` (RDA-003), se publica `public/` y `wrangler` lo ejecuta el desarrollador. |

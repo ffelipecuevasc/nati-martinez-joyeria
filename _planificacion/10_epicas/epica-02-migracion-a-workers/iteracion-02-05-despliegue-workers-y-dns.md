@@ -1,0 +1,121 @@
+# Iteración 02-05 · Despliegue en Workers y cambio de DNS
+
+- **Épica:** 02 · Migración a Cloudflare Workers y Web Analytics
+- **Estado:** Pendiente
+- **Rama sugerida:** iteracion/02-05-despliegue-workers-y-dns
+- **Depende de:** 02-03, 02-04
+- **Especificación:** —
+- **Reglas de negocio:** —
+- **RDA relacionadas:** RDA-003 (queda reemplazada), RDA de la 02-03 (se acepta), RDA de la 02-04
+- **Hallazgos que cierra:** AUD-01-010
+
+## Objetivo
+
+Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las mismas rutas, redirecciones y scripts que hoy, y con `pages.dev` y `*.workers.dev` en el comportamiento decidido. El despliegue y el DNS los ejecuta el desarrollador; el agente prepara y verifica.
+
+## Punto de partida
+
+- `wrangler.jsonc` validado en local y con `--dry-run` (02-03), sin `routes`.
+- Web Analytics decidido y, si corresponde, versionado (02-04), con los pasos para el panel escritos en `bitacora-02-04.md`.
+- Línea base §1.1 y `bitacora-02-01.md`: códigos actuales de `www`, `http://`, `pages.dev` y de los `.html`.
+
+## Alcance y entregables
+
+- `routes` con `custom_domain` en `wrangler.jsonc` para los dominios que el inventario 02-01 indique.
+- Despliegue del Worker y cambio de dominio, hechos por el desarrollador.
+- Verificación en producción de rutas, dominios, recursos, consola y *beacon*, en `bitacora-02-05.md`.
+- RDA de la 02-03 en `Aceptada`; RDA-003 en «Reemplazada por RDA-XXX», con una línea que remite a la nueva.
+
+## Plan técnico
+
+- **Orden para no dejar el sitio caído:**
+  1. Desplegar el Worker sin dominio y comprobar el despliegue en el panel.
+  2. Quitar `nataliamartinez.cl` de los dominios personalizados del proyecto de Pages (un hostname no puede estar en Pages y en un Worker a la vez).
+  3. Desplegar con `routes`, para que el Worker tome el dominio.
+  4. Aplicar los pasos de Web Analytics de la 02-04.
+  El tiempo entre los pasos 2 y 3 es una caída breve: conviene hacerlo en un horario de pocas visitas y medir de inmediato.
+- **Reversión:** mientras no se verifique esta iteración, el proyecto de Pages **no se borra**. Para volver atrás, se quita el dominio del Worker y se vuelve a agregar al proyecto de Pages.
+- **`pages.dev`:** se aplica al final, después de verificar, según la decisión del desarrollador: borrar o desconectar el proyecto de Pages (deja de servir el sitio) o mantenerlo con una redirección al canónico.
+- **`*.workers.dev`:** desactivado por `workers_dev: false` (02-03); se comprueba con su código HTTP.
+- **Mecanismo de despliegue:** manual desde el equipo del desarrollador (`pnpm dlx wrangler@<versión> deploy`) o Workers Builds conectado al repositorio. Con Workers Builds, el comando de despliegue no puede ser `npx wrangler deploy` (falla por `devEngines`): se usa `pnpm dlx wrangler@<versión> deploy`. Decide el desarrollador.
+
+## Tareas
+
+1. Con consulta previa, agrega `routes` con `custom_domain: true` a `wrangler.jsonc` para los dominios que dicte el inventario 02-01.
+2. Completa «Evidencia del desarrollador» con los pasos de despliegue y DNS en el orden del plan técnico, y espera la respuesta.
+3. Mide con `curl` las cinco URL limpias (`200`), sus `.html` (`308` a la URL limpia), `/index.html`, una ruta inexistente y los documentos internos (`/AGENTS.md`, `/package.json`, `/_planificacion/README.md`: ninguno `200`).
+4. Mide `https://www.nataliamartinez.cl/`, `http://nataliamartinez.cl/`, `https://natalia-martinez.pages.dev/` y el subdominio `*.workers.dev` del Worker, con su código y destino.
+5. Compara el SHA-256 de `tailwind.css` y de los 9 módulos JS publicados con los del repositorio.
+6. Con `curl`, cuenta el *beacon* en el HTML publicado de las cinco páginas (1 por página) y registra si sigue `email-decode.min.js` en `/` y `/contacto`. Con Playwright (390 × 844, sin `filename`), lee la consola de las cinco páginas y revisa que el correo de contacto se vea completo.
+7. Pasa la RDA de la 02-03 a `Aceptada` y RDA-003 a reemplazada; escribe la bitácora y actualiza el registro y la línea base §1.1 con los códigos nuevos.
+
+## Tareas del desarrollador
+
+1. Decidir el mecanismo de despliegue y el comportamiento de `pages.dev`.
+2. Ejecutar el despliegue y el cambio de dominio en el orden del plan técnico.
+3. Aplicar los pasos de Web Analytics de la 02-04.
+4. Al día siguiente, revisar en el panel que Web Analytics registra visitas después del cambio.
+5. Después de la verificación del agente, aplicar la decisión sobre `pages.dev`.
+
+## Criterios de aceptación
+
+- [ ] El dominio `nataliamartinez.cl` está asignado al Worker y el despliegue corresponde al commit de `main` (evidencia del desarrollador).
+- [ ] Las cinco URL limpias responden `200` y sus `.html` responden `308` a la URL limpia (`curl`, cinco páginas). Si el código difiere, aplica lo decidido en la 02-03.
+- [ ] `www` y `http://` responden `301` al canónico, igual que en la línea base §1.1 (`curl`).
+- [ ] `*.workers.dev` del Worker no sirve el sitio: responde un código distinto de `200`, o `301`/`308` al canónico (`curl`).
+- [ ] `https://natalia-martinez.pages.dev/` tiene el comportamiento decidido (no sirve el sitio o redirige al canónico), comprobado con su código HTTP después de la tarea del desarrollador 5.
+- [ ] Los documentos internos no responden `200`, y `tailwind.css` y los 9 módulos JS publicados tienen el mismo SHA-256 que el repositorio.
+- [ ] Consola de las cinco páginas sin errores propios del sitio (solo el *beacon* bloqueado por `--allowed-origins`, como en la línea base §1.3), y el *beacon* aparece exactamente una vez en el HTML de cada página.
+- [ ] Web Analytics registra visitas después del cambio de dominio (evidencia del desarrollador, panel).
+
+## Riesgos
+
+- Caída breve entre quitar el dominio de Pages y asignarlo al Worker: se mide de inmediato y se revierte como dice el plan.
+- `email-decode.min.js` puede dejar de inyectarse si la ofuscación de correos no se aplica a respuestas del Worker. No rompe nada (el correo queda en texto plano); se registra el resultado.
+- Cabeceras que Pages agregaba por defecto pueden faltar en Workers: se comparan con el inventario 02-01 y lo que falte se propone, no se agrega en esta iteración.
+
+## Despliegue
+
+- Lo ejecuta solo el desarrollador (AGENTS.md §7), en el orden del plan técnico.
+- Verificación después de publicar: tareas 3 a 6.
+- Reversión: quitar el dominio del Worker y volver a asignarlo al proyecto de Pages, que se conserva hasta cerrar esta iteración.
+
+## Fuera de alcance
+
+- Medir rendimiento contra la línea base (02-06).
+- Cambios de contenido o diseño.
+
+## Datos requeridos
+
+### Del cliente
+
+- Ninguno.
+
+### Del desarrollador
+
+- Mecanismo de despliegue (PENDIENTE_DESARROLLADOR).
+- Comportamiento de `pages.dev` (PENDIENTE_DESARROLLADOR).
+- Subdominio `*.workers.dev` de la cuenta, para medirlo.
+
+## Evidencia del desarrollador
+
+Desplegar, configurar dominios y DNS, y ver el panel de Cloudflare son tareas que solo hace el desarrollador (AGENTS.md §7; decisión del 2026-12-10 para esta iteración). El agente completa fecha, hora y commit al ejecutar la iteración.
+
+- **Fecha y hora de las pruebas:** AAAA-MM-DD HH:MM
+- **Commit desplegado:** hash corto
+
+### Qué intentó el agente
+
+| Dato | Qué intentó | Por qué no pudo |
+| :--- | :---------- | :-------------- |
+| Despliegue y asignación de dominio | — | Prohibido para el agente (AGENTS.md §7); lo ejecuta el desarrollador por decisión de la épica |
+| Visitas en Web Analytics | Contar el *beacon* en el HTML publicado | El HTML prueba que el script se carga, no que el panel registre visitas; el agente no tiene acceso al panel |
+
+### Qué necesita del desarrollador
+
+1. **Dato:** despliegue hecho, commit desplegado y dominio asignado al Worker · **Para qué criterio:** dominio asignado al Worker · **Cómo obtenerlo:** sigue el orden del plan técnico; luego, en Workers y Pages → el Worker → Settings → Domains & Routes, confirma que aparece `nataliamartinez.cl`, y anota la hora del cambio.
+   - **Respuesta:**
+2. **Dato:** visitas registradas en Web Analytics después de la hora del cambio · **Para qué criterio:** Web Analytics registra visitas · **Cómo obtenerlo:** Analytics & Logs → Web Analytics → sitio → filtra desde la hora del cambio y anota el número de visitas de página (sin datos personales).
+   - **Respuesta:**
+3. **Dato:** decisión sobre `pages.dev` aplicada · **Para qué criterio:** comportamiento de `pages.dev` · **Cómo obtenerlo:** aplica la opción elegida y avisa al agente para que mida su código HTTP.
+   - **Respuesta:**

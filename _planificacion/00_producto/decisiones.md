@@ -49,6 +49,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Decisión:** Cloudflare Pages como hosting de producción. El CSS compilado (`static/css/output/tailwind.css`) se versiona en el repositorio y se publica tal cual. Rutas relativas en todo el sitio.
 **Alternativas consideradas:** GitHub Pages y Netlify, descartadas por el desarrollador.
 **Consecuencias:** el agente nunca despliega ni ejecuta `wrangler`. Queda por confirmar si el proyecto de Cloudflare Pages ejecuta un comando de compilación o publica el repositorio sin compilar, y cuál es el dominio de producción: PENDIENTE_DESARROLLADOR. La migración a Cloudflare Workers con Web Analytics se trabaja en la Épica 02 y se registrará como una RDA nueva que reemplace a esta.
+**Actualización 2026-12-10:** el desarrollador confirmó que el proyecto de Cloudflare Pages ejecuta el comando de compilación `pnpm run build`; el directorio de salida se documenta en la iteración 02-01. El dominio canónico es `https://nataliamartinez.cl` (iteración 01-02). En la Épica 02 el sitio pasa a la carpeta `public/` (02-02) y `wrangler` lo ejecuta solo el desarrollador.
 
 ---
 
