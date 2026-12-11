@@ -14,6 +14,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 | RDA-008 | Playwright MCP con uso restringido para el agente | Aceptada |
 | RDA-009 | Refinamiento visual del sitio sin cambiar estructura, paleta ni tipografía | Aceptada |
 | RDA-010 | Sitio publicable en la carpeta `public/` | Aceptada |
+| RDA-011 | Épica 06 permanente para ajustes menores | Aceptada |
 
 ---
 
@@ -149,3 +150,15 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Decisión:** las cinco páginas y `static/` (css, js, img) viven en `public/`, y solo esa carpeta se publica. Se movieron con `git mv`. `package.json` compila `public/static/css/input/styles.css` en `public/static/css/output/tailwind.css` (el CSS compilado sigue versionado) y `content` de Tailwind apunta a `./public/*.html` y `./public/static/**/*.js`. Las rutas relativas del HTML no cambian, porque páginas y `static/` se mueven juntas. El servidor local se ejecuta con el directorio de trabajo en `public/`. `.gitignore` suma `.dev.vars` y `.wrangler/`. En Pages, el desarrollador cambia el directorio de salida a `public` justo antes de fusionar a `main`. Decidido por el desarrollador el 2026-12-10.
 **Alternativas consideradas:** publicar la raíz y excluir lo interno con `.assetsignore` (una lista de exclusión: un archivo interno nuevo quedaría publicado hasta que alguien lo agregue), y copiar el sitio a `dist/` en la compilación (agrega un paso y una carpeta generada). Ambas descartadas por el desarrollador.
 **Consecuencias:** solo se publica lo que está dentro de `public/`. `static/css/input/styles.css` sigue dentro de `public/` y se publica, igual que hoy; sacarlo es un cambio aparte. Mientras Pages responda `200` con el inicio a lo que no existe, `/AGENTS.md` seguirá respondiendo `200`, pero con HTML y no con el documento: se comprueba el `content-type`, no solo el código. Las rutas que citan `AGENTS.md`, `README.md`, `DESIGN.md` y `.claude/` se actualizan por la propuesta P-008, y las de la Épica 04 se actualizan al cerrar la 02-02. No se crea configuración de Workers (02-03).
+
+---
+
+## RDA-011 · Épica 06 permanente para ajustes menores
+
+- **Fecha:** 2026-12-11
+- **Estado:** Aceptada
+
+**Contexto:** el sitio necesita ajustes pequeños y recurrentes (cambios de imágenes, de tipografía o la incorporación de recursos como la guía de tallas) que no justifican una épica propia cada uno, pero que el flujo de `_planificacion/README.md` (sección 4.4) asocia a una épica que se cierra al terminar su última iteración. Pedido del desarrollador el 2026-12-11.
+**Decisión:** se crea la Épica 06 · Ajustes continuos, en estado «Permanente». No se cierra al terminar sus iteraciones ni lleva bitácora de cierre ni criterio de término propio: cada iteración `06-NN` se da por terminada con sus criterios de aceptación. Un ajuste nuevo entra como la siguiente iteración, escrita con `plantillas/iteracion.md` cuando el desarrollador lo pide. Sus iteraciones terminadas pasan a `registro-archivo.md` en bloque cuando el historial supera las 50 filas o cuando la tabla de estado acumula más de 10 iteraciones terminadas de la épica, lo que ocurra primero. Las iteraciones se numeran hasta `06-99`; al llegar ahí se reemplaza esta RDA.
+**Alternativas consideradas:** una épica nueva por cada ajuste (multiplica definiciones y cierres para trabajos de una sola iteración) y correcciones fuera de iteración (sección 4.3: sin plan ni criterios, insuficiente para cambios como la tipografía o una página nueva). Descartadas.
+**Consecuencias:** el flujo de cierre automático de `_planificacion/README.md` §4.4, `AGENTS.md` §11.10 y `.claude/commands/iteracion.md` no debe aplicarse a esta épica; mientras P-010 no se aplique, un agente que termine la última iteración escrita de la Épica 06 debe leer esta RDA y no cerrarla. La 03-03 «Fotografías propias» se traslada a esta épica (06-02 y 06-03). La Épica 06 no ocupa el lugar de «épica siguiente» de ninguna otra.

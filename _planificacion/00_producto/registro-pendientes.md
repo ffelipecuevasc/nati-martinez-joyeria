@@ -3,8 +3,8 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-11
-- **Iteración activa:** 02-02 · Sitio publicable en la carpeta `public/` (En revisión, rama `iteracion/02-02-sitio-en-carpeta-public`)
-- **Próximo hito:** desplegar la 02-02 en Pages (el desarrollador cambia el directorio de salida a `public` y fusiona) y verificarla en producción
+- **Iteración activa:** ninguna
+- **Próximo hito:** 02-03 (configuración de Workers con recursos estáticos), cuando el desarrollador responda las decisiones del nombre del Worker, `not_found_handling`, `Access-Control-Allow-Origin` y `Link`; en paralelo, 06-01 cuando P-009 esté aplicada
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
 
@@ -25,7 +25,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | Terminada | 01-02 | [bitacora-01-04.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04.md) · [bitacora-01-04-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04-produccion.md) |
 | 01-05 | [Limpieza de tokens sin uso](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-05-limpieza-de-tokens.md) | 01 | Terminada | — | [bitacora-01-05.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md) · [bitacora-01-05-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05-produccion.md) |
 | 01-06 | [Reducción de la fuente de íconos](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-06-reduccion-fuente-iconos.md) | 01 | Terminada | 01-02 | [bitacora-01-06.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-06.md) · [bitacora-01-06-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-06-produccion.md) |
-| 04-01 | [Bases del refinamiento visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-01-bases-visuales.md) | 04 | Pendiente | 01-04, 01-05, 01-06 | — |
+| 04-01 | [Bases del refinamiento visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-01-bases-visuales.md) | 04 | Pendiente | 01-04, 01-05, 01-06, 06-01 | — |
 | 04-02 | [Navegación y pie](../10_epicas/epica-04-refinamiento-visual/iteracion-04-02-navegacion-y-pie.md) | 04 | Pendiente | 04-01 | — |
 | 04-03 | [Portada del inicio](../10_epicas/epica-04-refinamiento-visual/iteracion-04-03-portada-inicio.md) | 04 | Pendiente | 04-02 | — |
 | 04-04 | [Inicio · obras de autor y contacto](../10_epicas/epica-04-refinamiento-visual/iteracion-04-04-inicio-obras-y-contacto.md) | 04 | Pendiente | 04-01 | — |
@@ -34,7 +34,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 04-07 | [Páginas de clases y contacto](../10_epicas/epica-04-refinamiento-visual/iteracion-04-07-clases-y-contacto.md) | 04 | Pendiente | 04-01, 01-03 | — |
 | 04-08 | [Verificación integral y cierre visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-08-verificacion-visual.md) | 04 | Pendiente | 04-02 a 04-07 | — |
 | 02-01 | [Inventario de la configuración actual de Cloudflare Pages](../10_epicas/epica-02-migracion-a-workers/iteracion-02-01-inventario-cloudflare-pages.md) | 02 | Terminada | 01-06 | [bitacora-02-01.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md) |
-| 02-02 | [Sitio publicable en la carpeta `public/`](../10_epicas/epica-02-migracion-a-workers/iteracion-02-02-sitio-en-carpeta-public.md) | 02 | En revisión | 02-01 | [bitacora-02-02.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md) · [bitacora-02-02-correccion.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-correccion.md) |
+| 02-02 | [Sitio publicable en la carpeta `public/`](../10_epicas/epica-02-migracion-a-workers/iteracion-02-02-sitio-en-carpeta-public.md) | 02 | Terminada | 02-01 | [bitacora-02-02.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md) · [bitacora-02-02-correccion.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-correccion.md) · [bitacora-02-02-produccion.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-produccion.md) · [bitacora-02-02-produccion-2.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-produccion-2.md) · [bitacora-02-02-produccion-3.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-produccion-3.md) |
 | 02-03 | [Configuración de Workers con recursos estáticos](../10_epicas/epica-02-migracion-a-workers/iteracion-02-03-configuracion-workers.md) | 02 | Pendiente | 02-02 | — |
 | 02-04 | [Cloudflare Web Analytics decidido para la migración](../10_epicas/epica-02-migracion-a-workers/iteracion-02-04-web-analytics-para-la-migracion.md) | 02 | Pendiente | 02-01 | — |
 | 02-05 | [Despliegue en Workers y cambio de DNS](../10_epicas/epica-02-migracion-a-workers/iteracion-02-05-despliegue-workers-y-dns.md) | 02 | Pendiente | 02-03, 02-04 | — |
@@ -47,6 +47,11 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 05-05 | [Página de inicio](../10_epicas/epica-05-migracion-a-astro/iteracion-05-05-inicio.md) | 05 | Pendiente | 05-02 | — |
 | 05-06 | [Estilos y JavaScript dentro de Astro](../10_epicas/epica-05-migracion-a-astro/iteracion-05-06-css-y-js-en-astro.md) | 05 | Pendiente | 05-03, 05-04, 05-05 | — |
 | 05-07 | [Verificación integral y documentos protegidos](../10_epicas/epica-05-migracion-a-astro/iteracion-05-07-verificacion-y-cierre.md) | 05 | Pendiente | 05-06 | — |
+| 06-01 | [Tipografía de rótulos más cercana a la referencia](../10_epicas/epica-06-ajustes-continuos/iteracion-06-01-tipografia-de-rotulos.md) | 06 | Pendiente | P-009 aplicada | — |
+| 06-02 | [Fotografías propias · inicio y Open Graph](../10_epicas/epica-06-ajustes-continuos/iteracion-06-02-fotografias-inicio-y-open-graph.md) | 06 | Bloqueada | Fotografías de la clienta; decisión de formatos | — |
+| 06-03 | [Fotografías propias · galería, taller, clases y contacto](../10_epicas/epica-06-ajustes-continuos/iteracion-06-03-fotografias-galeria-taller-clases-contacto.md) | 06 | Bloqueada | 06-02; fotografías de la clienta | — |
+| 06-04 | [Página de guía de tallas](../10_epicas/epica-06-ajustes-continuos/iteracion-06-04-pagina-guia-de-tallas.md) | 06 | Pendiente | Épica 04; P-011; decisión del enlace; datos de la clienta | — |
+| 06-05 | [Ilustración de largos de collar](../10_epicas/epica-06-ajustes-continuos/iteracion-06-05-ilustracion-largos-de-collar.md) | 06 | Pendiente | 06-04 | — |
 
 ## 2. Épicas cerradas
 
@@ -70,13 +75,16 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Leyendas de obras visibles sin pasar el mouse (AUD-02-003) | Corrección | — | 04-04 | Pendiente |
 | Media | Jerarquía de encabezados sin saltos (AUD-02-004) | Corrección | — | 04-05, 04-06 | Pendiente |
 | Media | Inventario de la configuración actual de Cloudflare Pages: compilación, rutas, cabeceras, redirecciones, scripts inyectados y archivos internos publicados (AUD-01-010) | Técnico | — | 02-01 | Terminada |
-| Media | Sitio publicable en `public/`, con `.dev.vars` y `.wrangler/` en `.gitignore` | Técnico | — | 02-02 | En revisión |
+| Media | Sitio publicable en `public/`, con `.dev.vars` y `.wrangler/` en `.gitignore` | Técnico | — | 02-02 | Terminada |
 | Media | Migrar el sitio a Cloudflare Workers con la configuración versionada y URL limpias (AUD-01-010) | Técnico | — | 02-03, 02-05 | Pendiente |
 | Media | Cloudflare Web Analytics: ya activo en producción, inyectado por Cloudflare y ausente del repositorio (línea base 01-02); decidir en una RDA si se versiona, antes del cambio de DNS, y verificarlo tras la migración | Técnico | — | 02-04, 02-05 | Pendiente |
 | Media | `natalia-martinez.pages.dev` (hoy `200`, sin redirigir) y `*.workers.dev` desactivados o con redirección al canónico | Técnico | — | 02-05 | Pendiente |
+| Media | Verificar que las copias antiguas de `/AGENTS.md`, `/README.md`, `/package.json`, `/_planificacion/README.md`, `/.claude/settings.json` y `/.mcp.json` dejaron de servirse en el dominio (riesgo aceptado de la 02-02): medir solo después del cambio de dominio, con `HEAD` y `GET`, sin parámetro y con `?cb=`, leyendo `Age`; si la 02-05 ocurre después del 2026-12-18 01:49 UTC, comprueba también el vencimiento | Técnico | — | 02-05 | Pendiente |
 | Media | Rendimiento en Workers igual o mejor que la línea base §1.7 (peso, peticiones y Lighthouse móvil, mediana de 3) | Técnico | — | 02-06 | Pendiente |
 | Media | Migrar el sitio a Astro como generador estático, con head, navegación y pie escritos una sola vez y sin cambios visibles (RDA nueva en la 05-01) | Técnico | — | 05-01 a 05-07 | Pendiente |
-| Media | Fotografías propias de la clienta en `public/static/img/` | Mejora | — | Épica 03 | Bloqueada |
+| Media | Rótulos, navegación y botones en una sans geométrica libre cercana a la referencia de Cartier, en vez de Cinzel (RDA-006 se reemplaza parcialmente) | Mejora | — | 06-01 | Pendiente |
+| Media | Guía de tallas de pulsera, collar y anillo en una página propia (referencia: La Diamantería, con textos e ilustración propios) | Mejora | — | 06-04, 06-05 | Pendiente |
+| Media | Fotografías propias de la clienta en `public/static/img/` (trasladado desde la 03-03) | Mejora | — | 06-02, 06-03 | Bloqueada |
 | Baja | Marca unificada en `<title>` y pie, y año del pie (AUD-01-008) | Corrección | — | Épica 03 | Bloqueada |
 | Alta | Configurar Playwright MCP con uso restringido (RDA-008) | Técnico | — | 01-01 | Terminada |
 | Alta | Medir la línea base de producción | Técnico | — | 01-02 | Terminada |
@@ -100,7 +108,8 @@ Mientras falten, se usa `PENDIENTE_CLIENTE` donde corresponda. Una regla de nego
 | Confirmación del correo `hola@nataliamartinez.cl` | — | Épica 03 (03-01) | Pendiente |
 | Nombre de la marca: «Orfebrería Sustentable» o «Joyería Sustentable» (`DESIGN.md`, sección 10) | AUD-01-008 | Épica 03 (03-02) | Pendiente |
 | Si «Brazalete / Bronce Texturizado» de la galería es una pieza del portafolio, como está hoy | — | Épica 03 (03-02) | Pendiente |
-| Fotografías reales del hero, el taller, la galería y las clases | AUD-01-003 | Épica 03 (03-03) | Pendiente |
+| Fotografías reales del hero, el taller, la galería y las clases: 19 fotos en 8 ranuras (inventario de la bitácora 01-04) | AUD-01-003 | 06-02, 06-03 (antes 03-03) | Pendiente |
+| Textos de la guía de tallas, tabla de tallas de anillo que usa en su taller (rango completo), largos de collar que ofrece y canal para pedir una talla a medida | — | 06-04 | Pendiente |
 | Aprobación de las descripciones de página y del `<h1>` de contacto | AUD-01-005, AUD-01-006 | 01-03 | Aprobadas por el desarrollador el 2026-12-10 (sin «Providencia, con cita previa»); falta la confirmación de la clienta |
 | Situación y condiciones de uso del público, e indicadores de éxito (`producto.md`) | — | Revisión de `producto.md` | Pendiente |
 
@@ -119,7 +128,7 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 | Mecanismo de despliegue (manual con `pnpm dlx wrangler@<versión> deploy` o Workers Builds) y comportamiento final de `pages.dev` | 02-05 | Desarrollador |
 | Orden entre la 02-02 (mueve el sitio a `public/`) y la Épica 04, cuyas iteraciones citan rutas de la raíz. **Decidido el 2026-12-11:** la 02-02 va antes de la Épica 04; las rutas de las iteraciones 04-01 a 04-08 se actualizan al cerrar la 02-02, en un solo pase solo de documentos `.md` y sin tocar código | 02-02, Épica 04 | Desarrollador (decidido) |
 | Restaurar `DESIGN.md`: desde el commit `32a16e0` contiene el texto de las propuestas y no el sistema de diseño. La versión anterior (`32a16e0^`) no basta: hay que reaplicar P-004 a P-007 (seis cambios con su texto exacto en P-009). **Decidido el 2026-12-11:** lo restaura el desarrollador; debe estar hecho antes de la 04-01 | P-009 | Desarrollador (decidido) |
-| Formatos y optimización de las fotografías reales (`DESIGN.md`, sección 7) | — | Desarrollador |
+| Formatos y optimización de las fotografías reales (`DESIGN.md`, sección 7). Recomendación en la 06-02: WebP con calidad cercana a 80, un tamaño por ranura y Open Graph en JPEG | 06-02 | Desarrollador |
 | Razones originales para no usar un framework ni subir a Tailwind 4 | RDA-002 | Desarrollador |
 | Licencia del código y reserva de marca (`README.md`, sección 8) | — | Desarrollador |
 | Propuesta o brief de la clienta como documento base (`producto.md`) | — | Desarrollador |
@@ -127,6 +136,9 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 | Versión de Astro y de Node para la Épica 05 (Astro 6 exige Node 22.12 o superior en el equipo y en el entorno que compila el despliegue) | 05-01 | Desarrollador |
 | Telemetría de Astro: activada o desactivada | 05-01 | Desarrollador |
 | Caché larga (`immutable`) para los archivos con hash de `/_astro/` en `public/_headers`. Recomendación: sí | 05-06 | Desarrollador |
+| Familia de los rótulos que reemplaza a Cinzel: Montserrat 400 (recomendada: ya se carga y el sitio deja de descargar Cinzel), Jost o Josefin Sans; se elige con las capturas de la tarea 2 | 06-01 | Desarrollador |
+| Enlace a la guía de tallas: (a) en el nav de todas las páginas, como exige `AGENTS.md` §9.9, o (b) solo en el pie y desde contacto, con una excepción a §9.9. Recomendación: (b) | 06-04 | Desarrollador |
+| Aplicar P-010 (épica permanente en `_planificacion/README.md`, `AGENTS.md` y `.claude/commands/iteracion.md`) y P-011 (alcance de seis páginas en `AGENTS.md` §1) | RDA-011 | Desarrollador |
 
 ## 6. Propuestas fuera de alcance
 
@@ -140,7 +152,7 @@ Ideas detectadas durante el trabajo que no forman parte de lo comprometido, incl
 | Verificación automatizada mínima (formateador o validador de HTML) en `package.json` | Auditoría 01 | 2026-12-08 |
 | A 768 px el nav de escritorio se monta sobre el logotipo («Natalia MartínezINICIO») en las cinco páginas; revisar en la 04-02 | Iteración 01-06 | 2026-12-10 |
 | A 390 px el correo de `contacto.html` se corta en dos líneas («…martinez.c / l»); revisar en la 04-07 | Iteración 01-06 | 2026-12-10 |
-| Agregar `*.stackdump` a `.gitignore` (configuración: requiere consulta). `sh.exe.stackdump`, un volcado de fallo de Git Bash, ya entró una vez al historial (agregado en `6027291` y eliminado en `74de567`, ambos en `main`), reapareció sin seguimiento en la 01-06 y se reescribió el 2026-12-11 a las 12:52; hoy ningún patrón lo ignora | Iteración 02-02 | 2026-12-11 |
+| **Aplicada el 2026-12-11 (consulta aprobada por el desarrollador):** agregar `*.stackdump` a `.gitignore`. `sh.exe.stackdump`, un volcado de fallo de Git Bash, ya entró una vez al historial (agregado en `6027291` y eliminado en `74de567`, ambos en `main`), reapareció sin seguimiento en la 01-06 y se reescribió el 2026-12-11 a las 12:52; hoy ningún patrón lo ignora | Iteración 02-02 | 2026-12-11 |
 | Optimizar las imágenes con `astro:assets` (`<Image>`, formatos modernos y tamaños por pantalla), después de la Épica 05 y con las fotografías reales de la Épica 03 | Planificación de la Épica 05 | 2026-12-11 |
 | Enlaces internos con URL limpias (`/galeria` en vez de `galeria.html`), para evitar una redirección por clic; cambia lo publicado, así que va fuera de la migración | Planificación de la Épica 05 | 2026-12-11 |
 | `aria-current="page"` en el enlace activo del nav: con `Nav.astro` se agrega en un solo lugar | Planificación de la Épica 05 | 2026-12-11 |
@@ -181,4 +193,14 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-11 | Iteración 02-02 en revisión: sitio movido a `public/` con 18 renombres, build y `content` ajustados con el CSS idéntico (mismo SHA-256), 30 cargas locales sin mensajes en la consola, RDA-010, propuestas P-008 y P-009 y rutas de la Épica 04 actualizadas en 26 líneas de `.md`; falta el despliegue y su verificación en producción ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md)). |
 | 2026-12-11 | Hallazgo: `DESIGN.md` contiene desde el commit `32a16e0` el texto de las propuestas y no el sistema de diseño; se registra como P-009 y como decisión por tomar, sin tocar el archivo. |
 | 2026-12-11 | Revisión de la 02-02 (commit `e0cad9f`): comentario de `tailwind.config.js` actualizado con el CSS idéntico; P-009 completada con los seis cambios a reaplicar tras restaurar `DESIGN.md`; «Rollback» decidido para el paso (d); propuesta `*.stackdump`; `sh.exe.stackdump` sí estuvo versionado una vez ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-correccion.md)). |
+| 2026-12-11 | La 02-02 se fusionó a `main` con el directorio de salida de Pages en `public` y el despliegue salió exitoso; el desarrollador aprueba la bitácora de corrección, deja `DESIGN.md` para restaurarlo él (P-009) y elimina `sh.exe.stackdump` sin reescribir historial. |
+| 2026-12-11 | Verificación en producción de la 02-02 ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-produccion.md)): páginas, recursos, SHA-256 del CSS (`e681b79f…3cc6`), *beacon*, `email-decode`, redirecciones y cabeceras iguales a la 02-01; consola solo con el *beacon* bloqueado. Seis de los siete documentos internos siguen reales en el dominio desde una copia en caché (`Age` ≈ 14 h 25 min); `pages.dev` los devuelve como el inicio. La iteración sigue En revisión. |
+| 2026-12-11 | `*.stackdump` agregado a `.gitignore` (línea 79) con la consulta aprobada; la propuesta de la sección 6 queda aplicada. |
+| 2026-12-11 | Criterio de producción de la 02-02 ajustado por el desarrollador a «los seis documentos internos no responden con su contenido real»; `/static/css/input/styles.css` se publica a propósito (RDA-010). Cuatro redacciones de la 02-03 corregidas (cuatro `.html`, tarea 5, contenido real en lugar de «no responden `200`» y el CSS de entrada publicado). |
+| 2026-12-11 | Segunda medición en producción tras el «Purge Everything» del desarrollador ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-produccion-2.md)): los seis documentos siguen reales sin parámetro, con el mismo `ETag` y la misma hora de almacenamiento (`Age` 56 655 a 56 799 s); siete rutas más de la raíz devuelven el inicio; páginas, CSS, *beacon*, redirecciones y cabeceras sin cambios (los `ETag` de CSS, JS y SVG pasan de débiles a fuertes). La 02-02 sigue En revisión. |
+| 2026-12-11 | Diagnóstico de las copias ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-produccion-3.md)): la purga de zona fue exitosa (Audit Log, 17:29:44 UTC) y las seis copias siguen, así que la hipótesis de la caché de zona queda descartada (corrige a las dos bitácoras anteriores, que hablan de «caché»). Medido: `HEAD` con `Content-Length: 32` frente a un `GET` con el tamaño real, `x-robots-tag: noindex` y `s-maxage=604800` solo en esas seis respuestas, `304` a `If-None-Match`, ignoran `no-cache`; guardadas hacia las 01:49:46 UTC; vencimiento supuesto el 2026-12-18 a las 01:49:46 UTC. Mecanismo sin identificar; opciones listadas para que el desarrollador decida. La 02-02 sigue En revisión. |
+| 2026-12-11 | **Riesgo aceptado por el desarrollador** (criterio (b) de la 02-02): `/AGENTS.md`, `/README.md`, `/package.json`, `/_planificacion/README.md`, `/.claude/settings.json` y `/.mcp.json` siguen sirviendo su contenido real en el dominio desde una capa que no controla, hasta el vencimiento calculado (2026-12-18 01:49:46 UTC) o la migración a Workers, lo que ocurra primero. Los archivos no contienen secretos y no se hacen cambios en Cloudflare. Supuestos: `Age` no se reinicia, la capa respeta `s-maxage` y nada la renueva; que la migración las retire no está verificado ([bitácora 3](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-produccion-3.md)). Seguimiento en la 02-05. |
+| 2026-12-11 | Iteración 02-02 Terminada con una excepción documentada: el criterio de producción se parte en (a) «el despliegue no publica los documentos internos», cumplido (`pages.dev`, `?cb=` y siete rutas más de la raíz), y (b) «el dominio no sirve copias antiguas de los seis documentos», abierto como riesgo aceptado. Se agrega a la 02-05 la regla de medir solo después del cambio de dominio y se anota el aprendizaje H2 (consultar una ruta pública antes de retirarla puede dejar una copia). |
 | 2026-12-11 | Épica 05 · Migración a Astro planificada en 7 iteraciones (05-01 a 05-07, [definición](../10_epicas/epica-05-migracion-a-astro/definicion-epica-05.md)), después de las épicas 02, 03 y 04; se revisan al cerrar la épica anterior. |
+| 2026-12-11 | Corrección del registro: el commit `3ea5b59` (Épica 05) lo reescribió sobre una versión anterior al cierre de la 02-02 y revirtió su estado `Terminada`, tres bitácoras de producción, la fila de seguimiento de la 02-05 y siete filas de historial. Se restauran desde `5174c53` y se conservan los agregados de la Épica 05. |
+| 2026-12-11 | Épica 06 · Ajustes continuos creada como épica permanente ([RDA-011](decisiones.md), [definición](../10_epicas/epica-06-ajustes-continuos/definicion-epica-06.md)) con 5 iteraciones: tipografía de rótulos (06-01), fotografías propias (06-02 y 06-03, trasladadas desde la 03-03) y guía de tallas (06-04 y 06-05). La 04-01 pasa a depender de la 06-01; propuestas P-010 y P-011. |

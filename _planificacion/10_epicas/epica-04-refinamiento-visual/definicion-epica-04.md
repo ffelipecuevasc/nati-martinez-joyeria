@@ -36,6 +36,7 @@
 - Referencia visual: la vista previa de la página de inicio aprobada por el desarrollador el 2026-12-08 (artefacto «Natalia Martínez · Inicio propuesto», `https://claude.ai/artifact/5pWFunCmuCxTFnmMgtw7dj`). El agente no la abre: los valores que necesita están escritos en cada iteración. Las imágenes de la vista previa son ilustraciones; en el sitio se mantienen las fotografías.
 - Textos nuevos aprobados el 2026-12-08: «Ver la colección», «Clases de orfebrería», «Reparaciones» y «Consultar».
 - Se quitan los rótulos sobre los títulos en las cinco páginas (aprobado el 2026-12-08).
+- La 04-01 depende de la 06-01: la familia de los rótulos, la navegación y los botones deja de ser Cinzel. «Familias tipográficas» del fuera de alcance se lee como «las que deje la 06-01», y las líneas de 04-01, 04-03 y 04-05 que citan Cinzel las actualiza la 06-01 (2026-12-11).
 
 ## Reglas comunes de la épica
 

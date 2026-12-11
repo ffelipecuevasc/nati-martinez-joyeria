@@ -38,6 +38,7 @@ Escritas en detalle el 2026-12-11, por adelantado. Las épicas 02, 03 y 04 cambi
 ## Decisiones de la épica
 
 - La épica va después de las épicas 02, 03 y 04, por decisión del desarrollador (2026-12-11).
+- Si la iteración 06-04 (guía de tallas) termina antes de la 05-01, el sitio tiene seis páginas: al revisar estas iteraciones según la sección 4.4, paso 5, de `_planificacion/README.md`, se suma `guia-de-tallas.html` a la iteración que corresponda y los conteos «cinco páginas» de esta definición pasan a seis (2026-12-11).
 - Astro funciona solo como generador estático (`output: "static"`, el valor por defecto) y sin adaptador: la documentación de Astro indica que un sitio estático no necesita `@astrojs/cloudflare` para publicarse en Cloudflare.
 - Las páginas se generan con `build.format: "file"` (`dist/galeria.html`, no `dist/galeria/index.html`), para que Workers siga resolviendo `/galeria` y redirigiendo `/galeria.html` igual que tras la Épica 02.
 - Migración por pasos: lo que todavía no se migra queda en `public/` y Astro lo copia tal cual a `dist/`. Así, cada iteración deja el sitio completo y publicable, y una página migrada convive con las que aún no lo están.

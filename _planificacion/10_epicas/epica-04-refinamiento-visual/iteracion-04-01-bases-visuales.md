@@ -3,7 +3,7 @@
 - **Épica:** 04 · Refinamiento visual
 - **Estado:** Pendiente
 - **Rama sugerida:** iteracion/04-01-bases-visuales
-- **Depende de:** 01-04, 01-05, 01-06
+- **Depende de:** 01-04, 01-05, 01-06, 06-01 (tipografía de rótulos)
 - **Especificación:** —
 - **Reglas de negocio:** —
 - **RDA relacionadas:** RDA-009, RDA-005, RDA-006

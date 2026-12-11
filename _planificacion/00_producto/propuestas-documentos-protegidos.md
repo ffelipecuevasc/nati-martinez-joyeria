@@ -21,6 +21,8 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-007 | `DESIGN.md` · secciones 3 y 9 (tokens de fuente retirados) | Iteración 01-05 | 2026-12-10 | Pendiente (se reaplica con P-009) |
 | P-008 | `AGENTS.md` · secciones 5, 6, 7 y 9; `README.md` · secciones 4 y 6; `DESIGN.md` · introducción y secciones 5 y 9 (sobre el archivo restaurado por P-009); `.claude/settings.json` y `.claude/README.md` (rutas de `public/`) | Iteración 02-02 | 2026-12-11 | Pendiente |
 | P-009 | `DESIGN.md` · archivo completo: restaurar `32a16e0^` y reaplicar P-004 a P-007 | Iteración 02-02 | 2026-12-11 | Pendiente |
+| P-010 | `_planificacion/README.md` · secciones 2.2 y 4.4; `AGENTS.md` · sección 11, paso 10; `.claude/commands/iteracion.md` · paso 9 (épica permanente) | Planificación de la Épica 06 | 2026-12-11 | Pendiente |
+| P-011 | `AGENTS.md` · sección 1 (Alcance: seis páginas con la guía de tallas) | Planificación de la Épica 06 | 2026-12-11 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -716,3 +718,87 @@ junto con `fontFamily` (`primary`, `secondary`, `body`, `script`, `nav`, `sans`)
 ```text
 junto con `fontFamily` (`primary`, `secondary`, `body`, `sans`),
 ```
+
+## P-010 · Épica permanente en el flujo de cierre
+
+- **Documentos:** `_planificacion/README.md` (secciones 2.2 y 4.4), `AGENTS.md` (sección 11, paso 10) y `.claude/commands/iteracion.md` (paso 9).
+- **Por qué:** [RDA-011](decisiones.md) crea la Épica 06 como permanente. Hoy los tres documentos ordenan cerrar la épica y planificar la siguiente al terminar su última iteración. Si no se aplica, el agente que termine la última iteración escrita de la Épica 06 intentará cerrarla y proponer otra épica, y solo lo evita si lee RDA-011.
+- **Estado:** Pendiente.
+
+### 1. `_planificacion/README.md` · sección 2.2
+
+**Texto actual** (copiado literalmente):
+
+```text
+Si el proyecto ya tenía código cuando se adoptó esta documentación, existe `epica-00-linea-base/`: describe lo que ya estaba construido, está `Terminada` y no lleva iteraciones ni carpeta de bitácoras. No se modifica; sirve de punto de partida para el backlog y la primera auditoría.
+```
+
+**Texto propuesto:**
+
+```text
+Si el proyecto ya tenía código cuando se adoptó esta documentación, existe `epica-00-linea-base/`: describe lo que ya estaba construido, está `Terminada` y no lleva iteraciones ni carpeta de bitácoras. No se modifica; sirve de punto de partida para el backlog y la primera auditoría.
+
+Una épica puede ser **permanente** si una RDA lo decide (por ejemplo, la de ajustes continuos): su estado es `Permanente`, no tiene criterio de término ni bitácora de cierre, y cada iteración nueva se agrega a su tabla cuando el desarrollador la pide. No se cierra al terminar sus iteraciones ni cuenta como «épica siguiente» de otra.
+```
+
+### 2. `_planificacion/README.md` · sección 4.4, primer párrafo
+
+**Texto actual** (copiado literalmente):
+
+```text
+Se activa en dos casos: como paso final de la última iteración de una épica, o cuando el desarrollador lo pide («planifica la siguiente épica», o el comando `/siguiente-epica` en Claude Code). Si la épica todavía tiene iteraciones sin terminar, el agente lo dice y no la cierra.
+```
+
+**Texto propuesto:**
+
+```text
+Se activa en dos casos: como paso final de la última iteración de una épica, o cuando el desarrollador lo pide («planifica la siguiente épica», o el comando `/siguiente-epica` en Claude Code). Si la épica todavía tiene iteraciones sin terminar, el agente lo dice y no la cierra. No se activa en una épica permanente (sección 2.2): al terminar su última iteración escrita, solo se actualiza el registro.
+```
+
+### 3. `AGENTS.md` · sección 11, paso 10
+
+**Texto actual** (copiado literalmente):
+
+```text
+10. Si era la última iteración de su épica, en la misma entrega cierra la épica y propón las iteraciones de la siguiente, según la sección 4.4 de `_planificacion/README.md`: bitácora de cierre, revisión como experto en el stack, propuesta con nombre y objetivo de cada iteración, y espera de aprobación. Con la aprobación, genera todas las iteraciones de la épica siguiente de una vez. El desarrollador también puede pedirlo en cualquier momento («planifica la siguiente épica» o `/siguiente-epica`).
+```
+
+**Texto propuesto:**
+
+```text
+10. Si era la última iteración de su épica, en la misma entrega cierra la épica y propón las iteraciones de la siguiente, según la sección 4.4 de `_planificacion/README.md`: bitácora de cierre, revisión como experto en el stack, propuesta con nombre y objetivo de cada iteración, y espera de aprobación. Con la aprobación, genera todas las iteraciones de la épica siguiente de una vez. El desarrollador también puede pedirlo en cualquier momento («planifica la siguiente épica» o `/siguiente-epica`). Las épicas permanentes (como la Épica 06 · Ajustes continuos, RDA-011) no se cierran.
+```
+
+### 4. `.claude/commands/iteracion.md` · paso 9
+
+**Texto actual** (copiado literalmente):
+
+```text
+9. Si era la **última iteración de su épica**, sigue con el cierre y la propuesta de la siguiente (`/siguiente-epica`).
+```
+
+**Texto propuesto:**
+
+```text
+9. Si era la **última iteración de su épica**, sigue con el cierre y la propuesta de la siguiente (`/siguiente-epica`), salvo que la épica sea permanente (`_planificacion/README.md`, sección 2.2): esa no se cierra.
+```
+
+## P-011 · Alcance de seis páginas con la guía de tallas
+
+- **Documento:** `AGENTS.md`
+- **Sección:** 1 «Contexto en 30 segundos», línea «Alcance».
+- **Por qué:** el desarrollador pidió el 2026-12-11 sumar una guía de tallas de pulsera, collar y anillo ([iteración 06-04](../10_epicas/epica-06-ajustes-continuos/iteracion-06-04-pagina-guia-de-tallas.md)). Es una página de contenido, sin formularios, así que no cambia el nivel de proceso (RDA-001). Si no se aplica, `AGENTS.md` sigue fijando el alcance en cinco páginas y la 06-04 no puede empezar sin contradecirlo. La regla §9.9 (enlace en el nav) depende de la decisión pendiente de la 06-04: si se elige el pie, la 06-04 registra su propia propuesta.
+- **Estado:** Pendiente.
+
+**Texto actual** (copiado literalmente):
+
+```text
+- **Alcance:** cinco páginas (`index.html`, `galeria.html`, `taller.html`, `clases.html`, `contacto.html`), sin formularios, tienda, reservas ni cuentas de usuario. Todo lo que salga de ese alcance se anota como propuesta en `registro-pendientes.md`; no se construye.
+```
+
+**Texto propuesto:**
+
+```text
+- **Alcance:** seis páginas (`index.html`, `galeria.html`, `taller.html`, `clases.html`, `contacto.html` y `guia-de-tallas.html`, esta última desde la iteración 06-04), sin formularios, tienda, reservas ni cuentas de usuario. Todo lo que salga de ese alcance se anota como propuesta en `registro-pendientes.md`; no se construye.
+```
+
