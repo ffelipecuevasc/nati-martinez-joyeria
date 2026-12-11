@@ -1,0 +1,4 @@
+# Las dos cabeceras de seguridad que Pages envía hoy y Workers no (RDA-012). Sin Cache-Control: lo pone la zona.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

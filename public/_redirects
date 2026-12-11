@@ -1,0 +1,10 @@
+# Reproduce las redirecciones 308 que hoy da Pages: Workers responde 307 por defecto (RDA-012). Sin comodines.
+/galeria.html /galeria 308
+/taller.html /taller 308
+/clases.html /clases 308
+/contacto.html /contacto 308
+/index.html / 308
+/galeria/ /galeria 308
+/taller/ /taller 308
+/clases/ /clases 308
+/contacto/ /contacto 308
