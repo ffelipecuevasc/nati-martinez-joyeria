@@ -62,7 +62,7 @@ Configuración propuesta (los valores marcados se confirman en la iteración):
 2. Consulta la versión estable de `wrangler` con `pnpm view wrangler version` y propónla al desarrollador.
 3. Con consulta previa, crea `wrangler.jsonc` con el plan técnico y los valores confirmados (nombre, `compatibility_date`, `not_found_handling`).
 4. Pide al desarrollador ejecutar `wrangler dev` (puerto 8787) y `wrangler deploy --dry-run`. Con `wrangler dev` corriendo, mide con `curl` sobre `http://localhost:8787` las cinco URL limpias, sus `.html`, `/index.html`, `/galeria/`, una ruta inexistente y los recursos de `static/` (`-w '%{http_code} %{redirect_url}'`), y con `curl -sI` las cabeceras de `/` y de `tailwind.css` (`x-content-type-options`, `referrer-policy`, `cache-control`).
-5. Comprueba con `curl` que `http://localhost:8787/AGENTS.md`, `/package.json` y `/_planificacion/README.md` **no** responden `200`.
+5. Comprueba con `curl` que `http://localhost:8787/AGENTS.md`, `/package.json` y `/_planificacion/README.md` **no devuelven su contenido real** (código, `content-type` y cuerpo): `404` con `none` o `404-page`, o `200` con el inicio (`text/html`) con `single-page-application`. Comprueba también que `/static/css/input/styles.css` responde `200` con su CSS real: está dentro de `public/` y se publica a propósito (RDA-010).
 6. Si en la tarea 4 faltan `nosniff` o `referrer-policy`, o el desarrollador decide forzar `308`, crea con consulta previa `public/_headers` o `public/_redirects` y pide repetir `wrangler dev` para medir de nuevo; si no hacen falta, anótalo en la bitácora.
 7. Escribe la RDA nueva en estado `Propuesta`, la bitácora y actualiza el registro.
 
@@ -75,10 +75,10 @@ Configuración propuesta (los valores marcados se confirman en la iteración):
 
 - [ ] `wrangler.jsonc` existe con `assets.directory` `./public`, `html_handling` explícito, `workers_dev: false` y `preview_urls: false`, y sin `main` (lectura del archivo).
 - [ ] `wrangler deploy --dry-run` termina sin errores y lista solo archivos de `public/` (evidencia del desarrollador).
-- [ ] En `wrangler dev`: las cinco URL limpias responden `200`; las cinco `.html` redirigen a la URL limpia con `308` (`curl -w '%{http_code} %{redirect_url}'`). Si el código es otro, se registra y el desarrollador decide antes de seguir.
+- [ ] En `wrangler dev`: las cinco URL limpias responden `200`; las cuatro `.html` (`galeria`, `taller`, `clases` y `contacto`) redirigen a la URL limpia con `308` (`curl -w '%{http_code} %{redirect_url}'`). Si el código es otro, se registra y el desarrollador decide antes de seguir.
 - [ ] En `wrangler dev`: `/index.html` redirige a `/` y `/galeria/` redirige a `/galeria`, con el mismo código decidido para los `.html` (`curl -w '%{http_code} %{redirect_url}'`). Motivo: hoy los dos responden `308` (bitácora 02-01, tabla 2).
 - [ ] En `wrangler dev`: `/` y `tailwind.css` envían `x-content-type-options: nosniff` y `referrer-policy: strict-origin-when-cross-origin`, propias de Workers o desde `public/_headers` (`curl -sI`). Motivo: Pages las envía hoy y la documentación de Workers no las lista entre sus cabeceras por defecto.
-- [ ] En `wrangler dev`: la ruta inexistente responde lo decidido para `not_found_handling`, y los tres documentos internos de la tarea 6 no responden `200`.
+- [ ] En `wrangler dev`: la ruta inexistente responde lo decidido para `not_found_handling`, y los tres documentos internos de la tarea 5 no devuelven su contenido real (`404`, o el inicio con `text/html` si se decide `single-page-application`; se comprueba el código, el `content-type` y el cuerpo). `/static/css/input/styles.css` responde `200` con su CSS real: se publica a propósito (RDA-010).
 - [ ] RDA nueva en `decisiones.md`, estado `Propuesta`, con su fila en la tabla índice.
 
 ## Riesgos
