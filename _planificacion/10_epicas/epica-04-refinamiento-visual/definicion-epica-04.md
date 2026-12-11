@@ -40,7 +40,7 @@
 ## Reglas comunes de la épica
 
 - Ningún texto de la clienta cambia, salvo la posición de los rótulos retirados y los cuatro textos nuevos.
-- Toda clase o componente nuevo va en `static/css/input/styles.css` o en `tailwind.config.js` y consume roles semánticos; nada de CSS ni JavaScript en línea.
+- Toda clase o componente nuevo va en `public/static/css/input/styles.css` o en `tailwind.config.js` y consume roles semánticos; nada de CSS ni JavaScript en línea.
 - Cada iteración verifica las páginas que toca a 390, 768 y 1440 px, en claro y en oscuro, con capturas antes y después en la bitácora, y con `prefers-reduced-motion: reduce` activo.
 - Cada iteración registra en `propuestas-documentos-protegidos.md` lo que `DESIGN.md` debe decir de lo que implementó, con los valores reales; no se edita `DESIGN.md`.
 - Los contrastes de todo texto nuevo se miden y se anotan en la bitácora.

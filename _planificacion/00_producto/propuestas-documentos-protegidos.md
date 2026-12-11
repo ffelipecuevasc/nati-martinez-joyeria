@@ -19,6 +19,8 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-005 | `DESIGN.md` · sección 7 «Imágenes» | Iteración 01-03 | 2026-12-10 | Pendiente |
 | P-006 | `DESIGN.md` · sección 7 «Imágenes» (licencias e inventario de ranuras) | Iteración 01-04 | 2026-12-10 | Pendiente |
 | P-007 | `DESIGN.md` · secciones 3 y 9 (tokens de fuente retirados) | Iteración 01-05 | 2026-12-10 | Pendiente |
+| P-008 | `AGENTS.md` · secciones 5, 6, 7 y 9; `README.md` · secciones 4 y 6; `DESIGN.md` · secciones 5, 7 y 9 (sobre el archivo restaurado por P-009); `.claude/settings.json` y `.claude/README.md` (rutas de `public/`) | Iteración 02-02 | 2026-12-11 | Pendiente |
+| P-009 | `DESIGN.md` · archivo completo (contiene el texto de este archivo de propuestas) | Iteración 02-02 | 2026-12-11 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -272,3 +274,321 @@ No hay otras familias: el logotipo va en Playfair Display itálica y los rótulo
 ```text
 junto con `fontFamily` (`primary`, `secondary`, `body`, `sans`),
 ```
+
+## P-008 · Rutas de `public/` en los documentos protegidos
+
+- **Documentos:** `AGENTS.md` (secciones 5, 6, 7 y 9), `README.md` (secciones 4 y 6), `DESIGN.md` (secciones 5, 7 y 9), `.claude/settings.json` y `.claude/README.md` (secciones 3 y 5).
+- **Por qué:** la iteración 02-02 mueve las cinco páginas y `static/` a `public/` y el build escribe ahí ([RDA-010](decisiones.md), [bitácora 02-02](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md)). Mientras no se aplique: (1) las reglas `Edit(/*.html)` y `Edit(/static/...)` de `.claude/settings.json` ya no calzan con nada, y editar las páginas pide confirmación cada vez; (2) la regla `deny` `Edit(/static/css/output/**)` ya no protege `public/static/css/output/tailwind.css`, así que ese archivo generado queda sin la barrera de permisos (la regla de `AGENTS.md` §7 sigue vigente, pero ya sin respaldo del permiso); (3) `AGENTS.md`, `README.md` y `DESIGN.md` mandan a rutas que no existen.
+- **Orden recomendado:** aplicar P-009 antes que la parte de `DESIGN.md`, y todo P-008 después de verificar el despliegue en producción (`bitacora-02-02-produccion.md`).
+- **Qué no cambia:** las rutas **relativas del HTML** (`./static/...`, `galeria.html`, `AGENTS.md` §9.4, §9.7 y §9.8) siguen igual, porque páginas y `static/` se mueven juntas. Tampoco cambian `tailwind.config.js`, `postcss.config.js`, `package.json` ni `pnpm-lock.yaml`, que siguen en la raíz.
+- **Estado:** Pendiente.
+
+### 1. `AGENTS.md`
+
+**Texto actual** (copiado literalmente), sección 5:
+
+```text
+- Hosting: Cloudflare Pages.
+```
+
+**Texto propuesto:**
+
+```text
+- Hosting: Cloudflare Pages, que publica solo la carpeta `public/` (RDA-010).
+```
+
+**Texto actual**, sección 6 (bloque de comandos):
+
+```text
+pnpm run build                # compila y minifica el CSS en static/css/output/tailwind.css
+```
+
+**Texto propuesto:**
+
+```text
+pnpm run build                # compila y minifica el CSS en public/static/css/output/tailwind.css
+```
+
+**Texto nuevo** (viñeta que se agrega después de «Servidor local siempre con `--bind 127.0.0.1`», sección 6; no hay texto actual):
+
+```text
+- **El servidor sirve `public/`:** ejecuta el comando con el directorio de trabajo en `public/` (sin `--directory`, para que siga calzando con los permisos). Si lo ejecutas desde la raíz, el sitio queda en `/public/...` y expone la carpeta del repositorio.
+```
+
+**Texto actual**, sección 7 («Prohibido», lectura de secretos):
+
+```text
+Acota tus búsquedas y copias a carpetas o tipos de archivo (`static/`, `--include='*.html'`, `git grep`)
+```
+
+**Texto propuesto:**
+
+```text
+Acota tus búsquedas y copias a carpetas o tipos de archivo (`public/`, `--include='*.html'`, `git grep`)
+```
+
+**Texto actual**, sección 7 («Prohibido»):
+
+```text
+- Editar a mano `static/css/output/tailwind.css` (se regenera con `pnpm run build`) o `pnpm-lock.yaml` (lo escribe pnpm).
+```
+
+**Texto propuesto:**
+
+```text
+- Editar a mano `public/static/css/output/tailwind.css` (se regenera con `pnpm run build`) o `pnpm-lock.yaml` (lo escribe pnpm).
+```
+
+**Texto actual**, sección 7 («Permitido sin consulta»):
+
+```text
+editar las páginas `*.html` de la raíz, `static/js/`, `static/css/input/` y `static/img/`, y los documentos vivos
+```
+
+**Texto propuesto:**
+
+```text
+editar las páginas `public/*.html`, `public/static/js/`, `public/static/css/input/` y `public/static/img/`, y los documentos vivos
+```
+
+**Texto actual**, sección 9, regla 2:
+
+```text
+2. **`content` de Tailwind:** `["./*.html", "./static/**/*.js"]`. Toda página nueva en la raíz queda cubierta; si creas HTML en otra carpeta, amplía el glob con consulta.
+```
+
+**Texto propuesto:**
+
+```text
+2. **`content` de Tailwind:** `["./public/*.html", "./public/static/**/*.js"]`. Toda página nueva en `public/` queda cubierta; si creas HTML en otra carpeta, amplía el glob con consulta.
+```
+
+**Texto actual**, sección 9, regla 10:
+
+```text
+estilos repetidos, estados y animaciones como clases semánticas en `static/css/input/styles.css` (patrón `.reveal`, `.btn-outline`), el único lugar para CSS propio.
+```
+
+**Texto propuesto:**
+
+```text
+estilos repetidos, estados y animaciones como clases semánticas en `public/static/css/input/styles.css` (patrón `.reveal`, `.btn-outline`), el único lugar para CSS propio.
+```
+
+**Texto actual**, sección 9, regla 12:
+
+```text
+punto de entrada único `static/js/index.js`.
+```
+
+**Texto propuesto:**
+
+```text
+punto de entrada único `public/static/js/index.js`.
+```
+
+**Texto actual**, sección 9, regla 14:
+
+```text
+Las fotografías propias van en `./static/img/` con nombres descriptivos en ASCII.
+```
+
+**Texto propuesto:**
+
+```text
+Las fotografías propias van en `public/static/img/` (se enlazan como `./static/img/...` desde el HTML) con nombres descriptivos en ASCII.
+```
+
+### 2. `README.md`
+
+**Texto actual**, sección 4 «Organización del repositorio» (bloque completo):
+
+```text
+/
+├── index.html · galeria.html · taller.html · clases.html · contacto.html   Las cinco páginas
+├── tailwind.config.js · postcss.config.js                                  Configuración de los estilos
+├── package.json · pnpm-lock.yaml                                           Dependencias de desarrollo
+├── static/
+│   ├── css/input/styles.css       Tokens y componentes propios (fuente)
+│   ├── css/output/tailwind.css    Hoja compilada que se publica
+│   ├── img/                       Imágenes y favicon
+│   └── js/
+│       ├── index.js               Punto de entrada único
+│       ├── modules/               Un módulo por funcionalidad (tema, revelado, galería, contacto, menú)
+│       └── utils/                 Utilidades compartidas
+├── AGENTS.md · DESIGN.md · README.md
+├── .claude/                       Permisos y protecciones para Claude Code
+└── _planificacion/                Producto, backlog, decisiones, auditorías, épicas e iteraciones
+```
+
+**Texto propuesto:**
+
+```text
+/
+├── public/                            Lo único que se publica
+│   ├── index.html · galeria.html · taller.html · clases.html · contacto.html   Las cinco páginas
+│   └── static/
+│       ├── css/input/styles.css       Tokens y componentes propios (fuente)
+│       ├── css/output/tailwind.css    Hoja compilada que se publica
+│       ├── img/                       Imágenes y favicon
+│       └── js/
+│           ├── index.js               Punto de entrada único
+│           ├── modules/               Un módulo por funcionalidad (tema, revelado, galería, contacto, menú)
+│           └── utils/                 Utilidades compartidas
+├── tailwind.config.js · postcss.config.js                                  Configuración de los estilos
+├── package.json · pnpm-lock.yaml                                           Dependencias de desarrollo
+├── AGENTS.md · DESIGN.md · README.md
+├── .claude/                       Permisos y protecciones para Claude Code
+└── _planificacion/                Producto, backlog, decisiones, auditorías, épicas e iteraciones
+```
+
+**Texto actual**, sección 6 «Cómo se publica»:
+
+```text
+Cloudflare sirve el repositorio como sitio estático: entrega las páginas, la hoja de estilos compilada y los módulos de JavaScript tal como están en el repositorio, con rutas relativas entre ellos.
+```
+
+**Texto propuesto:**
+
+```text
+Cloudflare sirve la carpeta `public/` como sitio estático: entrega las páginas, la hoja de estilos compilada y los módulos de JavaScript tal como están en esa carpeta, con rutas relativas entre ellos. Lo que queda fuera de `public/` (documentos, configuración y planificación) no se publica.
+```
+
+### 3. `DESIGN.md` (sobre el archivo restaurado por P-009)
+
+Las líneas son las de la versión anterior al commit `32a16e0` (`git show 32a16e0^:DESIGN.md`), la última con el contenido de diseño.
+
+**Texto actual** (línea 3, introducción):
+
+```text
+Describe el diseño implementado en `tailwind.config.js` y `static/css/input/styles.css`.
+```
+
+**Texto propuesto:**
+
+```text
+Describe el diseño implementado en `tailwind.config.js` y `public/static/css/input/styles.css`.
+```
+
+**Texto actual** (línea 185, sección 5):
+
+```text
+Definidos en `static/css/input/styles.css`.
+```
+
+**Texto propuesto:**
+
+```text
+Definidos en `public/static/css/input/styles.css`.
+```
+
+**Texto actual** (línea 228, sección 7, punto 1; solo el principio que cita rutas):
+
+```text
+no hay fotografías de la clienta en `static/img/` (solo `favicon.svg`); las imágenes son de maqueta y remotas. Las fotos reales van en `./static/img/`, con nombres descriptivos
+```
+
+**Texto propuesto:**
+
+```text
+no hay fotografías de la clienta en `public/static/img/` (solo `favicon.svg`); las imágenes son de maqueta y remotas. Las fotos reales van en `public/static/img/` (se enlazan como `./static/img/...`), con nombres descriptivos
+```
+
+**Texto actual** (línea 251, sección 9):
+
+```text
+- **Capa 2** vive en `static/css/input/styles.css`, en `:root` (claro) y `.dark` (oscuro),
+```
+
+**Texto propuesto:**
+
+```text
+- **Capa 2** vive en `public/static/css/input/styles.css`, en `:root` (claro) y `.dark` (oscuro),
+```
+
+Si P-005 y P-006 se aplican después de la 02-02, su «Texto propuesto» debe decir `public/static/img/` en vez de `static/img/` (menciones de `og-imagen.jpg` y de `static/img/` en esas dos propuestas). Esas mismas dos líneas se escriben en la sección 7 de la versión restaurada.
+
+### 4. `.claude/settings.json`
+
+**Texto actual** (`allow`, líneas 51 a 54):
+
+```text
+      "Edit(/*.html)",
+      "Edit(/static/js/**)",
+      "Edit(/static/css/input/**)",
+      "Edit(/static/img/**)",
+```
+
+**Texto propuesto:**
+
+```text
+      "Edit(/public/*.html)",
+      "Edit(/public/static/js/**)",
+      "Edit(/public/static/css/input/**)",
+      "Edit(/public/static/img/**)",
+```
+
+**Texto actual** (`deny`, línea 237):
+
+```text
+      "Edit(/static/css/output/**)",
+```
+
+**Texto propuesto:**
+
+```text
+      "Edit(/public/static/css/output/**)",
+```
+
+**Opcional, para la 02-03** (sin texto actual): en `ask`, junto a `Edit(/_headers)` y `Edit(/_redirects)`, agregar `Edit(/public/_headers)` y `Edit(/public/_redirects)`. Cloudflare lee esos dos archivos desde la carpeta publicada, y `AGENTS.md` §7 exige consulta para editarlos; hoy esas rutas nuevas no calzan con ninguna regla.
+
+### 5. `.claude/README.md`
+
+**Texto actual** (sección 3, grupo «Edición (HTML y Tailwind)»):
+
+```text
+| Edición (HTML y Tailwind) | `Edit(/*.html)`, `Edit(/static/js/**)`, `Edit(/static/css/input/**)`, `Edit(/static/img/**)` | Las páginas `*.html` de la raíz y `static/` (JavaScript, CSS de entrada e imágenes) son las carpetas de trabajo del sitio. |
+```
+
+**Texto propuesto:**
+
+```text
+| Edición (HTML y Tailwind) | `Edit(/public/*.html)`, `Edit(/public/static/js/**)`, `Edit(/public/static/css/input/**)`, `Edit(/public/static/img/**)` | Las páginas `*.html` y `static/` (JavaScript, CSS de entrada e imágenes) de la carpeta `public/` son las carpetas de trabajo del sitio. |
+```
+
+**Texto actual** (sección 5, grupo «Edición (HTML y Tailwind)»):
+
+```text
+| Edición (HTML y Tailwind) | `Edit(/static/css/output/**)`, `Edit(/pnpm-lock.yaml)` | `static/css/output/tailwind.css` lo genera `pnpm run build` y `pnpm-lock.yaml` lo escribe pnpm: editarlos a mano deja el repositorio desalineado con su fuente. |
+```
+
+**Texto propuesto:**
+
+```text
+| Edición (HTML y Tailwind) | `Edit(/public/static/css/output/**)`, `Edit(/pnpm-lock.yaml)` | `public/static/css/output/tailwind.css` lo genera `pnpm run build` y `pnpm-lock.yaml` lo escribe pnpm: editarlos a mano deja el repositorio desalineado con su fuente. |
+```
+
+## P-009 · `DESIGN.md` contiene el texto del archivo de propuestas
+
+- **Documento:** `DESIGN.md`, archivo completo.
+- **Por qué:** el commit `32a16e0` («Épica 01 - Iteración 01-06: actualización de DESIGN.md», 2026-12-10) reemplazó el contenido de `DESIGN.md` (23 592 B, con sus 10 secciones) por texto que empieza con «# Propuestas de cambio a documentos protegidos» y reproduce las propuestas P-001 a P-007 (21 795 B, 273 líneas; no es idéntico byte a byte a ninguna versión confirmada de este archivo). Verificado el 2026-12-11 con `git show HEAD:DESIGN.md` y `git show 32a16e0^:DESIGN.md`; `git status` no muestra cambios sin confirmar en `DESIGN.md`. Si no se corrige, la fuente única de verdad del diseño no existe: `AGENTS.md` §4 manda leerla antes de tocar HTML o CSS, y la Épica 04 depende de ella.
+- **Qué no se sabe:** si la intención del commit era aplicar P-004 (la tabla de estado la marca `Pendiente`), ni qué cambios de diseño de la 01-06 contenía el archivo correcto.
+- **Estado:** Pendiente.
+
+**Texto actual** (primeras líneas de `DESIGN.md` en `HEAD`, copiadas literalmente):
+
+```text
+# Propuestas de cambio a documentos protegidos
+
+Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_planificacion/README.md`, `_planificacion/plantillas/`, `_planificacion/00_producto/reglas-de-negocio.md` o `.claude/`.
+```
+
+**Texto propuesto:** restaurar `DESIGN.md` desde `git show 32a16e0^:DESIGN.md`, que empieza con:
+
+```text
+# DESIGN.md · Sistema de diseño de Natalia Martínez · Joyería Sustentable
+
+Fuente única de verdad del diseño del proyecto.
+```
+
+Después, volver a aplicar sobre él lo que la 01-06 quería dejar en el archivo (por ejemplo P-004) y las propuestas `Pendiente` que correspondan (P-005, P-006 y P-007), y recién entonces P-008 (parte `DESIGN.md`).

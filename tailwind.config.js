@@ -13,7 +13,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
     darkMode: "class",
-    content: ["./*.html", "./static/**/*.js"], // toda página nueva debe quedar cubierta por este glob
+    content: ["./public/*.html", "./public/static/**/*.js"], // toda página nueva debe quedar cubierta por este glob
     theme: {
         extend: {
             colors: {

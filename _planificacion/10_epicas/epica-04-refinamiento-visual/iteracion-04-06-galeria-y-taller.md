@@ -11,12 +11,12 @@
 
 ## Objetivo
 
-Llevar el sistema refinado a `galeria.html` y `taller.html`: sin rótulos ni numeración sobre los títulos, rótulos de 11 px, enlaces reales y citas semánticas.
+Llevar el sistema refinado a `public/galeria.html` y `public/taller.html`: sin rótulos ni numeración sobre los títulos, rótulos de 11 px, enlaces reales y citas semánticas.
 
 ## Punto de partida
 
-- `galeria.html`: rótulo «Archivo 2024» sobre el `h1` «Exhibición de Autor»; cuatro obras con su `h2`, material de 10 px y un `<button>` «Consultar Pieza» sin acción; barra de progreso con rótulos de 9 px; cierre «¿Deseas una pieza personalizada?» como `h3`.
-- `taller.html`: rótulo «Manifiesto» sobre el `h1` «El Taller»; tres filas con rótulos numerados («01. La Filosofía», «02. La Materia Prima», «03. Transmitir el Fuego») sobre sus `h2`; la cita del martillo como `h3`.
+- `public/galeria.html`: rótulo «Archivo 2024» sobre el `h1` «Exhibición de Autor»; cuatro obras con su `h2`, material de 10 px y un `<button>` «Consultar Pieza» sin acción; barra de progreso con rótulos de 9 px; cierre «¿Deseas una pieza personalizada?» como `h3`.
+- `public/taller.html`: rótulo «Manifiesto» sobre el `h1` «El Taller»; tres filas con rótulos numerados («01. La Filosofía», «02. La Materia Prima», «03. Transmitir el Fuego») sobre sus `h2`; la cita del martillo como `h3`.
 
 ## Alcance y entregables
 
@@ -27,18 +27,18 @@ Llevar el sistema refinado a `galeria.html` y `taller.html`: sin rótulos ni num
 
 ## Tareas
 
-1. En `galeria.html`, retira el rótulo y convierte los cuatro «Consultar Pieza» en enlaces a `contacto.html`.
-2. En `galeria.html`, aplica `.label`, `.photo .unveil` y el cierre como `h2` con su botón.
-3. En `taller.html`, retira «Manifiesto» y los tres rótulos numerados.
-4. En `taller.html`, convierte la cita en `blockquote` y aplica `text-section`, `.photo .unveil` y el marco.
+1. En `public/galeria.html`, retira el rótulo y convierte los cuatro «Consultar Pieza» en enlaces a `contacto.html`.
+2. En `public/galeria.html`, aplica `.label`, `.photo .unveil` y el cierre como `h2` con su botón.
+3. En `public/taller.html`, retira «Manifiesto» y los tres rótulos numerados.
+4. En `public/taller.html`, convierte la cita en `blockquote` y aplica `text-section`, `.photo .unveil` y el marco.
 5. Ajusta el tamaño del `h1` de ambas páginas.
 6. Ejecuta `pnpm run build` y toma capturas de ambas páginas a 390, 768 y 1440 px, en claro y en oscuro; comprueba que la barra de progreso de la galería sigue funcionando.
 7. Registra la propuesta para `DESIGN.md`, escribe la bitácora y actualiza `auditoria-tecnica.md` y el registro.
 
 ## Criterios de aceptación
 
-- [ ] `galeria.html` no tiene `<button>` salvo los de apariencia y menú, y sus cuatro «Consultar Pieza» llevan a `contacto.html`.
-- [ ] `grep` no encuentra `text-[9px]` ni `text-[10px]` en `galeria.html` ni en `taller.html`.
+- [ ] `public/galeria.html` no tiene `<button>` salvo los de apariencia y menú, y sus cuatro «Consultar Pieza» llevan a `contacto.html`.
+- [ ] `grep` no encuentra `text-[9px]` ni `text-[10px]` en `public/galeria.html` ni en `public/taller.html`.
 - [ ] No quedan rótulos sobre los títulos ni la numeración «01.», «02.», «03.» (captura).
 - [ ] La cita del taller es un `blockquote` y la jerarquía de encabezados de ambas páginas no tiene saltos.
 - [ ] La barra de progreso de la galería avanza de 0 % a 100 % al recorrer la página.

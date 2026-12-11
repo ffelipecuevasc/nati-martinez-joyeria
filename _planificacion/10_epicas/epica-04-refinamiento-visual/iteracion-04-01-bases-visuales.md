@@ -11,11 +11,11 @@
 
 ## Objetivo
 
-Dejar en `tailwind.config.js` y `static/css/input/styles.css` las piezas comunes del refinamiento (escala tipográfica, rótulo de 11 px, enlace con filete, botón de contorno, revelado de fotos, tratamiento de color y superficies del navegador), y quitar de las fotos los filtros que las apagan y las sombras.
+Dejar en `tailwind.config.js` y `public/static/css/input/styles.css` las piezas comunes del refinamiento (escala tipográfica, rótulo de 11 px, enlace con filete, botón de contorno, revelado de fotos, tratamiento de color y superficies del navegador), y quitar de las fotos los filtros que las apagan y las sombras.
 
 ## Punto de partida
 
-- 15 imágenes con `mix-blend-luminosity`, `grayscale` y `sepia`, y 3 con `shadow-sm` en `index.html` (AUD-02-007).
+- 15 imágenes con `mix-blend-luminosity`, `grayscale` y `sepia`, y 3 con `shadow-sm` en `public/index.html` (AUD-02-007).
 - Los títulos de sección usan `text-5xl md:text-6xl`; los rótulos usan valores sueltos de 9 a 12 px y `tracking-[0.2em]`, `[0.3em]`.
 
 ## Alcance y entregables

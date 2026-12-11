@@ -13,6 +13,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 | RDA-007 | Favicon con la paleta v2 | Aceptada |
 | RDA-008 | Playwright MCP con uso restringido para el agente | Aceptada |
 | RDA-009 | Refinamiento visual del sitio sin cambiar estructura, paleta ni tipografía | Aceptada |
+| RDA-010 | Sitio publicable en la carpeta `public/` | Aceptada |
 
 ---
 
@@ -50,6 +51,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Alternativas consideradas:** GitHub Pages y Netlify, descartadas por el desarrollador.
 **Consecuencias:** el agente nunca despliega ni ejecuta `wrangler`. Queda por confirmar si el proyecto de Cloudflare Pages ejecuta un comando de compilación o publica el repositorio sin compilar, y cuál es el dominio de producción: PENDIENTE_DESARROLLADOR. La migración a Cloudflare Workers con Web Analytics se trabaja en la Épica 02 y se registrará como una RDA nueva que reemplace a esta.
 **Actualización 2026-12-10:** el desarrollador confirmó que el proyecto de Cloudflare Pages ejecuta el comando de compilación `pnpm run build`; el directorio de salida se documenta en la iteración 02-01. El dominio canónico es `https://nataliamartinez.cl` (iteración 01-02). En la Épica 02 el sitio pasa a la carpeta `public/` (02-02) y `wrangler` lo ejecuta solo el desarrollador.
+**Actualización 2026-12-11:** la iteración 02-02 mueve el sitio a `public/` (RDA-010): el CSS compilado versionado pasa a `public/static/css/output/tailwind.css` y Pages debe publicar solo `public`. La decisión de hosting no cambia hasta la RDA de la migración a Workers ([bitácora 02-02](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md)).
 
 ---
 
@@ -63,6 +65,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Alternativas consideradas:** la configuración sugerida tal cual. Se descartó porque, con `"type": "module"`, `module.exports` no carga y Tailwind compila sin utilidades; los globs de Next.js no escanean nada; quitar los alias rompía unos 300 usos en el HTML, y las fuentes comerciales nunca resuelven en el navegador.
 **Consecuencias:** la configuración nueva generó el mismo conjunto de 462 selectores que la anterior. Quedan tokens sin uso (`font-script`, `font-nav`, `brand.light` fuera del favicon) y un comentario «PROPUESTA» sobre `brand.deep`, ya aceptado (RDA-005); su limpieza está en el backlog.
 **Actualización 2026-12-10:** la iteración 01-05 retiró `font-script` y `font-nav` y el comentario «PROPUESTA» de `tailwind.config.js`, con el CSS compilado idéntico (mismo SHA-256). `brand.light` se conserva (favicon y 04-02). La decisión no cambia ([bitácora 01-05](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md)).
+**Actualización 2026-12-11:** la iteración 02-02 mueve las páginas y `static/` a `public/` (RDA-010), así que `content` pasa a `["./public/*.html", "./public/static/**/*.js"]`. El CSS compilado resulta idéntico (mismo SHA-256 `E681B79F…3CC6`, 468 reglas y 532 selectores); la decisión no cambia ([bitácora 02-02](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md)).
 
 ---
 
@@ -134,3 +137,15 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 8. Textos nuevos aprobados: «Ver la colección», «Clases de orfebrería», «Reparaciones» y «Consultar».
 **Alternativas consideradas:** un rediseño con un mundo visual nuevo, descartado porque el desarrollador pidió conservar estructura, paleta y tipografía; pulir solo el inicio, descartado: el alcance son las cinco páginas.
 **Consecuencias:** `DESIGN.md` debe actualizarse con los componentes y reglas nuevas: cada iteración de la Épica 04 registra su propuesta en `propuestas-documentos-protegidos.md` y el desarrollador las aplica al cerrar la épica. Los controles del sitio (enlaces de texto, botones e íconos) pasan a tener un área táctil de 44 px como mínimo.
+
+---
+
+## RDA-010 · Sitio publicable en la carpeta `public/`
+
+- **Fecha:** 2026-12-11
+- **Estado:** Aceptada
+
+**Contexto:** Pages publica hoy la raíz del repositorio (directorio de salida vacío), así que siete documentos internos responden `200`, entre ellos `/AGENTS.md` y `/.claude/settings.json` ([bitácora 02-01](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md), tabla 5). Workers con recursos estáticos también publica una carpeta, y la raíz mezcla el sitio con la planificación, la configuración y los documentos de trabajo.
+**Decisión:** las cinco páginas y `static/` (css, js, img) viven en `public/`, y solo esa carpeta se publica. Se movieron con `git mv`. `package.json` compila `public/static/css/input/styles.css` en `public/static/css/output/tailwind.css` (el CSS compilado sigue versionado) y `content` de Tailwind apunta a `./public/*.html` y `./public/static/**/*.js`. Las rutas relativas del HTML no cambian, porque páginas y `static/` se mueven juntas. El servidor local se ejecuta con el directorio de trabajo en `public/`. `.gitignore` suma `.dev.vars` y `.wrangler/`. En Pages, el desarrollador cambia el directorio de salida a `public` justo antes de fusionar a `main`. Decidido por el desarrollador el 2026-12-10.
+**Alternativas consideradas:** publicar la raíz y excluir lo interno con `.assetsignore` (una lista de exclusión: un archivo interno nuevo quedaría publicado hasta que alguien lo agregue), y copiar el sitio a `dist/` en la compilación (agrega un paso y una carpeta generada). Ambas descartadas por el desarrollador.
+**Consecuencias:** solo se publica lo que está dentro de `public/`. `static/css/input/styles.css` sigue dentro de `public/` y se publica, igual que hoy; sacarlo es un cambio aparte. Mientras Pages responda `200` con el inicio a lo que no existe, `/AGENTS.md` seguirá respondiendo `200`, pero con HTML y no con el documento: se comprueba el `content-type`, no solo el código. Las rutas que citan `AGENTS.md`, `README.md`, `DESIGN.md` y `.claude/` se actualizan por la propuesta P-008, y las de la Épica 04 se actualizan al cerrar la 02-02. No se crea configuración de Workers (02-03).

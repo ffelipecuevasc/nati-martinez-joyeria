@@ -3,8 +3,8 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-11
-- **Iteración activa:** ninguna
-- **Próximo hito:** iniciar la 02-02 (sitio publicable en `public/`), tras decidir su orden frente a la Épica 04
+- **Iteración activa:** 02-02 · Sitio publicable en la carpeta `public/` (En revisión, rama `iteracion/02-02-sitio-en-carpeta-public`)
+- **Próximo hito:** desplegar la 02-02 en Pages (el desarrollador cambia el directorio de salida a `public` y fusiona) y verificarla en producción
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
 
@@ -34,7 +34,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 04-07 | [Páginas de clases y contacto](../10_epicas/epica-04-refinamiento-visual/iteracion-04-07-clases-y-contacto.md) | 04 | Pendiente | 04-01, 01-03 | — |
 | 04-08 | [Verificación integral y cierre visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-08-verificacion-visual.md) | 04 | Pendiente | 04-02 a 04-07 | — |
 | 02-01 | [Inventario de la configuración actual de Cloudflare Pages](../10_epicas/epica-02-migracion-a-workers/iteracion-02-01-inventario-cloudflare-pages.md) | 02 | Terminada | 01-06 | [bitacora-02-01.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md) |
-| 02-02 | [Sitio publicable en la carpeta `public/`](../10_epicas/epica-02-migracion-a-workers/iteracion-02-02-sitio-en-carpeta-public.md) | 02 | Pendiente | 02-01 | — |
+| 02-02 | [Sitio publicable en la carpeta `public/`](../10_epicas/epica-02-migracion-a-workers/iteracion-02-02-sitio-en-carpeta-public.md) | 02 | En revisión | 02-01 | [bitacora-02-02.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md) |
 | 02-03 | [Configuración de Workers con recursos estáticos](../10_epicas/epica-02-migracion-a-workers/iteracion-02-03-configuracion-workers.md) | 02 | Pendiente | 02-02 | — |
 | 02-04 | [Cloudflare Web Analytics decidido para la migración](../10_epicas/epica-02-migracion-a-workers/iteracion-02-04-web-analytics-para-la-migracion.md) | 02 | Pendiente | 02-01 | — |
 | 02-05 | [Despliegue en Workers y cambio de DNS](../10_epicas/epica-02-migracion-a-workers/iteracion-02-05-despliegue-workers-y-dns.md) | 02 | Pendiente | 02-03, 02-04 | — |
@@ -63,12 +63,12 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Leyendas de obras visibles sin pasar el mouse (AUD-02-003) | Corrección | — | 04-04 | Pendiente |
 | Media | Jerarquía de encabezados sin saltos (AUD-02-004) | Corrección | — | 04-05, 04-06 | Pendiente |
 | Media | Inventario de la configuración actual de Cloudflare Pages: compilación, rutas, cabeceras, redirecciones, scripts inyectados y archivos internos publicados (AUD-01-010) | Técnico | — | 02-01 | Terminada |
-| Media | Sitio publicable en `public/`, con `.dev.vars` y `.wrangler/` en `.gitignore` | Técnico | — | 02-02 | Pendiente |
+| Media | Sitio publicable en `public/`, con `.dev.vars` y `.wrangler/` en `.gitignore` | Técnico | — | 02-02 | En revisión |
 | Media | Migrar el sitio a Cloudflare Workers con la configuración versionada y URL limpias (AUD-01-010) | Técnico | — | 02-03, 02-05 | Pendiente |
 | Media | Cloudflare Web Analytics: ya activo en producción, inyectado por Cloudflare y ausente del repositorio (línea base 01-02); decidir en una RDA si se versiona, antes del cambio de DNS, y verificarlo tras la migración | Técnico | — | 02-04, 02-05 | Pendiente |
 | Media | `natalia-martinez.pages.dev` (hoy `200`, sin redirigir) y `*.workers.dev` desactivados o con redirección al canónico | Técnico | — | 02-05 | Pendiente |
 | Media | Rendimiento en Workers igual o mejor que la línea base §1.7 (peso, peticiones y Lighthouse móvil, mediana de 3) | Técnico | — | 02-06 | Pendiente |
-| Media | Fotografías propias de la clienta en `static/img/` | Mejora | — | Épica 03 | Bloqueada |
+| Media | Fotografías propias de la clienta en `public/static/img/` | Mejora | — | Épica 03 | Bloqueada |
 | Baja | Marca unificada en `<title>` y pie, y año del pie (AUD-01-008) | Corrección | — | Épica 03 | Bloqueada |
 | Alta | Configurar Playwright MCP con uso restringido (RDA-008) | Técnico | — | 01-01 | Terminada |
 | Alta | Medir la línea base de producción | Técnico | — | 01-02 | Terminada |
@@ -104,12 +104,13 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 | :--- | :------------- | :---------- |
 | Nombre del Worker (se sugiere `natalia-martinez`) | 02-03 | Desarrollador |
 | `not_found_handling` del Worker. Opciones según la documentación de Cloudflare: `none` (valor por defecto; `404` real), `404-page` (`404` con el `404.html` más cercano, contenido nuevo que hoy no existe) o `single-page-application` (`200` con `index.html`: reproduce lo de hoy, cuando cualquier ruta, incluso `/static/no-existe.css`, devuelve el inicio). Recomendación: `none` | 02-03, bitácora 02-01 (línea 5) | Desarrollador |
-| Código de las redirecciones de URL limpias: Workers documenta `307` con `auto-trailing-slash` (`/galeria.html`, `/galeria/`) y Pages responde hoy `308`. Opciones: aceptar `307` y ajustar el criterio de término de la épica, o forzar `308` con `public/_redirects` (reglas para los `.html`, `/index.html` y la barra final). Recomendación: decidir con la medición de `wrangler dev` de la 02-03; si se confirma `307`, forzar `308` para no cambiar redirecciones ya indexadas | 02-03, 02-05 | Desarrollador |
+| Código de las redirecciones de URL limpias: Workers documenta `307` con `auto-trailing-slash` (`/galeria.html`, `/galeria/`) y Pages responde hoy `308`. Opciones: aceptar `307` y ajustar el criterio de término de la épica, o forzar `308` con `public/_redirects` (reglas para los `.html`, `/index.html` y la barra final). Recomendación: decidir con la medición de `wrangler dev` de la 02-03; si se confirma `307`, forzar `308` para no cambiar redirecciones ya indexadas. **Decidido el 2026-12-11:** el criterio de la épica sigue en `308` y su definición no cambia; la 02-03 mide en `wrangler dev` (lo ejecuta el desarrollador) qué código da cada `html_handling`, y si Workers no da `308` el agente informa las opciones y el desarrollador decide entonces | 02-03, 02-05 | Desarrollador |
 | Cabeceras `Access-Control-Allow-Origin: *` y `Link` (preconnect) que hoy envía Pages: reproducirlas en `public/_headers` o descartarlas. Recomendación: descartar ambas (ningún otro origen consume los recursos y el HTML ya tiene sus `<link rel="preconnect">`) | 02-03, bitácora 02-01 (líneas 8 y 18) | Desarrollador |
 | `www.nataliamartinez.cl` en la 02-05: pasarlo al Worker como `custom_domain` o mantener un registro DNS proxied solo para que actúe la regla «Redirect from WWW to root». Recomendación: `custom_domain`, porque deja `www` declarado en la configuración versionada, igual que hoy está en el proyecto de Pages, en vez de un registro suelto en el DNS | 02-05, bitácora 02-01 (línea 21) | Desarrollador |
 | Activación de Web Analytics tras la migración (hoy la pone el proyecto de Pages y desaparece al dejarlo): inyección automática en la zona (A1), reutilizar el sitio de Web Analytics existente (A2) o versionado en el HTML (B) | 02-04 | Desarrollador |
 | Mecanismo de despliegue (manual con `pnpm dlx wrangler@<versión> deploy` o Workers Builds) y comportamiento final de `pages.dev` | 02-05 | Desarrollador |
-| Orden entre la 02-02 (mueve el sitio a `public/`) y la Épica 04, cuyas iteraciones citan rutas de la raíz | 02-02, Épica 04 | Desarrollador |
+| Orden entre la 02-02 (mueve el sitio a `public/`) y la Épica 04, cuyas iteraciones citan rutas de la raíz. **Decidido el 2026-12-11:** la 02-02 va antes de la Épica 04; las rutas de las iteraciones 04-01 a 04-08 se actualizan al cerrar la 02-02, en un solo pase solo de documentos `.md` y sin tocar código | 02-02, Épica 04 | Desarrollador (decidido) |
+| Restaurar `DESIGN.md`: desde el commit `32a16e0` contiene el texto de las propuestas y no el sistema de diseño (la versión anterior está en `32a16e0^`). Hay que decidirlo antes de la Épica 04 | P-009 | Desarrollador |
 | Formatos y optimización de las fotografías reales (`DESIGN.md`, sección 7) | — | Desarrollador |
 | Razones originales para no usar un framework ni subir a Tailwind 4 | RDA-002 | Desarrollador |
 | Licencia del código y reserva de marca (`README.md`, sección 8) | — | Desarrollador |
@@ -160,3 +161,7 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-11 | Iteración 02-01 en revisión: Pages publica la raíz (salida vacía) con los 7 documentos internos en `200`; inexistente → `200` con el inicio; *beacon* del proyecto de Pages; HTTPS, `www`, caché 4 h y ofuscación de la zona ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md)). |
 | 2026-12-11 | Iteración 02-01 Terminada tras la revisión del desarrollador; AUD-01-010 sigue Abierto hasta versionar la configuración (02-03) ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md)). |
 | 2026-12-11 | Ajustes por el inventario 02-01: 02-04 obligatoria antes del DNS y opción A en dos variantes; redirecciones `/index.html` y barra final en 02-03 y 02-05; salida del build en `public/` (02-02); cabeceras en `wrangler dev` (02-03); reglas de zona verificadas en 02-05. Cuatro decisiones nuevas en la sección 5. |
+| 2026-12-11 | Decisiones del desarrollador al aprobar los ajustes: la 02-02 va antes de la Épica 04 (sus rutas se actualizan al cerrar la 02-02, solo en `.md`); el criterio de redirecciones sigue en `308` y la 02-03 mide `html_handling` en `wrangler dev`; `Access-Control-Allow-Origin`, `Link`, `www` y el nombre del Worker siguen por decidir (02-03 y 02-05); la 02-05 se propone partir cuando le toque. |
+| 2026-12-11 | Iteración 02-02 En curso en la rama `iteracion/02-02-sitio-en-carpeta-public` (`main` y `origin/main` en `abf3e52`, con el cierre de la 02-01). |
+| 2026-12-11 | Iteración 02-02 en revisión: sitio movido a `public/` con 18 renombres, build y `content` ajustados con el CSS idéntico (mismo SHA-256), 30 cargas locales sin mensajes en la consola, RDA-010, propuestas P-008 y P-009 y rutas de la Épica 04 actualizadas en 26 líneas de `.md`; falta el despliegue y su verificación en producción ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md)). |
+| 2026-12-11 | Hallazgo: `DESIGN.md` contiene desde el commit `32a16e0` el texto de las propuestas y no el sistema de diseño; se registra como P-009 y como decisión por tomar, sin tocar el archivo. |

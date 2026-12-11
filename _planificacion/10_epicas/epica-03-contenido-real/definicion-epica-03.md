@@ -7,7 +7,7 @@
 
 1. Enlaces reales de redes sociales y del usuario de contacto (AUD-01-002).
 2. Nombre de la marca en títulos y pie, y año del pie (AUD-01-008).
-3. Fotografías propias del hero, el taller, la galería y las clases, en `static/img/`.
+3. Fotografías propias del hero, el taller, la galería y las clases, en `public/static/img/`.
 4. Página de términos, si la clienta la necesita.
 5. Textos por confirmar: «Brazalete / Bronce Texturizado» en la galería y las fotos repetidas entre clases y taller.
 

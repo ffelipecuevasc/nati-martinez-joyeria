@@ -46,7 +46,7 @@ Dar a las secciones de taller y clases del inicio una jerarquía clara y una com
 
 ## Criterios de aceptación
 
-- [ ] `index.html` no tiene `<button>` salvo los de apariencia y menú.
+- [ ] `public/index.html` no tiene `<button>` salvo los de apariencia y menú.
 - [ ] La jerarquía de encabezados del inicio es `h1` → `h2` por sección → `h3` dentro de ella, sin saltos (lista de encabezados anotada en la bitácora).
 - [ ] «Conocer Más», «Consultar» y los tres «Ver Detalles» llevan a `taller.html`, `contacto.html` y `clases.html`.
 - [ ] Los cuatro párrafos originales del taller siguen con el mismo texto.

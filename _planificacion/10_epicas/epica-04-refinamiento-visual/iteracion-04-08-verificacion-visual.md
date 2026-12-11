@@ -21,7 +21,7 @@ Comprobar el sitio completo con el refinamiento aplicado, medirlo contra la lín
 
 ## Tareas
 
-1. Busca con `grep` en los cinco HTML: `text-[9px]`, `text-[10px]`, `mix-blend-luminosity`, `shadow-sm`, `cursor-pointer` y `<button` (salvo apariencia y menú).
+1. Busca con `grep` en los cinco HTML de `public/`: `text-[9px]`, `text-[10px]`, `mix-blend-luminosity`, `shadow-sm`, `cursor-pointer` y `<button` (salvo apariencia y menú).
 2. Recorre las cinco páginas solo con teclado: orden de tabulación, foco visible y menú móvil.
 3. Toma las capturas del recorrido y revisa consistencia entre páginas (barra, pie, títulos, rótulos, enlaces y fotos).
 4. Mide contraste de todos los textos nuevos o reubicados en claro y en oscuro.

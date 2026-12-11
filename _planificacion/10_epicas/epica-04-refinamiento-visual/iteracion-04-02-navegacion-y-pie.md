@@ -20,11 +20,11 @@ Refinar la barra de navegación y el pie en las cinco páginas: navegación tran
 
 ## Alcance y entregables
 
-- **Barra:** alto de 84 px (68 px en móvil). En `index.html`, transparente con texto marfil `#f5efe8` mientras la portada está a la vista, y sólida al salir de ella: fondo `background` al 90 % con desenfoque de 12 px y un filete inferior en `--hairline-soft-alpha`; transición de 0.6 s con `--expo-out`. En las otras páginas, siempre sólida.
+- **Barra:** alto de 84 px (68 px en móvil). En `public/index.html`, transparente con texto marfil `#f5efe8` mientras la portada está a la vista, y sólida al salir de ella: fondo `background` al 90 % con desenfoque de 12 px y un filete inferior en `--hairline-soft-alpha`; transición de 0.6 s con `--expo-out`. En las otras páginas, siempre sólida.
 - **Enlaces:** subrayado que crece desde el centro en 0.5 s; página activa en `ornament` sobre la portada y en `accent` sobre fondo sólido, con un filete fijo de 18 px centrado debajo.
 - **Botones de ícono** (apariencia y menú): área de 44 × 44 px.
 - **Pie:** nivel superior con el logotipo (Playfair itálica, 2rem) a la izquierda y los enlaces Galería, Taller, Clases y Contacto a la derecha (`.label`); filete en `--hairline-faint-alpha`; nivel inferior con el copyright a la izquierda (13 px, `main` al 80 %) y las redes a la derecha. En móvil, ambos niveles se apilan alineados a la izquierda.
-- Un módulo `static/js/modules/nav/navScroll.js` con `initNavScroll()` auto-protegido (no hace nada sin `.hero`), que alterna la clase `is-solid` con un `IntersectionObserver` sobre la portada.
+- Un módulo `public/static/js/modules/nav/navScroll.js` con `initNavScroll()` auto-protegido (no hace nada sin `.hero`), que alterna la clase `is-solid` con un `IntersectionObserver` sobre la portada.
 
 ## Tareas
 
@@ -38,7 +38,7 @@ Refinar la barra de navegación y el pie en las cinco páginas: navegación tran
 
 ## Criterios de aceptación
 
-- [ ] En `index.html`, la barra es transparente con la portada a la vista y sólida después de ella (capturas en ambos estados).
+- [ ] En `public/index.html`, la barra es transparente con la portada a la vista y sólida después de ella (capturas en ambos estados).
 - [ ] En galería, taller, clases y contacto, la barra es sólida desde el inicio.
 - [ ] Los botones de apariencia y menú miden 44 × 44 px como mínimo (medido en el navegador).
 - [ ] El menú móvil se abre, se cierra con `Escape` y mantiene `aria-expanded` correcto.

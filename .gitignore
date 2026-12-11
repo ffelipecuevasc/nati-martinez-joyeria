@@ -110,3 +110,10 @@ coverage/
 
 # Salidas de Playwright MCP (capturas y snapshots del agente)
 .playwright-mcp/
+
+# ==========================================
+# CLOUDFLARE WORKERS
+# ==========================================
+# Variables locales de wrangler (secretos) y su estado de desarrollo
+.dev.vars
+.wrangler/

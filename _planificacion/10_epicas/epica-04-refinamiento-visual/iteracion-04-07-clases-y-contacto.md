@@ -11,12 +11,12 @@
 
 ## Objetivo
 
-Llevar el sistema refinado a `clases.html` y `contacto.html`: sin rótulos sobre los títulos, el nivel de cada programa como dato bajo su título y rótulos de 11 px.
+Llevar el sistema refinado a `public/clases.html` y `public/contacto.html`: sin rótulos sobre los títulos, el nivel de cada programa como dato bajo su título y rótulos de 11 px.
 
 ## Punto de partida
 
-- `clases.html`: rótulo «Transmisión del Oficio» sobre el `h1` «Programas de Estudio»; tres bloques con «Nivel 01/02/03» sobre su `h2`, 17 rótulos de 10 px (duración, materiales, requisitos…) y enlaces a contacto.
-- `contacto.html`: rótulo «Piezas a medida, Reparaciones & Asesorías» al inicio, el `<h1>` que agrega la iteración 01-03, el correo grande y tres datos con rótulos de 9 px.
+- `public/clases.html`: rótulo «Transmisión del Oficio» sobre el `h1` «Programas de Estudio»; tres bloques con «Nivel 01/02/03» sobre su `h2`, 17 rótulos de 10 px (duración, materiales, requisitos…) y enlaces a contacto.
+- `public/contacto.html`: rótulo «Piezas a medida, Reparaciones & Asesorías» al inicio, el `<h1>` que agrega la iteración 01-03, el correo grande y tres datos con rótulos de 9 px.
 
 ## Alcance y entregables
 
@@ -26,18 +26,18 @@ Llevar el sistema refinado a `clases.html` y `contacto.html`: sin rótulos sobre
 
 ## Tareas
 
-1. En `clases.html`, retira el rótulo del `h1` y mueve los tres niveles debajo de su `h2`.
-2. En `clases.html`, aplica `.label`, `.photo .unveil` y el fondo de banda a los bloques.
-3. En `contacto.html`, retira el rótulo superior y ubica su texto según el `h1` de 01-03.
-4. En `contacto.html`, aplica `.label` a los tres datos.
+1. En `public/clases.html`, retira el rótulo del `h1` y mueve los tres niveles debajo de su `h2`.
+2. En `public/clases.html`, aplica `.label`, `.photo .unveil` y el fondo de banda a los bloques.
+3. En `public/contacto.html`, retira el rótulo superior y ubica su texto según el `h1` de 01-03.
+4. En `public/contacto.html`, aplica `.label` a los tres datos.
 5. Ajusta el tamaño del `h1` de ambas páginas.
 6. Ejecuta `pnpm run build` y toma capturas de ambas páginas a 390, 768 y 1440 px, en claro y en oscuro; comprueba que el hover-reveal de contacto sigue funcionando.
 7. Registra la propuesta para `DESIGN.md`, escribe la bitácora y actualiza `auditoria-tecnica.md` y el registro.
 
 ## Criterios de aceptación
 
-- [ ] `grep` no encuentra `text-[9px]` ni `text-[10px]` en `clases.html` ni en `contacto.html`.
-- [ ] En `clases.html`, cada «Nivel 0N» está debajo de su `h2` (captura) y no hay rótulos sobre el `h1`.
+- [ ] `grep` no encuentra `text-[9px]` ni `text-[10px]` en `public/clases.html` ni en `public/contacto.html`.
+- [ ] En `public/clases.html`, cada «Nivel 0N» está debajo de su `h2` (captura) y no hay rótulos sobre el `h1`.
 - [ ] Los textos de ambas páginas son idénticos a los actuales, salvo la posición del rótulo de contacto.
 - [ ] El hover-reveal de contacto aparece con el cursor y con el foco del teclado.
 
