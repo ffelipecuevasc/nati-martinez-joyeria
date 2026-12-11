@@ -3,7 +3,7 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-10
-- **Iteración activa:** ninguna
+- **Iteración activa:** 01-06 · Reducción de la fuente de íconos (En revisión)
 - **Próximo hito:** cierre de la Épica 01 (línea base medida y hallazgos técnicos cerrados), que habilita la Épica 04
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
@@ -24,7 +24,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 01-03 | [Metadatos y encabezado de contacto](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-03-metadatos-y-encabezado-contacto.md) | 01 | Terminada | 01-01 | [bitacora-01-03.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-03.md) · [bitacora-01-03-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-03-produccion.md) |
 | 01-04 | [Dimensiones, carga y licencias de las imágenes](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-04-imagenes-dimensiones-y-licencias.md) | 01 | Terminada | 01-02 | [bitacora-01-04.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04.md) · [bitacora-01-04-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04-produccion.md) |
 | 01-05 | [Limpieza de tokens sin uso](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-05-limpieza-de-tokens.md) | 01 | Terminada | — | [bitacora-01-05.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md) · [bitacora-01-05-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05-produccion.md) |
-| 01-06 | [Reducción de la fuente de íconos](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-06-reduccion-fuente-iconos.md) | 01 | Pendiente | 01-02 | — |
+| 01-06 | [Reducción de la fuente de íconos](../10_epicas/epica-01-estabilizacion-y-medicion/iteracion-01-06-reduccion-fuente-iconos.md) | 01 | En revisión | 01-02 | [bitacora-01-06.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-06.md) |
 | 04-01 | [Bases del refinamiento visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-01-bases-visuales.md) | 04 | Pendiente | 01-04, 01-05, 01-06 | — |
 | 04-02 | [Navegación y pie](../10_epicas/epica-04-refinamiento-visual/iteracion-04-02-navegacion-y-pie.md) | 04 | Pendiente | 04-01 | — |
 | 04-03 | [Portada del inicio](../10_epicas/epica-04-refinamiento-visual/iteracion-04-03-portada-inicio.md) | 04 | Pendiente | 04-02 | — |
@@ -51,7 +51,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Prioridad | Elemento | Tipo | Especificación | Iteración | Estado |
 | :-------- | :------- | :--- | :------------- | :-------- | :----- |
 | Alta | Reemplazar el WhatsApp de relleno de contacto por el número real, o retirarlo (AUD-01-001) | Corrección | — | — | Bloqueada |
-| Media | Reducir Material Symbols (1 146 960 B, el 66 % al 89 % del peso de cada página, línea base 01-02) | Mejora | — | 01-06 | Pendiente |
+| Media | Reducir Material Symbols (1 146 960 B, el 66 % al 89 % del peso de cada página, línea base 01-02) | Mejora | — | 01-06 | En revisión |
 | Media | Enlaces reales de Instagram, Pinterest, términos y usuario de contacto (AUD-01-002) | Corrección | — | Épica 03 | Bloqueada |
 | Media | Refinamiento visual de las cinco páginas (RDA-009) | Mejora | — | 04-01 a 04-08 | Pendiente |
 | Media | «Explorar Catálogo Completo» enlazado a la galería (AUD-02-001) | Corrección | — | 04-04 | Pendiente |
@@ -111,6 +111,8 @@ Ideas detectadas durante el trabajo que no forman parte de lo comprometido, incl
 | Revisar los tokens de la paleta cruda que quizás no se usan (`surface.light-secondary`, `metallic.*`, etc.) al definir las bases visuales; asignada a la 04-01 | Iteración 01-05 | 2026-12-10 |
 | `.claude/settings.json` o `.mcp.json`: las herramientas permitidas `browser_take_screenshot`, `browser_snapshot`, `browser_console_messages`, `browser_network_requests` (y las sin regla `browser_find` y `browser_network_request`) aceptan `filename` y escriben archivos relativos a la raíz del proyecto. Evaluar fijar `--output-dir` fuera del repositorio o pasar esas escrituras a revisión | Iteración 01-01 | 2026-12-10 |
 | Verificación automatizada mínima (formateador o validador de HTML) en `package.json` | Auditoría 01 | 2026-12-08 |
+| A 768 px el nav de escritorio se monta sobre el logotipo («Natalia MartínezINICIO») en las cinco páginas; revisar en la 04-02 | Iteración 01-06 | 2026-12-10 |
+| A 390 px el correo de `contacto.html` se corta en dos líneas («…martinez.c / l»); revisar en la 04-07 | Iteración 01-06 | 2026-12-10 |
 
 ## 7. Historial
 
@@ -137,3 +139,4 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-10 | Iteración 01-04 Terminada tras verificarla en producción: 18 `<img>` con `width`, `height` y `loading`, idénticas al repositorio; consola solo con el beacon bloqueado ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04-produccion.md)). |
 | 2026-12-10 | Iteración 01-05 en revisión: `font-script`, `font-nav` y el comentario «PROPUESTA» retirados de `tailwind.config.js` con el CSS idéntico (mismo SHA-256); AUD-01-009 cerrado; actualización en RDA-004 y RDA-006; propuesta P-007 ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md)). |
 | 2026-12-10 | Iteración 01-05 Terminada tras verificarla en producción: CSS publicado con el mismo SHA-256 (`E681B79F…3CC6`); consola de las cinco páginas solo con el beacon bloqueado ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05-produccion.md)). |
+| 2026-12-10 | Iteración 01-06 en revisión: `icon_names` con 6 íconos en las cinco páginas; Material Symbols 2 684 B; `woff2` por página 105 348 B (inicio 143 752 B) en local, meta ≤ 150 000 B cumplida; 2 propuestas de diseño previas ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-06.md)). |

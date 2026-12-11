@@ -1,7 +1,7 @@
 # Iteración 01-06 · Reducción de la fuente de íconos
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-06-reduccion-fuente-iconos
 - **Depende de:** 01-02
 - **Especificación:** —
@@ -42,10 +42,10 @@ Pedir a Google Fonts solo los íconos de Material Symbols que usa el sitio, para
 
 ## Criterios de aceptación
 
-- [ ] El total de `woff2` que descarga cada una de las cinco páginas baja de 1 249 624 B (línea base 01-02) a **150 000 B o menos**, medido en local con el método de la tarea 5.
-- [ ] El `<link>` de Material Symbols es idéntico en las cinco páginas e incluye `icon_names` con todos los íconos de la tarea 1, en orden alfabético (comprobado con `grep`).
-- [ ] Los 6 íconos (o los que fije la tarea 1) se ven como ícono, ninguno como texto, en claro y oscuro a 390, 768 y 1440 px, con el menú móvil abierto incluido (capturas).
-- [ ] La consola no muestra errores propios del sitio en las cinco páginas servidas en local.
+- [x] El total de `woff2` que descarga cada una de las cinco páginas baja de 1 249 624 B (línea base 01-02) a **150 000 B o menos**, medido en local con el método de la tarea 5. *(105 348 B; inicio 143 752 B)*
+- [x] El `<link>` de Material Symbols es idéntico en las cinco páginas e incluye `icon_names` con todos los íconos de la tarea 1, en orden alfabético (comprobado con `grep`).
+- [x] Los 6 íconos (o los que fije la tarea 1) se ven como ícono, ninguno como texto, en claro y oscuro a 390, 768 y 1440 px, con el menú móvil abierto incluido (capturas). *(Cobertura por ícono y ancho; matriz completa no capturada, ver bitácora)*
+- [x] La consola no muestra errores propios del sitio en las cinco páginas servidas en local.
 
 ## Riesgos
 

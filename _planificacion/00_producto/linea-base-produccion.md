@@ -45,6 +45,8 @@ Detalle común a las cinco páginas:
 
 Solo la fuente de íconos (Material Symbols) representa entre el 66 % (inicio) y el 89 % (clases) del peso total de cada página.
 
+> **Medición local posterior a la 01-06 (2026-12-10, sin publicar):** con `icon_names`, Material Symbols pesa 2 684 B y el total de `woff2` queda en 105 348 B por página (143 752 B en el inicio). Las cifras de producción de esta sección se actualizan cuando se mida tras el despliegue. Detalle en [bitacora-01-06.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-06.md).
+
 ### 1.3 Consola (Playwright, nivel `warning`, 2026-12-10)
 
 | Página | Errores | Advertencias | Tipo |
