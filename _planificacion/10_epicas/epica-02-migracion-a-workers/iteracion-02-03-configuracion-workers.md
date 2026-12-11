@@ -16,7 +16,8 @@ Versionar en `wrangler.jsonc` un Worker que sirve solo los recursos estáticos d
 ## Punto de partida
 
 - `public/` contiene el sitio completo (02-02).
-- Comportamientos que hay que reproducir o cambiar a propósito: los de la lista «reproducir / cambiar / descartar» de `bitacora-02-01.md` (URL limpias con `200`, `.html` con `308`, respuesta a una página inexistente, cabeceras).
+- Comportamientos que hay que reproducir o cambiar a propósito: los de la lista «reproducir / cambiar / descartar» de `bitacora-02-01.md` (URL limpias con `200`; `.html`, `/index.html` y barra final con `308`; ruta inexistente con `200` y el inicio; cabeceras `nosniff`, `referrer-policy`, `Access-Control-Allow-Origin` y `Link`).
+- Documentación de Cloudflare consultada el 2026-12-11: con `auto-trailing-slash`, Workers redirige `/file.html` y `/file/` con **`307`** ([HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)); sus cabeceras por defecto no incluyen `X-Content-Type-Options`, `Referrer-Policy` ni `Access-Control-Allow-Origin` ([Headers](https://developers.cloudflare.com/workers/static-assets/headers/)). Ambas cosas se confirman midiendo en `wrangler dev`.
 - `wrangler` solo lo ejecuta el desarrollador (AGENTS.md §7; decisión del 2026-12-10). El agente puede consultar versiones con `pnpm view` y medir con `curl` un servidor que el desarrollador deje corriendo en `localhost`.
 
 ## Alcance y entregables
@@ -40,17 +41,17 @@ Configuración propuesta (los valores marcados se confirman en la iteración):
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash",    // /galeria sirve galeria.html; /galeria.html redirige
-    "not_found_handling": "none"               // o "404-page", según el inventario 02-01
+    "not_found_handling": "none"               // PENDIENTE_DESARROLLADOR: none | 404-page | single-page-application
   },
   "workers_dev": false,                        // sin *.workers.dev
   "preview_urls": false
 }
 ```
 
-- **URL limpias:** `html_handling: "auto-trailing-slash"` es el valor por defecto; se escribe igual para que quede explícito y revisable. El criterio exige que `/galeria` responda `200` y `/galeria.html` redirija como hoy (`308`).
-- **Página inexistente:** el valor de `not_found_handling` sigue lo que decida el desarrollador con el inventario 02-01. No se crea `404.html` en esta iteración: sería contenido nuevo.
+- **URL limpias:** `html_handling: "auto-trailing-slash"` es el valor por defecto; se escribe igual para que quede explícito y revisable. El criterio exige que `/galeria` responda `200` y que `/galeria.html`, `/index.html` y `/galeria/` redirijan a la URL limpia con el código que decida el desarrollador (hoy `308`; la documentación de Workers indica `307`; registro, sección 5).
+- **Página inexistente:** el valor de `not_found_handling` sigue la decisión del desarrollador (registro, sección 5): `none` (recomendado, `404` real), `404-page` o `single-page-application` (reproduce el `200` con el inicio de hoy). No se crea `404.html` en esta iteración: sería contenido nuevo.
 - **Dominios:** `routes` con `custom_domain` **no** va en esta iteración; se agrega en la 02-05, junto al cambio de DNS, para que un despliegue de prueba no tome el dominio de producción.
-- **Cabeceras y redirecciones:** solo si el inventario 02-01 encontró reglas de Pages que deban reproducirse, se crean `public/_headers` o `public/_redirects` (con consulta). Las reglas de la zona (por ejemplo `www` → canónico) siguen en la zona y no se duplican.
+- **Cabeceras y redirecciones:** el inventario 02-01 pide reproducir `x-content-type-options: nosniff` y `referrer-policy: strict-origin-when-cross-origin`. Se mide en `wrangler dev` si Workers las envía; si no, se crea `public/_headers` con consulta previa, solo con esas dos (y con `Access-Control-Allow-Origin` o `Link` solo si el desarrollador decide conservarlas). `public/_redirects` solo si el desarrollador decide forzar `308`. Las reglas de la zona (`www` → canónico, Always Use HTTPS, caché de 4 h) siguen en la zona y no se duplican.
 - **Versión de `wrangler`:** el agente propone la versión estable con `pnpm view wrangler version` y el desarrollador la fija en sus comandos (`pnpm dlx wrangler@<versión> …`). No se agrega como dependencia: sería una dependencia nueva sin necesidad, y `npx` falla por `devEngines`.
 - **Compilación:** el CSS compilado sigue versionado (RDA-003). Si el despliegue ejecuta o no `pnpm run build` antes de `wrangler deploy` lo decide el desarrollador con el mecanismo de despliegue (02-05).
 - **Estándares que aplican:** sin código de servidor (fuera de alcance de la épica), configuración mínima y comentada, sin secretos (`.dev.vars` ignorado desde la 02-02).
@@ -60,14 +61,14 @@ Configuración propuesta (los valores marcados se confirman en la iteración):
 1. Lee la lista «reproducir / cambiar / descartar» de `bitacora-02-01.md` y anota qué valor de `assets` cubre cada comportamiento.
 2. Consulta la versión estable de `wrangler` con `pnpm view wrangler version` y propónla al desarrollador.
 3. Con consulta previa, crea `wrangler.jsonc` con el plan técnico y los valores confirmados (nombre, `compatibility_date`, `not_found_handling`).
-4. Si el inventario lo pide, crea con consulta `public/_headers` o `public/_redirects`; si no, anota en la bitácora que no hacen falta.
-5. Pide al desarrollador ejecutar `wrangler dev` (puerto 8787) y `wrangler deploy --dry-run`. Con `wrangler dev` corriendo, mide con `curl` sobre `http://localhost:8787` las cinco URL limpias, sus `.html`, `/index.html`, una ruta inexistente y los recursos de `static/`.
-6. Comprueba con `curl` que `http://localhost:8787/AGENTS.md`, `/package.json` y `/_planificacion/README.md` **no** responden `200`.
+4. Pide al desarrollador ejecutar `wrangler dev` (puerto 8787) y `wrangler deploy --dry-run`. Con `wrangler dev` corriendo, mide con `curl` sobre `http://localhost:8787` las cinco URL limpias, sus `.html`, `/index.html`, `/galeria/`, una ruta inexistente y los recursos de `static/` (`-w '%{http_code} %{redirect_url}'`), y con `curl -sI` las cabeceras de `/` y de `tailwind.css` (`x-content-type-options`, `referrer-policy`, `cache-control`).
+5. Comprueba con `curl` que `http://localhost:8787/AGENTS.md`, `/package.json` y `/_planificacion/README.md` **no** responden `200`.
+6. Si en la tarea 4 faltan `nosniff` o `referrer-policy`, o el desarrollador decide forzar `308`, crea con consulta previa `public/_headers` o `public/_redirects` y pide repetir `wrangler dev` para medir de nuevo; si no hacen falta, anótalo en la bitácora.
 7. Escribe la RDA nueva en estado `Propuesta`, la bitácora y actualiza el registro.
 
 ## Tareas del desarrollador
 
-1. Ejecutar `pnpm dlx wrangler@<versión> dev` en la raíz y dejarlo corriendo mientras el agente mide (tarea 5); luego detenerlo.
+1. Ejecutar `pnpm dlx wrangler@<versión> dev` en la raíz y dejarlo corriendo mientras el agente mide (tareas 4 a 6); luego detenerlo.
 2. Ejecutar `pnpm dlx wrangler@<versión> deploy --dry-run` y pegar la salida (sin identificadores de cuenta) en «Evidencia del desarrollador».
 
 ## Criterios de aceptación
@@ -75,13 +76,15 @@ Configuración propuesta (los valores marcados se confirman en la iteración):
 - [ ] `wrangler.jsonc` existe con `assets.directory` `./public`, `html_handling` explícito, `workers_dev: false` y `preview_urls: false`, y sin `main` (lectura del archivo).
 - [ ] `wrangler deploy --dry-run` termina sin errores y lista solo archivos de `public/` (evidencia del desarrollador).
 - [ ] En `wrangler dev`: las cinco URL limpias responden `200`; las cinco `.html` redirigen a la URL limpia con `308` (`curl -w '%{http_code} %{redirect_url}'`). Si el código es otro, se registra y el desarrollador decide antes de seguir.
+- [ ] En `wrangler dev`: `/index.html` redirige a `/` y `/galeria/` redirige a `/galeria`, con el mismo código decidido para los `.html` (`curl -w '%{http_code} %{redirect_url}'`). Motivo: hoy los dos responden `308` (bitácora 02-01, tabla 2).
+- [ ] En `wrangler dev`: `/` y `tailwind.css` envían `x-content-type-options: nosniff` y `referrer-policy: strict-origin-when-cross-origin`, propias de Workers o desde `public/_headers` (`curl -sI`). Motivo: Pages las envía hoy y la documentación de Workers no las lista entre sus cabeceras por defecto.
 - [ ] En `wrangler dev`: la ruta inexistente responde lo decidido para `not_found_handling`, y los tres documentos internos de la tarea 6 no responden `200`.
 - [ ] RDA nueva en `decisiones.md`, estado `Propuesta`, con su fila en la tabla índice.
 
 ## Riesgos
 
-- **Código de la redirección de `.html`:** Pages responde `308`; si Workers responde otro código (por ejemplo `307`), la tarea 5 lo detecta. Opciones a decidir entonces: aceptar el código nuevo o forzar `308` con `public/_redirects`.
-- **Página inexistente:** Pages y Workers pueden responder distinto a una ruta que no existe; por eso se mide en la 02-01 y aquí.
+- **Código de la redirección de `.html`:** Pages responde `308` y la documentación de Workers indica `307`; la tarea 4 lo confirma. Opciones a decidir entonces (registro, sección 5): aceptar el código nuevo o forzar `308` con `public/_redirects`.
+- **Página inexistente:** hoy Pages responde `200` con el inicio (bitácora 02-01); Workers responde según `not_found_handling`, que decide el desarrollador.
 - Si el desarrollador no puede ejecutar `wrangler dev`, la verificación de rutas pasa entera a la 02-05, en producción.
 
 ## Fuera de alcance
@@ -99,7 +102,8 @@ Configuración propuesta (los valores marcados se confirman en la iteración):
 ### Del desarrollador
 
 - Nombre del Worker (PENDIENTE_DESARROLLADOR; se sugiere `natalia-martinez`).
-- `not_found_handling`: `none` (404 de Cloudflare) o `404-page` (requiere un `404.html` en otra iteración).
+- `not_found_handling`: `none` (recomendado, `404` real), `404-page` (requiere un `404.html` en otra iteración) o `single-page-application` (reproduce el `200` con el inicio de hoy).
+- Código de las redirecciones (`307` de Workers o `308` forzado) y si se conservan `Access-Control-Allow-Origin: *` y `Link` (registro, sección 5).
 - Salidas de `wrangler dev` y `wrangler deploy --dry-run`.
 
 ## Evidencia del desarrollador

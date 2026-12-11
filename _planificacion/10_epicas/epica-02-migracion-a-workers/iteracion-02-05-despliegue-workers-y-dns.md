@@ -16,12 +16,14 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 ## Punto de partida
 
 - `wrangler.jsonc` validado en local y con `--dry-run` (02-03), sin `routes`.
-- Web Analytics decidido y, si corresponde, versionado (02-04), con los pasos para el panel escritos en `bitacora-02-04.md`.
-- Línea base §1.1 y `bitacora-02-01.md`: códigos actuales de `www`, `http://`, `pages.dev` y de los `.html`.
+- Web Analytics decidido y, si corresponde, versionado (02-04), con los pasos para el panel escritos en `bitacora-02-04.md`. La 02-04 debe estar `Terminada` antes del paso 2 del plan: el *beacon* lo inyecta el proyecto de Pages y desaparece al quitarle el dominio (bitácora 02-01).
+- Línea base §1.1 y `bitacora-02-01.md`: códigos actuales de `www`, `http://`, `pages.dev`, de los `.html`, de `/index.html` y de la barra final.
+- Reglas de la zona que hoy actúan sobre el sitio (bitácora 02-01): Always Use HTTPS, «Redirect from WWW to root» (`301`, conserva ruta y query), Browser Cache TTL de 4 h (`max-age=14400` en los recursos), Email Address Obfuscation y HSTS deshabilitado. Se espera que sigan actuando con el Worker mientras el dominio siga proxied, pero no se da por hecho: se comprueba.
+- `www.nataliamartinez.cl` también es hoy dominio del proyecto de Pages; su destino en el Worker lo decide el desarrollador (registro, sección 5).
 
 ## Alcance y entregables
 
-- `routes` con `custom_domain` en `wrangler.jsonc` para los dominios que el inventario 02-01 indique.
+- `routes` con `custom_domain` en `wrangler.jsonc` para `nataliamartinez.cl` y, si el desarrollador lo decide, `www.nataliamartinez.cl`.
 - Despliegue del Worker y cambio de dominio, hechos por el desarrollador.
 - Verificación en producción de rutas, dominios, recursos, consola y *beacon*, en `bitacora-02-05.md`.
 - RDA de la 02-03 en `Aceptada`; RDA-003 en «Reemplazada por RDA-XXX», con una línea que remite a la nueva.
@@ -30,9 +32,9 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 
 - **Orden para no dejar el sitio caído:**
   1. Desplegar el Worker sin dominio y comprobar el despliegue en el panel.
-  2. Quitar `nataliamartinez.cl` de los dominios personalizados del proyecto de Pages (un hostname no puede estar en Pages y en un Worker a la vez).
+  2. Con la 02-04 `Terminada`, quitar `nataliamartinez.cl` y `www.nataliamartinez.cl` de los dominios personalizados del proyecto de Pages (un hostname no puede estar en Pages y en un Worker a la vez). Si `www` no pasa al Worker, comprobar antes que su registro DNS proxied sigue existiendo: sin él, la regla de la zona no actúa y `www` deja de responder.
   3. Desplegar con `routes`, para que el Worker tome el dominio.
-  4. Aplicar los pasos de Web Analytics de la 02-04.
+  4. Aplicar los pasos de Web Analytics de la 02-04 en el momento que indique su bitácora.
   El tiempo entre los pasos 2 y 3 es una caída breve: conviene hacerlo en un horario de pocas visitas y medir de inmediato.
 - **Reversión:** mientras no se verifique esta iteración, el proyecto de Pages **no se borra**. Para volver atrás, se quita el dominio del Worker y se vuelve a agregar al proyecto de Pages.
 - **`pages.dev`:** se aplica al final, después de verificar, según la decisión del desarrollador: borrar o desconectar el proyecto de Pages (deja de servir el sitio) o mantenerlo con una redirección al canónico.
@@ -41,12 +43,12 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 
 ## Tareas
 
-1. Con consulta previa, agrega `routes` con `custom_domain: true` a `wrangler.jsonc` para los dominios que dicte el inventario 02-01.
+1. Con consulta previa, agrega `routes` con `custom_domain: true` a `wrangler.jsonc` para `nataliamartinez.cl` y, si el desarrollador lo decidió, `www.nataliamartinez.cl`.
 2. Completa «Evidencia del desarrollador» con los pasos de despliegue y DNS en el orden del plan técnico, y espera la respuesta.
-3. Mide con `curl` las cinco URL limpias (`200`), sus `.html` (`308` a la URL limpia), `/index.html`, una ruta inexistente y los documentos internos (`/AGENTS.md`, `/package.json`, `/_planificacion/README.md`: ninguno `200`).
-4. Mide `https://www.nataliamartinez.cl/`, `http://nataliamartinez.cl/`, `https://natalia-martinez.pages.dev/` y el subdominio `*.workers.dev` del Worker, con su código y destino.
+3. Mide con `curl` las cinco URL limpias (`200`), sus `.html`, `/index.html` y `/galeria/` (redirección a la URL limpia con el código decidido en la 02-03), una ruta inexistente y los documentos internos (`/AGENTS.md`, `/package.json`, `/_planificacion/README.md`: ninguno `200`).
+4. Mide con `curl` las reglas de la zona: `https://www.nataliamartinez.cl/`, `http://nataliamartinez.cl/`, `http://www.nataliamartinez.cl/`, `https://www.nataliamartinez.cl/galeria.html` y `https://www.nataliamartinez.cl/clases?x=1` (código, destino y saltos con `-L -w '%{num_redirects}'`); `curl -sI` de `/` y de `tailwind.css`, `index.js`, `favicon.svg` y `og-imagen.jpg` (`cache-control` y `strict-transport-security`); y `https://natalia-martinez.pages.dev/` y el subdominio `*.workers.dev` del Worker.
 5. Compara el SHA-256 de `tailwind.css` y de los 9 módulos JS publicados con los del repositorio.
-6. Con `curl`, cuenta el *beacon* en el HTML publicado de las cinco páginas (1 por página) y registra si sigue `email-decode.min.js` en `/` y `/contacto`. Con Playwright (390 × 844, sin `filename`), lee la consola de las cinco páginas y revisa que el correo de contacto se vea completo.
+6. Con `curl`, cuenta el *beacon* en el HTML publicado de las cinco páginas (1 por página) y `email-decode.min.js` en `/` y `/contacto` (1 en cada una). Con Playwright (390 × 844, sin `filename`), lee la consola de las cinco páginas y revisa que el correo de contacto se vea completo.
 7. Pasa la RDA de la 02-03 a `Aceptada` y RDA-003 a reemplazada; escribe la bitácora y actualiza el registro y la línea base §1.1 con los códigos nuevos.
 
 ## Tareas del desarrollador
@@ -61,7 +63,11 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 
 - [ ] El dominio `nataliamartinez.cl` está asignado al Worker y el despliegue corresponde al commit de `main` (evidencia del desarrollador).
 - [ ] Las cinco URL limpias responden `200` y sus `.html` responden `308` a la URL limpia (`curl`, cinco páginas). Si el código difiere, aplica lo decidido en la 02-03.
-- [ ] `www` y `http://` responden `301` al canónico, igual que en la línea base §1.1 (`curl`).
+- [ ] `/index.html` redirige a `/` y `/galeria/` a `/galeria`, con el código decidido en la 02-03 (`curl -w '%{http_code} %{redirect_url}'`). Motivo: hoy los dos responden `308` (bitácora 02-01).
+- [ ] Always Use HTTPS sigue vigente: `http://nataliamartinez.cl/` responde `301` a `https://nataliamartinez.cl/` (`curl`).
+- [ ] La regla `www` sigue vigente con ruta y query: `https://www.nataliamartinez.cl/` responde `301` a `https://nataliamartinez.cl/`, `https://www.nataliamartinez.cl/clases?x=1` a `https://nataliamartinez.cl/clases?x=1`, y `http://www.nataliamartinez.cl/` termina en el canónico con `200` (`curl -L`, saltos comparados con la bitácora 02-01, tabla 4).
+- [ ] `tailwind.css`, `index.js`, `favicon.svg` y `og-imagen.jpg` envían `max-age=14400` (Browser Cache TTL de la zona), y ninguna respuesta envía `strict-transport-security`, igual que hoy (`curl -sI`). Si cambia, se registra y decide el desarrollador.
+- [ ] `email-decode.min.js` aparece en el HTML publicado de `/` y `/contacto` (`curl` + `grep -c`), como hoy por la ofuscación de correos de la zona.
 - [ ] `*.workers.dev` del Worker no sirve el sitio: responde un código distinto de `200`, o `301`/`308` al canónico (`curl`).
 - [ ] `https://natalia-martinez.pages.dev/` tiene el comportamiento decidido (no sirve el sitio o redirige al canónico), comprobado con su código HTTP después de la tarea del desarrollador 5.
 - [ ] Los documentos internos no responden `200`, y `tailwind.css` y los 9 módulos JS publicados tienen el mismo SHA-256 que el repositorio.
@@ -71,8 +77,9 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 ## Riesgos
 
 - Caída breve entre quitar el dominio de Pages y asignarlo al Worker: se mide de inmediato y se revierte como dice el plan.
-- `email-decode.min.js` puede dejar de inyectarse si la ofuscación de correos no se aplica a respuestas del Worker. No rompe nada (el correo queda en texto plano); se registra el resultado.
-- Cabeceras que Pages agregaba por defecto pueden faltar en Workers: se comparan con el inventario 02-01 y lo que falte se propone, no se agrega en esta iteración.
+- Las reglas de la zona (Always Use HTTPS, `www`, caché de 4 h, ofuscación de correos) podrían no aplicarse igual a las respuestas del Worker. Si un criterio de zona falla, se registra con su medición y decide el desarrollador; el agente no cambia la zona.
+- `www` puede dejar de responder si al quitarlo de Pages se borra su registro DNS y no pasa al Worker: se mitiga con el paso 2 del plan.
+- Cabeceras que Pages agregaba por defecto pueden faltar en Workers: se comparan con el inventario 02-01 y con lo resuelto en la 02-03; lo que falte se propone, no se agrega en esta iteración.
 
 ## Despliegue
 
@@ -95,6 +102,7 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 
 - Mecanismo de despliegue (PENDIENTE_DESARROLLADOR).
 - Comportamiento de `pages.dev` (PENDIENTE_DESARROLLADOR).
+- Destino de `www.nataliamartinez.cl`: `custom_domain` del Worker o registro DNS proxied solo para la regla de la zona (PENDIENTE_DESARROLLADOR).
 - Subdominio `*.workers.dev` de la cuenta, para medirlo.
 
 ## Evidencia del desarrollador

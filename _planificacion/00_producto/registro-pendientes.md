@@ -3,8 +3,8 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-11
-- **Iteración activa:** 02-01 · Inventario de la configuración actual de Cloudflare Pages
-- **Próximo hito:** migración del sitio a Cloudflare Workers (Épica 02), con el inventario de Pages como punto de partida
+- **Iteración activa:** ninguna
+- **Próximo hito:** iniciar la 02-02 (sitio publicable en `public/`), tras decidir su orden frente a la Épica 04
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
 
@@ -33,7 +33,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 04-06 | [Páginas de galería y taller](../10_epicas/epica-04-refinamiento-visual/iteracion-04-06-galeria-y-taller.md) | 04 | Pendiente | 04-01 | — |
 | 04-07 | [Páginas de clases y contacto](../10_epicas/epica-04-refinamiento-visual/iteracion-04-07-clases-y-contacto.md) | 04 | Pendiente | 04-01, 01-03 | — |
 | 04-08 | [Verificación integral y cierre visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-08-verificacion-visual.md) | 04 | Pendiente | 04-02 a 04-07 | — |
-| 02-01 | [Inventario de la configuración actual de Cloudflare Pages](../10_epicas/epica-02-migracion-a-workers/iteracion-02-01-inventario-cloudflare-pages.md) | 02 | En revisión | 01-06 | [bitacora-02-01.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md) |
+| 02-01 | [Inventario de la configuración actual de Cloudflare Pages](../10_epicas/epica-02-migracion-a-workers/iteracion-02-01-inventario-cloudflare-pages.md) | 02 | Terminada | 01-06 | [bitacora-02-01.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md) |
 | 02-02 | [Sitio publicable en la carpeta `public/`](../10_epicas/epica-02-migracion-a-workers/iteracion-02-02-sitio-en-carpeta-public.md) | 02 | Pendiente | 02-01 | — |
 | 02-03 | [Configuración de Workers con recursos estáticos](../10_epicas/epica-02-migracion-a-workers/iteracion-02-03-configuracion-workers.md) | 02 | Pendiente | 02-02 | — |
 | 02-04 | [Cloudflare Web Analytics decidido para la migración](../10_epicas/epica-02-migracion-a-workers/iteracion-02-04-web-analytics-para-la-migracion.md) | 02 | Pendiente | 02-01 | — |
@@ -62,7 +62,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | Media | Botones sin acción convertidos en enlaces (AUD-02-002) | Corrección | — | 04-05, 04-06 | Pendiente |
 | Media | Leyendas de obras visibles sin pasar el mouse (AUD-02-003) | Corrección | — | 04-04 | Pendiente |
 | Media | Jerarquía de encabezados sin saltos (AUD-02-004) | Corrección | — | 04-05, 04-06 | Pendiente |
-| Media | Inventario de la configuración actual de Cloudflare Pages: compilación, rutas, cabeceras, redirecciones, scripts inyectados y archivos internos publicados (AUD-01-010) | Técnico | — | 02-01 | En revisión |
+| Media | Inventario de la configuración actual de Cloudflare Pages: compilación, rutas, cabeceras, redirecciones, scripts inyectados y archivos internos publicados (AUD-01-010) | Técnico | — | 02-01 | Terminada |
 | Media | Sitio publicable en `public/`, con `.dev.vars` y `.wrangler/` en `.gitignore` | Técnico | — | 02-02 | Pendiente |
 | Media | Migrar el sitio a Cloudflare Workers con la configuración versionada y URL limpias (AUD-01-010) | Técnico | — | 02-03, 02-05 | Pendiente |
 | Media | Cloudflare Web Analytics: ya activo en producción, inyectado por Cloudflare y ausente del repositorio (línea base 01-02); decidir en una RDA si se versiona, antes del cambio de DNS, y verificarlo tras la migración | Técnico | — | 02-04, 02-05 | Pendiente |
@@ -102,8 +102,12 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 
 | Tema | RDA o hallazgo | Responsable |
 | :--- | :------------- | :---------- |
-| Nombre del Worker y `not_found_handling` (`none` o `404-page`) | 02-03 | Desarrollador |
-| Activación de Web Analytics tras la migración: inyectado por la zona (A) o versionado en el HTML (B) | 02-04 | Desarrollador |
+| Nombre del Worker (se sugiere `natalia-martinez`) | 02-03 | Desarrollador |
+| `not_found_handling` del Worker. Opciones según la documentación de Cloudflare: `none` (valor por defecto; `404` real), `404-page` (`404` con el `404.html` más cercano, contenido nuevo que hoy no existe) o `single-page-application` (`200` con `index.html`: reproduce lo de hoy, cuando cualquier ruta, incluso `/static/no-existe.css`, devuelve el inicio). Recomendación: `none` | 02-03, bitácora 02-01 (línea 5) | Desarrollador |
+| Código de las redirecciones de URL limpias: Workers documenta `307` con `auto-trailing-slash` (`/galeria.html`, `/galeria/`) y Pages responde hoy `308`. Opciones: aceptar `307` y ajustar el criterio de término de la épica, o forzar `308` con `public/_redirects` (reglas para los `.html`, `/index.html` y la barra final). Recomendación: decidir con la medición de `wrangler dev` de la 02-03; si se confirma `307`, forzar `308` para no cambiar redirecciones ya indexadas | 02-03, 02-05 | Desarrollador |
+| Cabeceras `Access-Control-Allow-Origin: *` y `Link` (preconnect) que hoy envía Pages: reproducirlas en `public/_headers` o descartarlas. Recomendación: descartar ambas (ningún otro origen consume los recursos y el HTML ya tiene sus `<link rel="preconnect">`) | 02-03, bitácora 02-01 (líneas 8 y 18) | Desarrollador |
+| `www.nataliamartinez.cl` en la 02-05: pasarlo al Worker como `custom_domain` o mantener un registro DNS proxied solo para que actúe la regla «Redirect from WWW to root». Recomendación: `custom_domain`, porque deja `www` declarado en la configuración versionada, igual que hoy está en el proyecto de Pages, en vez de un registro suelto en el DNS | 02-05, bitácora 02-01 (línea 21) | Desarrollador |
+| Activación de Web Analytics tras la migración (hoy la pone el proyecto de Pages y desaparece al dejarlo): inyección automática en la zona (A1), reutilizar el sitio de Web Analytics existente (A2) o versionado en el HTML (B) | 02-04 | Desarrollador |
 | Mecanismo de despliegue (manual con `pnpm dlx wrangler@<versión> deploy` o Workers Builds) y comportamiento final de `pages.dev` | 02-05 | Desarrollador |
 | Orden entre la 02-02 (mueve el sitio a `public/`) y la Épica 04, cuyas iteraciones citan rutas de la raíz | 02-02, Épica 04 | Desarrollador |
 | Formatos y optimización de las fotografías reales (`DESIGN.md`, sección 7) | — | Desarrollador |
@@ -154,3 +158,5 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-10 | Iteración 01-06 Terminada tras verificarla en producción: `icon_names` publicado, `woff2` 105 348 B por página (inicio 143 752 B); Lighthouse 12.8.2: LCP 3,3–3,4 s en galería, taller y clases (antes 9,0–10,0 s), inicio y contacto no concluyentes ([bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-06-produccion.md)). |
 | 2026-12-10 | Épica 02 planificada en 6 iteraciones (02-01 a 02-06, [definición](../10_epicas/epica-02-migracion-a-workers/definicion-epica-02.md)); decisiones: Pages compila con `pnpm run build` (RDA-003), se publica `public/` y `wrangler` lo ejecuta el desarrollador. |
 | 2026-12-11 | Iteración 02-01 en revisión: Pages publica la raíz (salida vacía) con los 7 documentos internos en `200`; inexistente → `200` con el inicio; *beacon* del proyecto de Pages; HTTPS, `www`, caché 4 h y ofuscación de la zona ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md)). |
+| 2026-12-11 | Iteración 02-01 Terminada tras la revisión del desarrollador; AUD-01-010 sigue Abierto hasta versionar la configuración (02-03) ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md)). |
+| 2026-12-11 | Ajustes por el inventario 02-01: 02-04 obligatoria antes del DNS y opción A en dos variantes; redirecciones `/index.html` y barra final en 02-03 y 02-05; salida del build en `public/` (02-02); cabeceras en `wrangler dev` (02-03); reglas de zona verificadas en 02-05. Cuatro decisiones nuevas en la sección 5. |

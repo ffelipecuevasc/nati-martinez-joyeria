@@ -1,7 +1,7 @@
 # Iteración 02-01 · Inventario de la configuración actual de Cloudflare Pages
 
 - **Épica:** 02 · Migración a Cloudflare Workers y Web Analytics
-- **Estado:** En revisión
+- **Estado:** Terminada
 - **Rama sugerida:** iteracion/02-01-inventario-cloudflare-pages
 - **Depende de:** 01-06 (última iteración de la Épica 01)
 - **Especificación:** —
