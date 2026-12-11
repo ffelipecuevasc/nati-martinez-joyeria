@@ -109,6 +109,37 @@ Corrida única previa (18:01–18:03 UTC), como referencia, no como cifra base: 
 - Elemento LCP: en el inicio, la imagen de la portada (`header.hero … figure.hero-pane > img`); en la galería, la primera obra (`article.reveal > figure > img`).
 - Lighthouse cuenta más peticiones que Playwright porque incluye el *beacon* y sus consecuencias, y mide en 412 px.
 
+### 1.7 Medición posterior a la 01-06 (producción, 2026-12-10)
+
+Medición en producción después de desplegar `icon_names` (iteración 01-06), con los mismos métodos de las secciones 1.2 y 1.6. Las cifras anteriores se conservan como base. Detalle en [bitacora-01-06-produccion.md](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-06-produccion.md).
+
+**Fuentes `woff2`.** Playwright 390 × 844, navegador cerrado entre páginas; bytes con `curl` (`Accept-Encoding: br, gzip`).
+
+| Página | `woff2` base (01-02) | `woff2` 01-06 | Meta ≤ 150 000 B |
+| :----- | ----: | ----: | :-- |
+| `/` | 1 277 644 | 143 752 | Cumple |
+| `/galeria` | 1 249 624 | 105 348 | Cumple |
+| `/taller` | 1 249 624 | 105 348 | Cumple |
+| `/clases` | 1 249 624 | 105 348 | Cumple |
+| `/contacto` | 1 249 624 | 105 348 | Cumple |
+
+- Material Symbols (subconjunto): 2 684 B. Antes pesaba 1 146 960 B.
+- Fuentes de texto: 102 664 B (Playfair Display, Cinzel y Montserrat por `/s/`), más 38 404 B de Playfair Display itálica en el inicio.
+- En el inicio, las fuentes de texto ahora se piden por `/s/` y no por `/l/font?kit=`.
+
+**Lighthouse móvil.** Lighthouse 12.8.2, mismo comando que la sección 1.6, mediana de 3 corridas [mín.–máx.]. Corridas entre las 00:15 y las 00:19 UTC del 2026-12-11 (2026-12-10 en Chile), en el orden inicio → contacto, repetido tres veces. 15 corridas con `exit=0`.
+
+| Página | Puntaje | FCP | LCP | CLS | TBT | Speed Index | Peso total (B) | Peticiones |
+| :----- | ------: | --: | --: | --: | --: | ----------: | -------------: | ---------: |
+| `/` | 80 [80–82] | 3,3 s [3,3–3,3] | 4,0 s [3,8–4,1] | 0,000 [0,000–0,000] | 0 ms [0–0] | 3,6 s [3,5–3,7] | 621 173 [621 144–621 177] | 30 |
+| `/galeria` | 90 [87–96] | 2,1 s [1,9–2,9] | 3,3 s [2,1–3,4] | 0,000 [0,000–0,000] | 0 ms [0–0] | 2,9 s [2,9–3,2] | 621 980 [621 963–621 987] | 25 |
+| `/taller` | 86 [86–89] | 2,9 s [2,0–3,0] | 3,4 s [3,3–3,5] | 0,000 [0,000–0,000] | 0 ms [0–0] | 3,4 s [3,0–3,9] | 274 735 [274 735–274 756] | 24 |
+| `/clases` | 90 [88–91] | 2,0 s [1,9–2,7] | 3,4 s [3,3–3,4] | 0,000 [0,000–0,000] | 0 ms [0–0] | 2,6 s [2,1–3,1] | 275 061 [275 036–275 080] | 24 |
+| `/contacto` | 91 [88–97] | 2,0 s [1,9–3,0] | 3,1 s [2,2–3,2] | 0,000 [0,000–0,000] | 0 ms [0–22] | 2,9 s [2,8–3,3] | 200 632 [200 620–200 664] | 23 |
+
+- **Advertencia de CPU:** apareció en 0 de 15 corridas.
+- **Consola** (Playwright, nivel `warning`): en cada página, 1 error (`ERR_BLOCKED_BY_CLIENT` del *beacon*, el mismo de la sección 1.3) y 0 advertencias.
+
 ## 2. Lo que no se pudo medir
 
 - **INP: sin datos.** Necesita interacción de personas reales (datos de campo), y Lighthouse no lo mide. Tampoco hay cifra del desarrollador al 2026-12-10. Si más adelante aparece en el panel de Cloudflare Web Analytics, se agrega con su fecha y su fuente.

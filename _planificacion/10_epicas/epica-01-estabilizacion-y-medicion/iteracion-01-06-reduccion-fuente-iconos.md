@@ -1,7 +1,7 @@
 # Iteración 01-06 · Reducción de la fuente de íconos
 
 - **Épica:** 01 · Estabilización y medición
-- **Estado:** En revisión
+- **Estado:** Terminada
 - **Rama sugerida:** iteracion/01-06-reduccion-fuente-iconos
 - **Depende de:** 01-02
 - **Especificación:** —
