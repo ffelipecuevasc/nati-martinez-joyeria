@@ -1,13 +1,13 @@
 # Iteración 02-03 · Configuración de Workers con recursos estáticos
 
 - **Épica:** 02 · Migración a Cloudflare Workers y Web Analytics
-- **Estado:** En revisión
+- **Estado:** Terminada
 - **Rama sugerida:** iteracion/02-03-configuracion-workers
 - **Depende de:** 02-02
 - **Especificación:** —
 - **Reglas de negocio:** —
 - **RDA relacionadas:** RDA-003 (se reemplaza), RDA-010, RDA-012 (nueva, `Propuesta`)
-- **Hallazgos que cierra:** AUD-01-010 (la configuración queda versionada)
+- **Hallazgos que cierra:** AUD-01-010, solo en parte: configuración versionada, aún sin efecto en producción. Sigue abierto y se cierra en la 02-05, cuando la configuración rija (decisión del desarrollador, 2026-12-11).
 
 ## Objetivo
 
@@ -86,6 +86,7 @@ Configuración (valores decididos por el desarrollador el 2026-12-11; la `compat
 - [x] En `wrangler dev`: `/`, `tailwind.css` y un recurso de `static/` envían `x-content-type-options: nosniff` y `referrer-policy: strict-origin-when-cross-origin` desde `public/_headers` (`curl -sI`), y `/_headers` y `/_redirects` no se sirven como archivos. Motivo: Pages las envía hoy y Workers no las envía por defecto (medido el 2026-12-11). **Evidencia** (2026-12-11 19:34 UTC, `curl` contra `wrangler dev` en `127.0.0.1:8787`): `nosniff` y `strict-origin-when-cross-origin` con el valor exacto en `/`, `/galeria`, `tailwind.css`, `index.js`, `og-imagen.jpg` y `favicon.svg`, y también en la respuesta `308` y en el `404`; `Access-Control-Allow-Origin` y `Link` ausentes; `/_headers` y `/_redirects` dan `404`, 0 B, con `GET` y con `HEAD`. El `Content-Type` de los `.js` es `text/javascript; charset=utf-8` (cambio benigno anotado).
 - [x] En `wrangler dev`: la ruta inexistente responde `404` con `404-page` y sin `404.html`. Medido sin cuerpo y sin `Content-Type`; el desarrollador lo aceptó el 2026-12-11 como `404` real y como cambio visible (página en blanco). Se remide sin cambios tras agregar `_headers` y `_redirects`, y los tres documentos internos de la tarea 5 también responden `404`. `/static/css/input/styles.css` responde `200` con su CSS real: se publica a propósito (RDA-010). **Evidencia** (2026-12-11 19:34 UTC, `curl` contra `wrangler dev` en `127.0.0.1:8787`): `/no-existe` y `/static/no-existe.css` dan `404`, sin `Content-Type`, 0 B (igual que a las 19:11 UTC); `/AGENTS.md`, `/package.json` y `/_planificacion/README.md` dan lo mismo; `/static/css/input/styles.css` da `200` con su CSS (16 366 B, igual al local). `public/404.html` no existe.
 - [x] RDA nueva en `decisiones.md`, estado `Propuesta`, con su fila en la tabla índice. **Evidencia** (RDA-012 en `decisiones.md`, estado `Propuesta`, y su fila en la tabla índice)
+- [x] Tras fusionar y desplegar en Pages (verificación en producción, 2026-12-11 20:04 UTC): las cinco páginas `200`, las nueve redirecciones `308` al destino correcto, `www` y `http://` sin cambios, `nosniff` y `referrer-policy` una sola vez, `/_headers` y `/_redirects` sin servirse, CSS con el SHA-256 `e681b79f…3cc6`, *beacon* y `email-decode` presentes. Evidencia en [bitacora-02-03-produccion.md](bitacoras/bitacora-02-03-produccion.md). El despliegue en el panel de Cloudflare lo declara el desarrollador («despliegue revisado y correcto, 2026-12-11»); el agente no lo midió.
 
 ## Riesgos
 
@@ -135,3 +136,10 @@ Configuración (valores decididos por el desarrollador el 2026-12-11; la `compat
    - **Respuesta:** servidor corriendo y medido el 2026-12-11 a las 19:11 UTC y, tras reiniciarlo con los archivos nuevos, a las 19:34 UTC. Las primeras líneas de arranque no se entregaron.
 2. **Dato:** salida de `pnpm dlx wrangler@4.172.1 deploy --dry-run` · **Para qué criterio:** dry-run sin errores · **Cómo obtenerlo:** con el servidor detenido, en PowerShell, desde la raíz y con `$env:WRANGLER_SEND_METRICS="false"`; pega la salida aquí, quitando identificadores de cuenta. Si pide iniciar sesión en Cloudflare, no la inicies: pega el mensaje. No verifiqué si lo pide.
    - **Respuesta:** entregada el 2026-12-11: `wrangler 4.172.1 (update available 4.173.1)`, `Read 33 files from the assets directory …\public`, `Total Upload: 0.44 KiB / gzip: 0.31 KiB`, `No bindings found.`, `--dry-run: exiting now.` Sin inicio de sesión ni scripts bloqueados.
+
+## Cierre
+
+- **Fecha y estado:** 2026-12-11, `Terminada`. AUD-01-010 queda **parcial** («configuración versionada, aún sin efecto en producción») y se cierra en la 02-05.
+- **Resultado frente al objetivo:** cumplido. `wrangler.jsonc` (con `public/_redirects` y `public/_headers`) versiona el Worker de recursos estáticos y se comprobó en `wrangler dev`, con `--dry-run` y, ya fusionado, sin regresiones en producción. RDA-012 sigue en `Propuesta` hasta que la 02-05 la haga regir.
+- **Qué aprendimos:** los valores por defecto de Workers difieren de Pages en el código de redirección, las cabeceras y el `404`; fusionar archivos de Workers modifica lo que Pages sirve (la cabecera `Link` dejó de enviarse); y la `compatibility_date` `2026-12-07` sigue siendo una inferencia.
+- **Qué cambia para lo que sigue:** la 02-05 usa `wrangler@4.172.1`, compara `/index`, `/index/`, `/galeria.html/` y `/Galeria`, y confirma la fecha de compatibilidad; la 02-06 anota que `Link` ya no se envía.

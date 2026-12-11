@@ -28,7 +28,7 @@
 | AUD-01-007 | Baja | Rendimiento | 4 imágenes sin atributo `loading` | Definir `eager` o `lazy` (iteración 01-04) | Cerrado 2026-12-10 (01-04): eran 5, no 4 (también el marco de `index.html`); 0 de 18 `<img>` sin `loading`; [bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04.md) |
 | AUD-01-008 | Baja | Contenido | Marca inconsistente en `<title>` y pie, y «© 2024» | Confirmar con la clienta (Épica 03) | Abierto |
 | AUD-01-009 | Baja | Mantenibilidad | Tokens sin uso y comentario «PROPUESTA» en `tailwind.config.js` | Limpiar sin cambiar el CSS compilado (iteración 01-05) | Cerrado 2026-12-10 (01-05): `font-script`, `font-nav` y «PROPUESTA» retirados; `git grep` sin resultados; SHA-256 del CSS idéntico antes y después (`E681B79F…3CC6`); [bitácora](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md) |
-| AUD-01-010 | Baja | Despliegue | Configuración de Cloudflare no versionada | Documentarla y versionarla (Épica 02) | Abierto |
+| AUD-01-010 | Baja | Despliegue | Configuración de Cloudflare no versionada | Documentarla y versionarla (Épica 02) | Abierto. Parcial desde la 02-03: configuración versionada, aún sin efecto en producción; se cierra en la 02-05 |
 | AUD-02-001 | Media | Navegación | «Explorar catálogo completo» lleva a contacto | Enlazar a `galeria.html` (iteración 04-04) | Abierto |
 | AUD-02-002 | Media | Interacción | 8 botones sin acción en inicio y galería | Convertirlos en enlaces (iteraciones 04-05 y 04-06) | Abierto |
 | AUD-02-003 | Media | Interacción | Leyendas de obras solo visibles al pasar el mouse | Leyendas visibles y obras como enlaces (iteración 04-04) | Abierto |
