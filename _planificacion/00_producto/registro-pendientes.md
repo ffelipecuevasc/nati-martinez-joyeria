@@ -4,7 +4,7 @@
 
 - **Última actualización:** 2026-12-11
 - **Iteración activa:** 02-02 · Sitio publicable en la carpeta `public/` (En revisión, rama `iteracion/02-02-sitio-en-carpeta-public`)
-- **Próximo hito:** desplegar la 02-02 en Pages (el desarrollador cambia el directorio de salida a `public` y fusiona) y verificarla en producción
+- **Próximo hito:** cerrar la 02-02: la verificación en producción encontró seis documentos internos aún servidos desde caché en el dominio; después, la 02-03
 - **Entrega comprometida:** sin fecha comprometida
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`), merge a `main` por el desarrollador
 
@@ -34,7 +34,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 04-07 | [Páginas de clases y contacto](../10_epicas/epica-04-refinamiento-visual/iteracion-04-07-clases-y-contacto.md) | 04 | Pendiente | 04-01, 01-03 | — |
 | 04-08 | [Verificación integral y cierre visual](../10_epicas/epica-04-refinamiento-visual/iteracion-04-08-verificacion-visual.md) | 04 | Pendiente | 04-02 a 04-07 | — |
 | 02-01 | [Inventario de la configuración actual de Cloudflare Pages](../10_epicas/epica-02-migracion-a-workers/iteracion-02-01-inventario-cloudflare-pages.md) | 02 | Terminada | 01-06 | [bitacora-02-01.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md) |
-| 02-02 | [Sitio publicable en la carpeta `public/`](../10_epicas/epica-02-migracion-a-workers/iteracion-02-02-sitio-en-carpeta-public.md) | 02 | En revisión | 02-01 | [bitacora-02-02.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md) · [bitacora-02-02-correccion.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-correccion.md) |
+| 02-02 | [Sitio publicable en la carpeta `public/`](../10_epicas/epica-02-migracion-a-workers/iteracion-02-02-sitio-en-carpeta-public.md) | 02 | En revisión | 02-01 | [bitacora-02-02.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md) · [bitacora-02-02-correccion.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-correccion.md) · [bitacora-02-02-produccion.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-produccion.md) |
 | 02-03 | [Configuración de Workers con recursos estáticos](../10_epicas/epica-02-migracion-a-workers/iteracion-02-03-configuracion-workers.md) | 02 | Pendiente | 02-02 | — |
 | 02-04 | [Cloudflare Web Analytics decidido para la migración](../10_epicas/epica-02-migracion-a-workers/iteracion-02-04-web-analytics-para-la-migracion.md) | 02 | Pendiente | 02-01 | — |
 | 02-05 | [Despliegue en Workers y cambio de DNS](../10_epicas/epica-02-migracion-a-workers/iteracion-02-05-despliegue-workers-y-dns.md) | 02 | Pendiente | 02-03, 02-04 | — |
@@ -129,7 +129,7 @@ Ideas detectadas durante el trabajo que no forman parte de lo comprometido, incl
 | Verificación automatizada mínima (formateador o validador de HTML) en `package.json` | Auditoría 01 | 2026-12-08 |
 | A 768 px el nav de escritorio se monta sobre el logotipo («Natalia MartínezINICIO») en las cinco páginas; revisar en la 04-02 | Iteración 01-06 | 2026-12-10 |
 | A 390 px el correo de `contacto.html` se corta en dos líneas («…martinez.c / l»); revisar en la 04-07 | Iteración 01-06 | 2026-12-10 |
-| Agregar `*.stackdump` a `.gitignore` (configuración: requiere consulta). `sh.exe.stackdump`, un volcado de fallo de Git Bash, ya entró una vez al historial (agregado en `6027291` y eliminado en `74de567`, ambos en `main`), reapareció sin seguimiento en la 01-06 y se reescribió el 2026-12-11 a las 12:52; hoy ningún patrón lo ignora | Iteración 02-02 | 2026-12-11 |
+| **Aplicada el 2026-12-11 (consulta aprobada por el desarrollador):** agregar `*.stackdump` a `.gitignore`. `sh.exe.stackdump`, un volcado de fallo de Git Bash, ya entró una vez al historial (agregado en `6027291` y eliminado en `74de567`, ambos en `main`), reapareció sin seguimiento en la 01-06 y se reescribió el 2026-12-11 a las 12:52; hoy ningún patrón lo ignora | Iteración 02-02 | 2026-12-11 |
 
 ## 7. Historial
 
@@ -167,3 +167,6 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-11 | Iteración 02-02 en revisión: sitio movido a `public/` con 18 renombres, build y `content` ajustados con el CSS idéntico (mismo SHA-256), 30 cargas locales sin mensajes en la consola, RDA-010, propuestas P-008 y P-009 y rutas de la Épica 04 actualizadas en 26 líneas de `.md`; falta el despliegue y su verificación en producción ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md)). |
 | 2026-12-11 | Hallazgo: `DESIGN.md` contiene desde el commit `32a16e0` el texto de las propuestas y no el sistema de diseño; se registra como P-009 y como decisión por tomar, sin tocar el archivo. |
 | 2026-12-11 | Revisión de la 02-02 (commit `e0cad9f`): comentario de `tailwind.config.js` actualizado con el CSS idéntico; P-009 completada con los seis cambios a reaplicar tras restaurar `DESIGN.md`; «Rollback» decidido para el paso (d); propuesta `*.stackdump`; `sh.exe.stackdump` sí estuvo versionado una vez ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-correccion.md)). |
+| 2026-12-11 | La 02-02 se fusionó a `main` con el directorio de salida de Pages en `public` y el despliegue salió exitoso; el desarrollador aprueba la bitácora de corrección, deja `DESIGN.md` para restaurarlo él (P-009) y elimina `sh.exe.stackdump` sin reescribir historial. |
+| 2026-12-11 | Verificación en producción de la 02-02 ([bitácora](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02-produccion.md)): páginas, recursos, SHA-256 del CSS (`e681b79f…3cc6`), *beacon*, `email-decode`, redirecciones y cabeceras iguales a la 02-01; consola solo con el *beacon* bloqueado. Seis de los siete documentos internos siguen reales en el dominio desde una copia en caché (`Age` ≈ 14 h 25 min); `pages.dev` los devuelve como el inicio. La iteración sigue En revisión. |
+| 2026-12-11 | `*.stackdump` agregado a `.gitignore` (línea 79) con la consulta aprobada; la propuesta de la sección 6 queda aplicada. |

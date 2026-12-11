@@ -79,7 +79,8 @@ Orden exacto (decidido el 2026-12-11):
 - [x] `pnpm run build` escribe solo dentro de `public/`: se borró la salida y la compilación la recreó en `public/` (11:26:30), con la raíz sin `static/`. La hora no sirve como prueba cuando el contenido es idéntico (bitácora).
 - [x] Servido desde `public/`, las cinco páginas y los cuatro recursos de la tarea 6 responden `200`; Playwright: 30 cargas sin mensajes en la consola en claro y oscuro a 390, 768 y 1440 px.
 - [x] RDA-010 en `decisiones.md` y P-008 (más P-009) en `propuestas-documentos-protegidos.md`, con su fila en la tabla de estado.
-- [ ] Tras el despliegue en Pages (verificación en producción): las cinco URL limpias responden `200`, los `.html` siguen respondiendo `308` a la URL limpia (`curl`), y el `tailwind.css` publicado tiene el mismo SHA-256 que el repositorio.
+- [x] Tras el despliegue en Pages (verificación en producción, 2026-12-11 16:14 UTC): las cinco URL limpias responden `200`, los `.html` siguen respondiendo `308` a la URL limpia (`curl`), y el `tailwind.css` publicado tiene el mismo SHA-256 que el repositorio (`e681b79f…3cc6`). Evidencia en [bitacora-02-02-produccion.md](bitacoras/bitacora-02-02-produccion.md).
+- [ ] (Agregado por el desarrollador) Los documentos internos ya no devuelven su contenido real en `nataliamartinez.cl`, comprobado por `content-type` y por el cuerpo. **No se cumple:** 6 de los 7 siguen reales en el dominio desde una copia en caché (`Age` ≈ 14 h 25 min, `s-maxage=604800`); el despliegue nuevo, medido en `pages.dev` y con un parámetro distinto, devuelve el inicio. El séptimo, `/static/css/input/styles.css`, queda publicado por diseño (RDA-010).
 
 ## Riesgos
 

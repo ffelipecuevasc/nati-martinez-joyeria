@@ -76,6 +76,7 @@ ehthumbs_vista.db
 *.lnk
 $RECYCLE.BIN/
 desktop.ini
+*.stackdump
 
 # Linux
 *~
