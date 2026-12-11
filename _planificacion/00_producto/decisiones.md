@@ -15,6 +15,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 | RDA-009 | Refinamiento visual del sitio sin cambiar estructura, paleta ni tipografía | Aceptada |
 | RDA-010 | Sitio publicable en la carpeta `public/` | Aceptada |
 | RDA-011 | Épica 06 permanente para ajustes menores | Aceptada |
+| RDA-012 | Hosting en Cloudflare Workers con recursos estáticos | Propuesta |
 
 ---
 
@@ -162,3 +163,15 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Decisión:** se crea la Épica 06 · Ajustes continuos, en estado «Permanente». No se cierra al terminar sus iteraciones ni lleva bitácora de cierre ni criterio de término propio: cada iteración `06-NN` se da por terminada con sus criterios de aceptación. Un ajuste nuevo entra como la siguiente iteración, escrita con `plantillas/iteracion.md` cuando el desarrollador lo pide. Sus iteraciones terminadas pasan a `registro-archivo.md` en bloque cuando el historial supera las 50 filas o cuando la tabla de estado acumula más de 10 iteraciones terminadas de la épica, lo que ocurra primero. Las iteraciones se numeran hasta `06-99`; al llegar ahí se reemplaza esta RDA.
 **Alternativas consideradas:** una épica nueva por cada ajuste (multiplica definiciones y cierres para trabajos de una sola iteración) y correcciones fuera de iteración (sección 4.3: sin plan ni criterios, insuficiente para cambios como la tipografía o una página nueva). Descartadas.
 **Consecuencias:** el flujo de cierre automático de `_planificacion/README.md` §4.4, `AGENTS.md` §11.10 y `.claude/commands/iteracion.md` no debe aplicarse a esta épica; mientras P-010 no se aplique, un agente que termine la última iteración escrita de la Épica 06 debe leer esta RDA y no cerrarla. La 03-03 «Fotografías propias» se traslada a esta épica (06-02 y 06-03). La Épica 06 no ocupa el lugar de «épica siguiente» de ninguna otra.
+
+---
+
+## RDA-012 · Hosting en Cloudflare Workers con recursos estáticos
+
+- **Fecha:** 2026-12-11
+- **Estado:** Propuesta
+
+**Contexto:** RDA-003 fija Cloudflare Pages como hosting y la RDA-010 dejó el sitio publicable en `public/`. La Épica 02 migra el sitio a un Worker de recursos estáticos para tener la configuración versionada en el repositorio (AUD-01-010), y la iteración 02-01 inventarió lo que Pages y la zona hacen hoy ([bitácora 02-01](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md)).
+**Decisión (propuesta, decidida por el desarrollador el 2026-12-11):** `wrangler.jsonc` en la raíz, sin `main` (solo recursos estáticos): `name` `natalia-martinez`, `assets.directory` `./public`, `html_handling` `auto-trailing-slash`, `not_found_handling` `404-page`, `workers_dev` `false` y `preview_urls` `false`. `routes` con `custom_domain` no va aquí: se agrega en la 02-05 junto al cambio de DNS. No se reproducen `Access-Control-Allow-Origin: *` ni la cabecera `Link` de *preconnect* que hoy envía Pages. `nosniff`, `referrer-policy` y el código de las redirecciones se confirman en `wrangler dev`: si faltan, `public/_headers` con consulta; si el código no es `308`, decide el desarrollador. Pendientes de confirmación del desarrollador: la versión de `wrangler` (propuesta `4.173.1`) y la `compatibility_date` (propuesta `2026-12-08`).
+**Alternativas consideradas:** `not_found_handling` `none` (el agente la recomendaba: `404` real sin depender de un archivo) y `single-page-application` (reproduce el `200` con el inicio de hoy), descartadas; reproducir `Access-Control-Allow-Origin: *` y `Link`, descartado porque ningún otro origen consume los recursos y el HTML ya tiene sus `<link rel="preconnect">`.
+**Consecuencias:** al aceptarse en la 02-05, reemplaza a RDA-003. Con `404-page`, Workers busca el `404.html` más cercano (según la documentación consultada); como esa página no se crea en esta iteración, qué responde Workers sin el archivo se mide en `wrangler dev` y, si no es un `404` real, se vuelve a decidir. La página 404 propia queda como propuesta fuera de alcance, con impacto en las Épicas 04, 05 y 06. La Épica 05 cambia `assets.directory` a `./dist` (05-01). La versión de `wrangler` más reciente exige Node 22.19.0 o superior, y el proyecto de Pages compila con 22.13.0: se resuelve en la 02-05 si el despliegue es con Workers Builds.
