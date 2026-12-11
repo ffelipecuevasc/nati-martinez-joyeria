@@ -1,287 +1,274 @@
-# DESIGN.md · Sistema de diseño de Natalia Martínez · Joyería Sustentable
+# Propuestas de cambio a documentos protegidos
 
-Fuente única de verdad del diseño del proyecto. Describe el diseño implementado en `tailwind.config.js` y `static/css/input/styles.css`. Si el código y este documento discrepan, no adivines: pregunta al desarrollador antes de decidir.
+Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_planificacion/README.md`, `_planificacion/plantillas/`, `_planificacion/00_producto/reglas-de-negocio.md` o `.claude/`. **Ningún agente los aplica:** los revisa y aplica el desarrollador. Es la única fuente vigente de propuestas: no se repiten en las bitácoras, que solo enlazan aquí.
 
----
+## Cómo aplicarlas
 
-## 1. Concepto visual
+1. Revisa la tabla de estado y abre cada propuesta `Pendiente`.
+2. Comprueba que el «Texto actual» siga igual en el documento. Si cambió, la propuesta ya no vale: pídele al agente que la rehaga.
+3. Aplica el «Texto propuesto» o descártala, y cambia su estado en la tabla con la fecha.
 
-**Minimalismo de alta gama, cálido y artesanal.** Mucho espacio, tipografía fina y pocos elementos, con la calidez del camel y el cobre de la orfebrería. Modo claro y modo oscuro.
+## Estado de las propuestas
 
-Principios:
+| ID | Documento y sección | Origen | Fecha | Estado |
+| :- | :------------------ | :----- | :---- | :----- |
+| P-001 | `.claude/README.md` · secciones 2, 3 y 5 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
+| P-002 | `AGENTS.md` · secciones 1, 6 y 7 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 |
+| P-003 | `AGENTS.md` · sección 1 (Dominio) | Iteración 01-02 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
+| P-004 | `DESIGN.md` · sección 6 «Iconografía» | Planificación de la 01-06 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
+| P-005 | `DESIGN.md` · sección 7 «Imágenes» | Iteración 01-03 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
+| P-006 | `DESIGN.md` · sección 7 «Imágenes» (licencias e inventario de ranuras) | Iteración 01-04 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
+| P-007 | `DESIGN.md` · secciones 3 y 9 (tokens de fuente retirados) | Iteración 01-05 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
 
-1. **Contención de alta gama.** Se permite **un solo gesto audaz por pantalla** (el tríptico del hero). Todo lo demás es disciplina: si un elemento no aporta, sobra.
-2. **El filete como hilo conductor.** Líneas de 1 px en color de ornamento unen todo el sitio: costuras del hero, esquinas del marco del taller, subrayados de enlaces y separadores del menú. Es la firma visual de orfebre: se repite con criterio y no se inventan otros motivos decorativos.
-3. **Calidez artesanal, luz en claro.** En modo claro el fondo de página es blanco puro, a pedido de la clienta; la calidez la aportan el acento camel, los ornamentos y los rellenos sutiles `secondary` a baja opacidad, no el fondo. En oscuro, grafito `#202020`. Sin negros puros en los fondos.
-4. **Claro y oscuro son ciudadanos de primera clase.** Ningún componente está terminado si no se verificó en ambos modos.
-5. **Movimiento sobrio y con propósito.** Una sola curva de easing, duraciones largas y suaves, y `prefers-reduced-motion` siempre respetado.
-6. **Contenido primero y accesible.** Contraste medido, foco visible, semántica correcta y funcionamiento sin JavaScript (mejora progresiva).
-7. **Referencia, no imitación.** La estética de la alta joyería es inspiración. No se replica la identidad de otra marca: las tipografías comerciales `Shelley Script`, `Werdet Script` y `Brilliant Cut Pro` no se usan, porque no se pueden servir en la web sin licencia y acercarían el logotipo a una marca ajena.
+## P-001 · Tabla de permisos al día con `settings.json`
 
-## 2. Color
+- **Documento:** `.claude/README.md`
+- **Sección:** 2 «Cómo se resuelven las reglas», 3 «`allow` · Sin consulta» (fila «Comandos del proyecto») y 5 «`deny` · Prohibido» (filas «Comandos del proyecto», «Git», «Sistema y servicios» y «Sistema y servicios (HTML y Tailwind)»).
+- **Por qué:** en la iteración 01-01 el desarrollador cambió `.claude/settings.json`: el servidor local quedó en `allow` solo con `--bind 127.0.0.1`, el `deny` sumó reglas de PowerShell y las herramientas `browser_run_code_unsafe` y `browser_drop`, y se agregó `"disableBypassPermissionsMode": "disable"`. El README todavía describe `python -m http.server *` y no menciona nada de lo demás. Si no se aplica, quien lea el README cree que cualquier forma del servidor está permitida, que esas reglas de PowerShell no existen y que el modo que aprueba todo sigue disponible.
+- **Estado:** Aplicada 2026-12-10, aplicada por el desarrollador.
 
-Los tokens se organizan en tres capas:
+**Texto actual** (sección 2, cuarta viñeta, copiado literalmente):
 
 ```text
-Capa 1 · PALETA CRUDA        tailwind.config.js  →  brand / surface / content / metallic   (hex)
-            │  alimenta
-Capa 2 · ROLES SEMÁNTICOS    styles.css :root / .dark  →  --color-background, -main, ...   (RGB, cambian con .dark)
-            │  se exponen como colores Tailwind:  background · main · title · secondary · accent · ornament
-Capa 3 · COMPONENTES         styles.css  →  .btn-outline, .class-card, .hero-*, .reveal, ...
+- Los hooks se ejecutan **antes** de los permisos y su bloqueo vale incluso en los modos que aprueban todo.
 ```
 
-- El HTML consume **roles semánticos** (`bg-background`, `text-main`, `text-accent`…). El tema cambia solo al alternar `.dark` en `<html>`: no se duplica con variantes `dark:`, salvo casos puntuales sin rol semántico.
-- La paleta cruda (`brand-*`, `surface-*`, `content-*`, `metallic-*`) sirve para construir la capa 2 y para casos decorativos específicos. No se usa para texto ni fondos corrientes.
-- **Prohibido** escribir hex o `rgb()` sueltos en el HTML o en el CSS de componentes. Excepciones: el velo del hero (`.hero-veil`, capa cálida fija sobre fotografía), `.hero-ink` (marfil sobre fotografía) y el favicon SVG, que no puede leer las variables del sitio.
-- Ojo con los nombres: `bg-accent` (rol) **no** es `bg-brand-accent` (arena de la paleta cruda), y `text-secondary` (rol) no es `text-content-light-secondary`. Ante la duda, usa el rol semántico.
+**Texto propuesto:**
 
-### 2.1 Superficies
+```text
+- Los hooks se ejecutan **antes** de los permisos y su bloqueo vale incluso en los modos que aprueban todo.
+- `"disableBypassPermissionsMode": "disable"` impide activar el modo que aprueba todo (`bypassPermissions`, `--dangerously-skip-permissions`): así las listas `ask` y `deny` siempre se aplican.
+```
 
-| Token | Hex | Uso |
-| :---- | :-- | :-- |
-| `surface.light` | `#ffffff` | Fondo de página en claro (rol `background`) |
-| `surface.light-secondary` | `#f9f8f6` | Superficie sutil en claro; sin uso: los rellenos `bg-secondary/5` y `/10` dan la profundidad mínima (≈ `#fafaf9`) |
-| `surface.dark` | `#202020` | Fondo de página en oscuro (rol `background`) y medallón oscuro del favicon |
-| `surface.dark-secondary` | `#181818` | Fondo profundo en oscuro y velos |
-| `surface.dark-elevated` | `#2a2a2a` | Tarjetas elevadas en oscuro |
+**Texto actual** (sección 3, fila «Comandos del proyecto», celda «Reglas», copiado literalmente):
 
-### 2.2 Acento, ornamento y texto
+```text
+`Bash(pnpm install)`, `Bash(pnpm dev)`, `Bash(pnpm run dev)`, `Bash(pnpm build)`, `Bash(pnpm run build)`, `Bash(pnpm list *)`, `Bash(pnpm outdated)`, `Bash(pnpm view *)`, `Bash(pnpm --version)`, `Bash(node --version)`, `Bash(python -m http.server *)`, `Bash(py -m http.server *)`, `PowerShell(pnpm install)`, `PowerShell(pnpm run dev)`, `PowerShell(pnpm run build)`, `PowerShell(python -m http.server *)`, `PowerShell(py -m http.server *)`
+```
 
-**Paleta cruda:**
+**Texto propuesto** (celda «Reglas», y una frase al final de la celda «Por qué»):
 
-| Token | Hex | Uso |
-| :---- | :-- | :-- |
-| `brand.deep` | `#7d6340` | Acento de texto e interacción en claro (rol `accent`) |
-| `brand.base` | `#b69a74` | Camel de marca: acento en oscuro y ornamento en ambos modos |
-| `brand.dark` | `#9e815d` | Sombra cálida; texto **solo grande** |
-| `brand.accent` | `#c9b496` | Arena decorativa |
-| `brand.light` | `#f5efe8` | Arena claro; solo el medallón del favicon en claro |
-| `content.light.primary` / `secondary` / `muted` | `#202020` / `#6b665f` / `#9c958a` | Texto en claro |
-| `content.dark.primary` / `secondary` / `muted` | `#f5f5f5` / `#d1cfc9` / `#807e7b` | Texto en oscuro |
-| `metallic.silver` / `platinum` | `#e2e4e6` / `#cbd2d9` | Reflejos plata y platino; detalles puntuales |
+```text
+`Bash(pnpm install)`, `Bash(pnpm dev)`, `Bash(pnpm run dev)`, `Bash(pnpm build)`, `Bash(pnpm run build)`, `Bash(pnpm list *)`, `Bash(pnpm outdated)`, `Bash(pnpm view *)`, `Bash(pnpm --version)`, `Bash(node --version)`, `Bash(python -m http.server 8000 --bind 127.0.0.1)`, `Bash(py -m http.server 8000 --bind 127.0.0.1)`, `PowerShell(pnpm install)`, `PowerShell(pnpm run dev)`, `PowerShell(pnpm run build)`, `PowerShell(python -m http.server 8000 --bind 127.0.0.1)`, `PowerShell(py -m http.server 8000 --bind 127.0.0.1)`
 
-**Roles semánticos** (valores en `styles.css`, `:root` y `.dark`):
+«Por qué», agregar al final: El servidor se permite solo con ese comando exacto: sin `--bind 127.0.0.1` escucha en toda la red local y expone la carpeta del repositorio, incluido `.git`.
+```
 
-| Rol (Tailwind) | Función | Claro | Oscuro |
-| :------------- | :------ | :---- | :----- |
-| `background` | Fondo de página | `surface.light` `#ffffff` | `surface.dark` `#202020` |
-| `main` | Texto corrido | `content.light.primary` `#202020` | `content.dark.secondary` `#d1cfc9` |
-| `title` | Títulos | `content.light.primary` `#202020` | `content.dark.primary` `#f5f5f5` |
-| `secondary` | Filetes, bordes, rellenos sutiles (con alpha). **Nunca texto** | `content.light.muted` `#9c958a` | `content.dark.muted` `#807e7b` |
-| `accent` | Texto y controles interactivos, rellenos con texto encima | `brand.deep` `#7d6340` | `brand.base` `#b69a74` |
-| `ornament` | Solo decoración (filetes, esquinas, costuras, viñetas) | `brand.base` `#b69a74` | `brand.base` `#b69a74` |
+**Texto actual** (sección 5, fila «Comandos del proyecto», final de la celda «Reglas», copiado literalmente):
 
-**Regla del ornamento.** Usan `ornament`: `.frame-craft::before/::after`, `.class-card::before`, `.hero-pane::after` (costuras), `.hero-rule`, las viñetas y el `&` del hero (`text-ornament`), y las utilidades `bg-ornament` de las líneas cortas junto a los rótulos (clases, galería) y de las viñetas cuadradas de las tarjetas de clase. Usan `accent`: el texto, los enlaces, el subrayado del nav (`.nav-link::after`), los rellenos con texto encima (`.btn-outline::before`), `.link-email`, `::selection`, `:focus-visible`, la barra de progreso de la galería y el subrayado del correo de contacto.
+```text
+`PowerShell(npm install *)`, `PowerShell(npm i *)`, `PowerShell(yarn *)`, `PowerShell(wrangler *)`, `PowerShell(pnpm dlx wrangler *)`, `PowerShell(pnpm exec wrangler *)`, `PowerShell(npx wrangler *)`
+```
 
-**Filetes (hairlines).** La opacidad de los filetes se centraliza en variables por modo, calibradas para un contraste fijo contra el fondo. Un `border-secondary` a opacidad completa se marca demasiado: en el HTML se usan estas clases.
+**Texto propuesto:**
 
-| Clase (`styles.css`) | Uso | Alpha claro / oscuro | Contraste objetivo |
-| :------------------- | :-- | :------------------- | :----------------- |
-| `.border-hairline` · `.bg-hairline` | Bordes y separadores principales (barra de navegación, separador del nav) | `0.6` / `0.48` (`--hairline-alpha`) | 1,83:1 |
-| `.border-hairline-soft` · `.bg-hairline-soft` | Bordes suaves y divisiones del menú móvil | `0.22` / `0.16` (`--hairline-soft-alpha`) | ≈ 1,2:1 |
-| `.border-hairline-faint` | Paneles de clases | `0.12` / `0.08` (`--hairline-faint-alpha`) | 1,12:1 |
+```text
+`PowerShell(npm install *)`, `PowerShell(npm i *)`, `PowerShell(yarn *)`, `PowerShell(wrangler *)`, `PowerShell(pnpm dlx wrangler *)`, `PowerShell(pnpm exec wrangler *)`, `PowerShell(npx wrangler *)`, `PowerShell(npm publish *)`, `PowerShell(pnpm publish *)`, `PowerShell(pnpm dlx vercel *)`, `PowerShell(npx vercel *)`, `PowerShell(pnpm dlx netlify-cli *)`, `PowerShell(npx netlify-cli *)`
+```
 
-- Las clases solo fijan el **color**; el ancho y el lado los da Tailwind (`border`, `border-t`, `w-px`…). `hover:border-accent` y `group-hover:border-accent` siguen ganando por especificidad.
-- `.btn-outline` y `.mobile-menu` usan las mismas variables.
-- **No** uses `border-secondary` directo en el HTML. Para ajustar la delicadeza de todo el sitio, cambia solo las variables `--hairline-*`.
-- Los rellenos sutiles (`bg-secondary/5` en los paneles de clases, `bg-secondary/10` en fondos de imagen y velos) se mantienen: sobre blanco dan una profundidad mínima que evita un modo claro plano.
+**Texto actual** (sección 5, fila «Git», final de la celda «Reglas», copiado literalmente):
 
-### 2.3 Contraste
+```text
+`PowerShell(git commit *)`, `PowerShell(git push *)`, `PowerShell(git merge *)`, `PowerShell(git pull *)`, `PowerShell(git rebase *)`, `PowerShell(git cherry-pick *)`, `PowerShell(git revert *)`, `PowerShell(git reset *)`, `PowerShell(git tag *)`, `PowerShell(git clean *)`, `PowerShell(git apply *)`, `PowerShell(git filter-branch *)`, `PowerShell(git filter-repo *)`
+```
 
-Contrastes medidos según WCAG 2.x. Umbrales: **4,5:1** texto normal; **3:1** texto grande (≥ 24 px, o ≥ 18,66 px en negrita) y controles o íconos.
+**Texto propuesto:**
 
-**Sobre fondo claro `#ffffff`:**
+```text
+`PowerShell(git commit)`, `PowerShell(git commit *)`, `PowerShell(git push)`, `PowerShell(git push *)`, `PowerShell(git merge)`, `PowerShell(git merge *)`, `PowerShell(git pull)`, `PowerShell(git pull *)`, `PowerShell(git rebase *)`, `PowerShell(git cherry-pick *)`, `PowerShell(git revert *)`, `PowerShell(git reset *)`, `PowerShell(git tag *)`, `PowerShell(git clean *)`, `PowerShell(git apply *)`, `PowerShell(git filter-branch *)`, `PowerShell(git filter-repo *)`, `PowerShell(git config *)`, `PowerShell(git remote *)`, `PowerShell(git -C *)`, `PowerShell(git update-index *)`, `PowerShell(git branch -d *)`, `PowerShell(git branch -D *)`, `PowerShell(git branch --delete *)`, `PowerShell(gh pr merge *)`, `PowerShell(gh repo *)`, `PowerShell(gh release *)`
+```
 
-| Combinación | Ratio | Resultado |
-| :---------- | :---- | :-------- |
-| `content.light.primary` `#202020` (`main`, `title`) | 16,29:1 | AAA |
-| `main` al 80 % (copyright) | 8,51:1 | AAA |
-| `main` al 70 % (rótulos pequeños) | 6,02:1 | AA |
-| `content.light.secondary` `#6b665f` | 5,69:1 | AA |
-| `brand.deep` `#7d6340` (`accent`) | 5,63:1 | AA |
-| `brand.dark` `#9e815d` | 3,65:1 | Solo texto grande o interfaz |
-| `content.light.muted` `#9c958a` (`secondary`) | 2,97:1 | Falla: solo decorativo |
-| `brand.base` `#b69a74` (`ornament`) | 2,67:1 | Falla: solo decorativo |
-| `brand.accent` `#c9b496` | 2,01:1 | Falla: solo decorativo |
+**Texto actual** (sección 5, fila «Sistema y servicios», celda «Reglas», copiado literalmente):
 
-**Sobre fondo oscuro `#202020`:**
+```text
+`Bash(sudo *)`, `Bash(rm -rf *)`, `Bash(wrangler *)`, `Bash(vercel *)`, `Bash(netlify *)`, `Bash(railway *)`, `Bash(flyctl *)`, `Bash(heroku *)`, `Bash(gcloud *)`, `Bash(aws *)`, `Bash(az *)`, `Bash(docker push *)`, `Bash(kubectl *)`
+```
 
-| Combinación | Ratio | Resultado |
-| :---------- | :---- | :-------- |
-| `content.dark.primary` `#f5f5f5` (`title`) | 14,94:1 | AAA |
-| `content.dark.secondary` `#d1cfc9` (`main`) | 10,46:1 | AAA |
-| `main` al 80 % | 7,18:1 | AAA |
-| `main` al 70 % | 5,83:1 | AA |
-| `brand.accent` `#c9b496` | 8,11:1 | AAA |
-| `brand.base` `#b69a74` (`accent`, `ornament`) | 6,10:1 | AA |
-| `brand.dark` `#9e815d` | 4,46:1 | Solo texto grande o interfaz |
-| `content.dark.muted` `#807e7b` (`secondary`) | 4,03:1 | Texto grande o interfaz; no se usa como texto |
+**Texto propuesto:**
 
-**Rellenos con texto encima** (`.btn-outline` en hover): texto `#ffffff` sobre `brand.deep` = 5,63:1 (claro); texto `#202020` sobre `brand.base` = 6,10:1 (oscuro). Ambos cumplen AA.
+```text
+`Bash(sudo *)`, `Bash(rm -rf *)`, `Bash(wrangler *)`, `Bash(vercel *)`, `Bash(netlify *)`, `Bash(railway *)`, `Bash(flyctl *)`, `Bash(heroku *)`, `Bash(gcloud *)`, `Bash(aws *)`, `Bash(az *)`, `Bash(docker push *)`, `Bash(kubectl *)`, `PowerShell(vercel *)`, `PowerShell(netlify *)`, `PowerShell(railway *)`, `PowerShell(flyctl *)`, `PowerShell(heroku *)`, `PowerShell(gcloud *)`, `PowerShell(aws *)`, `PowerShell(az *)`, `PowerShell(docker push *)`, `PowerShell(kubectl *)`
+```
 
-**Hero sobre fotografía con velo:** `ornament` `#b69a74` sobre el velo (≈ `#2a2420`) ≈ 5,7:1. Por eso en el hero se usa `ornament` y **no** `accent`: en claro `accent` es `#7d6340`, ilegible sobre el velo oscuro.
+**Texto actual** (sección 5, fila «Sistema y servicios (HTML y Tailwind)», copiado literalmente):
 
-Regla práctica:
+```text
+| Sistema y servicios (HTML y Tailwind) | `mcp__playwright__browser_evaluate`, `mcp__playwright__browser_run_code`, `mcp__playwright__browser_file_upload`, `mcp__playwright__browser_install` | Playwright MCP (RDA-008): ejecutar JavaScript o código de Playwright en la página, subir archivos locales a un sitio e instalar navegadores. Son las vías por las que una página con instrucciones maliciosas podría ejecutar código o sacar archivos del equipo. El filtro `--allowed-origins` de `.mcp.json` no es una frontera de seguridad: la protección son estas reglas. |
+```
 
-1. Texto pequeño (≤ 16 px), enlaces y etiquetas en mayúscula de 11–12 px: **solo** `main`, `title`, `accent` o `content.*.secondary`. Nunca `secondary`, `ornament` ni `brand-*`. Excepción: el `&` y las viñetas decorativas del hero, sobre fotografía.
-2. Opacidad mínima para texto con `main`: 70 % (≥ 5,8:1 en ambos modos). Los rótulos pequeños secundarios (etiquetas de contacto, fichas y progreso de la galería) usan `text-main/70`.
-3. Todo color de texto nuevo se mide antes de usarlo y se agrega a estas tablas.
+**Texto propuesto:**
 
-## 3. Tipografía
+```text
+| Sistema y servicios (HTML y Tailwind) | `mcp__playwright__browser_evaluate`, `mcp__playwright__browser_run_code`, `mcp__playwright__browser_file_upload`, `mcp__playwright__browser_install`, `mcp__playwright__browser_run_code_unsafe`, `mcp__playwright__browser_drop` | Playwright MCP (RDA-008): ejecutar JavaScript o código de Playwright en la página, subir o soltar archivos locales en un sitio e instalar navegadores. Son las vías por las que una página con instrucciones maliciosas podría ejecutar código o sacar archivos del equipo. En la 0.0.86 solo existen `browser_run_code_unsafe` y `browser_drop`; las otras cuatro se conservan por si vuelven en otra versión. Al cambiar la versión en `.mcp.json`, repite el inventario de herramientas. El filtro `--allowed-origins` de `.mcp.json` no es una frontera de seguridad: la protección son estas reglas. |
+```
 
-| Rol | Token | Familia | Pesos | Uso |
-| :-- | :---- | :------ | :---- | :-- |
-| Título | `font-primary` | Playfair Display, **itálica** | 400, 500, 600 | H1, H2, H3 y logotipo |
-| Rótulo | `font-secondary` | Cinzel | 400, 500, 600 | Nav, eyebrows, botones y etiquetas, en MAYÚSCULAS con tracking amplio |
-| Cuerpo | `font-body` | Montserrat | 300, 400 | Texto corrido |
+## P-002 · Dominio, servidor local y Playwright MCP en `AGENTS.md`
 
-Fallbacks: `serif` para Playfair Display y Cinzel; `sans-serif` para Montserrat. La pila `sans` por defecto del documento es Montserrat, Inter, `-apple-system`, `sans-serif`, así que el texto sin clase `font-*` también sale en Montserrat.
+- **Documento:** `AGENTS.md`
+- **Sección:** 1 «Contexto en 30 segundos» (Dominio), 6 «Comandos» y 7 «Límites de actuación» (Playwright MCP).
+- **Por qué:** después de la iteración 01-01, `AGENTS.md` decía que el dominio estaba pendiente, servía el sitio sin `--bind 127.0.0.1` (que los permisos ya no aceptan) y nombraba herramientas de Playwright que no existen en la 0.0.86. **Aplicada por el desarrollador el 2026-12-10**; se deja registrada aquí como constancia.
 
-Origen de las fuentes: Google Fonts, cargadas en el `<head>` de cada página junto con Material Symbols Outlined. **Toda fuente nueva se agrega a ese `<link>` en las cinco páginas.**
+**Texto actual** (antes del cambio, copiado literalmente):
 
-`font-script` (Pinyon Script, Great Vibes) y `font-nav` (Montserrat, Jost, Tenor Sans) existen en la configuración pero **no se usan**: el logotipo va en Playfair Display itálica y los rótulos en Cinzel. No se cargan fuentes para ellos.
+```text
+- **Dominio:** PENDIENTE_DESARROLLADOR (dominio de producción publicado en Cloudflare).
 
-### 3.1 Escala tipográfica
+python -m http.server 8000    # sirve el sitio en http://localhost:8000 (en Windows también: py -m http.server 8000)
 
-Medidas vigentes, mobile-first:
+- En el navegador de Playwright MCP: ejecutar código en la página o subir archivos (`browser_evaluate`, `browser_run_code`, `browser_file_upload`), instalar navegadores (`browser_install`), escribir credenciales o datos personales, y navegar a sitios que no sean el servidor local (`http://localhost`) o el sitio de producción del proyecto.
 
-| Elemento | Tamaño / interlínea | Tracking | Peso y estilo | Familia |
-| :------- | :------------------ | :------- | :------------ | :------ |
-| Hero H1 (`.hero-name`) | `clamp(2rem, (100vw − 3rem) / 8.6, 6rem)` · `leading-[0.95]` | `tracking-tight` | Itálica | `font-primary` |
-| Hero, línea 2 («Jewelry Studio», `<p lang="en">`) | `text-sm md:text-base` | `tracking-luxury-wide` | Mayúsculas | `font-secondary` |
-| Hero, línea 3 («Silvestre & Sustentable») | `text-[11px] md:text-xs` | `tracking-luxury` | Mayúsculas, `opacity-80`, `&` en `text-ornament` | `font-secondary` |
-| Correo grande (`.contact-email`) | `clamp(1.5rem, (100vw − 3rem) / 10.9, 5.5rem)` | — | Itálica | `font-primary` |
-| Logotipo (nav) | `text-lg md:text-xl` | `tracking-[0.06em]` | Itálica, `whitespace-nowrap` | `font-primary` |
-| Enlaces del nav | `text-[11px]` | `tracking-luxury-wide` | Mayúsculas | `font-secondary` |
-| Botones | `text-[11px]` | `tracking-[0.2em]` | Mayúsculas | `font-secondary` |
-| Texto corrido | — | — | `font-light` | `font-body` |
+… en Playwright MCP, abrir el sitio servido en local, tomar capturas y snapshots, cambiar el tamaño de la ventana y leer la consola y las peticiones de red.
+```
 
-Tokens de tracking: `tracking-luxury` (0.15em), `tracking-luxury-wide` (0.25em) y `tracking-luxury-ultrawide` (0.35em).
+**Texto propuesto** (el que quedó en el documento):
 
-Reglas:
+```text
+- **Dominio:** publicado en Cloudflare Pages en `https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl`. Cuál es el canónico (el que usan `canonical` y Open Graph) es PENDIENTE_DESARROLLADOR.
 
-1. El nombre del hero, «• Natalia Martínez •» (≈ 8,3 em de ancho), cabe siempre en **una** línea: 36 px a 360 px, 40 px a 390 px, 84 px a 768 px y 96 px desde ~880 px. Las viñetas van pegadas a la palabra, sin espacio, para que nunca queden huérfanas.
-2. El correo grande (≈ 10,6 em) mide 29 px a 360 px, 66 px a 768 px y 88 px desde ~1000 px, con `overflow-wrap: anywhere` como red de seguridad.
-3. Prefiere los tokens de tracking; usa valores arbitrarios (`tracking-[0.3em]`) solo cuando ningún token calce.
-4. Render fino global en `styles.css`: `antialiased` y `optimizeLegibility`.
+python -m http.server 8000 --bind 127.0.0.1    # sirve el sitio solo en tu equipo, en http://localhost:8000 (en Windows también: py -m http.server 8000 --bind 127.0.0.1)
 
-## 4. Espaciado, retícula y forma
+- **Servidor local siempre con `--bind 127.0.0.1`:** sin esa opción escucha en toda la red local y expone la carpeta del repositorio, incluido `.git`. Los permisos de Claude Code solo aceptan ese comando exacto.
+- **Playwright MCP** se lanza desde `.mcp.json` con `cmd /c pnpm dlx`. `npx` no sirve en este proyecto: el `devEngines` de `package.json` lo rechaza (`EBADDEVENGINES`).
 
-| Token | Valor |
-| :---- | :---- |
-| Breakpoint decisivo | `md` (768 px): enlaces del nav ↔ hamburguesa; tríptico de 1 ↔ 3 columnas |
-| Contenedor de la barra | `max-w-[1440px] mx-auto px-6 md:px-12` |
-| Navbar | `fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-hairline` |
-| Gap del taller en `index.html` | `md:gap-12 lg:gap-16 xl:gap-24` |
-| Gap de las filas de `taller.html` | `md:gap-12 lg:gap-20` |
+- En el navegador de Playwright MCP: ejecutar código en la página (`browser_run_code_unsafe`, y `browser_evaluate` o `browser_run_code` si una versión futura los trae), subir o soltar archivos locales (`browser_drop`, `browser_file_upload`), instalar navegadores (`browser_install`), usar el parámetro `filename` de cualquier herramienta (podría sobrescribir archivos del repositorio), escribir credenciales o datos personales, y navegar a sitios que no sean el servidor local (`http://localhost`) o el sitio de producción del proyecto. Los nombres de las herramientas cambian entre versiones de `@playwright/mcp`: al cambiar la versión en `.mcp.json`, repite el inventario y revisa las reglas `deny` de `.claude/settings.json`.
 
-- Contenedor: hasta 1440 px, centrado, con 24 px de margen lateral en móvil y 48 px desde `md`.
-- Retícula: 12 columnas (`md:grid-cols-12`). Los 11 huecos suman `11 × gap`, que debe caber holgado en el ancho útil: el gap se escalona por breakpoint. Un `md:gap-24` fijo desborda entre 768 y ~1100 px.
-- Radios: ninguno. No se agregan bordes redondeados.
-- Sombras: ninguna pesada; la elevación de las tarjetas es un desplazamiento de 4 px al hover, no una sombra. Tampoco degradados llamativos ni gradientes «de plantilla».
+… en Playwright MCP, abrir el sitio servido en local, tomar capturas y snapshots (sin `filename`), cambiar el tamaño de la ventana y leer la consola y las peticiones de red.
+```
 
-## 5. Componentes
+## P-003 · Dominio canónico decidido en `AGENTS.md`
 
-Definidos en `static/css/input/styles.css`. Antes de crear un componente nuevo, revisa si uno existente cubre el caso. Los nuevos van en `styles.css` (nunca en un `<style>` del HTML), consumen solo roles semánticos y se documentan en esta tabla.
+- **Documento:** `AGENTS.md`
+- **Sección:** 1 «Contexto en 30 segundos», viñeta «Dominio».
+- **Por qué:** el 2026-12-10, al iniciar la iteración 01-02, el desarrollador definió el canónico: `https://nataliamartinez.cl`. La medición mostró que `www` y `http` redirigen a él con `301`, que `natalia-martinez.pages.dev` no redirige (se tratará en la Épica 02) y que Cloudflare Pages sirve URL limpias (`/galeria`). El desarrollador decidió que los enlaces internos siguen con `.html` y que `canonical` y `og:url` usan la URL limpia. Si no se aplica, `AGENTS.md` sigue diciendo que el canónico está pendiente y un agente podría detener la 01-03 o elegir otro dominio.
+- **Estado:** Aplicada 2026-12-10, aplicada por el desarrollador.
 
-| Componente | Descripción y reglas |
-| :--------- | :------------------- |
-| Enlace de nav (`.nav-link`) | Subrayado animado con el color de acento. Los enlaces apuntan a archivos de página; página activa: `text-accent border-b border-accent` en escritorio y `text-accent` en móvil |
-| Hero tríptico (`.hero`, `.hero-pane`, `.hero-veil`, `.hero-ink`, `.hero-rule`) | Tres fotografías (creación · reparación · clases) con duotono cálido, costuras de ornamento entre paneles (≥ `md`), velo cálido temado por modo y texto en marfil |
-| Retardos del hero (`.hero-delay-1` 0.2 s · `.hero-delay-2` 0.8 s) | Se combinan con `animate-fade-in-up` y van después de las utilidades, para ganar a su shorthand. No se usa `style="animation-delay"` |
-| Nombre del hero (`.hero-name`) | Tamaño fluido que mantiene el nombre en una línea desde 360 px (sección 3.1) |
-| Viñeta del hero (`.hero-bullet`) | `•` decorativo a 0.32 em, centrado verticalmente junto al nombre; color `text-ornament`; siempre con `aria-hidden="true"` |
-| Correo grande (`.contact-email`) | Tamaño fluido y `overflow-wrap: anywhere`; conserva el hover-reveal (`#main-email-link`) |
-| Filetes (`.border-hairline`, `-soft`, `-faint`, `.bg-hairline`, `-soft`) | Color de filete con opacidad centralizada por modo (sección 2.2) |
-| Marco del taller (`.frame-craft`) | Esquinas de `ornament` arriba a la izquierda y abajo a la derecha que se abren al hover del `.group` |
-| Tarjeta de clase (`.class-card`) | Filete superior de `ornament` que crece y elevación de 4 px al hover |
-| Enlace de correo (`.link-email`) | Subrayado grabado que se despliega |
-| Revelado al scroll (`.reveal` + `--up`, `--left`, `--right` + `--delay-1`, `--delay-2` + `.is-visible`) | Lo activa `RevealOnScroll` (IntersectionObserver). Sin JavaScript, el contenido queda visible gracias al `<noscript>` |
-| Hover-reveal (`.hover-reveal` + `.is-revealed`) | Imagen de fondo que emerge al posar el cursor o el foco (contacto) |
-| Menú móvil (`.mobile-menu` + `.is-open`) | Panel desplegable bajo la barra; lo controla `MobileMenu`. Mantiene `aria-expanded`, `aria-controls`, cierre con `Escape` y `visibility: hidden` cuando está cerrado |
-| Progreso de lectura (`#scroll-progress`, `#scroll-percentage`) | Solo en la galería; lo controla `ScrollProgress` |
+**Texto actual** (copiado literalmente):
 
-### 5.1 Botones
+```text
+- **Dominio:** publicado en Cloudflare Pages en `https://natalia-martinez.pages.dev`, `https://nataliamartinez.cl` y `https://www.nataliamartinez.cl`. Cuál es el canónico (el que usan `canonical` y Open Graph) es PENDIENTE_DESARROLLADOR.
+```
 
-| Variante | Fondo | Texto | Hover |
-| :------- | :---- | :---- | :---- |
-| Contorno (`.btn-outline`) | Transparente, borde de filete (`--hairline-alpha`) | `font-secondary text-[11px] tracking-[0.2em] uppercase` | Relleno de `accent` en barrido ascendente; texto `#ffffff` en claro y `#202020` en oscuro |
-| Botón de ícono (apariencia y menú móvil) | Transparente | `text-main` | `hover:text-accent` |
+**Texto propuesto:**
 
-Todos: `:focus-visible` con anillo de acento visible en todo elemento interactivo (ya existe en `styles.css`); nunca `outline: none` sin sustituto. El botón de ícono lleva el nombre accesible en el `aria-label` del `<button>`.
+```text
+- **Dominio:** publicado en Cloudflare Pages. El canónico es `https://nataliamartinez.cl` (el que usan `canonical` y Open Graph, con la URL limpia que sirve Cloudflare, por ejemplo `https://nataliamartinez.cl/galeria`); `https://www.nataliamartinez.cl` redirige a él con `301`. `https://natalia-martinez.pages.dev` sirve el mismo sitio sin redirigir: se resuelve en la Épica 02.
+```
 
-## 6. Iconografía
+## P-004 · Todo ícono nuevo se agrega a `icon_names`
 
+- **Documento:** `DESIGN.md`
+- **Sección:** 6 «Iconografía», primer párrafo.
+- **Por qué:** la iteración 01-06 pedirá a Google Fonts solo los íconos en uso con el parámetro `icon_names`, porque la fuente completa pesa 1 146 960 B (línea base 01-02). Con ese parámetro, un ícono que no está en la lista no tiene glifo y se ve como texto (por ejemplo, la palabra «east»). Si no se aplica, una iteración de la Épica 04 que sume un ícono lo romperá sin que `DESIGN.md` lo advierta. Conviene aplicarla cuando la 01-06 esté `Terminada`, porque antes el `<link>` no tiene `icon_names`.
+- **Estado:** Aplicada 2026-12-10, aplicada por el desarrollador.
+
+**Texto actual** (copiado literalmente):
+
+```text
 Material Symbols Outlined, por Google Fonts (eje de peso 100–700 y relleno 0–1), como ligaduras dentro de `<span class="material-symbols-outlined">`.
-
-| Uso | Ícono |
-| :-- | :---- |
-| Flecha de enlace o botón | `east` y `arrow_forward` |
-| Menú móvil | `menu` cerrado y `close` abierto (el JavaScript cambia el `textContent` del span) |
-| Cambio de apariencia | `contrast` |
-| Cita | `format_quote` |
-
-Íconos decorativos con `aria-hidden="true"`: **todos** los spans de Material Symbols lo llevan, para que el lector de pantalla no lea la ligadura. Si el ícono es el único contenido de un control, el nombre accesible lo da el `aria-label` del `<button>`; si acompaña a texto visible, el texto basta. Como el JavaScript del menú solo cambia el `textContent`, el atributo se conserva.
-
-## 7. Imágenes
-
-1. **Origen:** no hay fotografías de la clienta en `static/img/` (solo `favicon.svg`); las imágenes son de maqueta y remotas. Las fotos reales van en `./static/img/`, con nombres descriptivos (`hero-creacion.jpg`, `hero-reparacion.jpg`, `hero-clases.jpg`) y rutas relativas. Las imágenes remotas pueden romperse: se comprueban con una petición HTTP antes de publicar.
-2. **Formato y tratamiento:** tríptico con fotos verticales de ~1200 × 1600 px, en tono cálido. El tratamiento de color se unifica por CSS (`.hero-pane img`); no se edita cada foto por separado. `loading="eager"` solo en la imagen sobre el pliegue y `loading="lazy"` en el resto. Formatos de archivo y optimización de las fotos reales: PENDIENTE_DESARROLLADOR.
-3. Todas con texto alternativo descriptivo en español (o `alt=""` si son decorativas) y dimensiones explícitas.
-4. **Licencias:** no se usan imágenes con derechos de terceros sin licencia confirmada. Imágenes de maqueta documentadas, todas de Unsplash con Unsplash License (uso comercial gratuito, sin atribución obligatoria):
-
-| Uso | URL base | Autor |
-| :-- | :------- | :---- |
-| Colgante «Tierra Nómada» (index, galería) | `images.unsplash.com/photo-1746458258667-63bf641e4db3` | Lena Laurentez |
-| Brazalete «Erosión» (galería) | `images.unsplash.com/photo-1708221235482-a6e2a807198f` | Oscar Ramirez |
-| Orfebre en su banco (clases nivel 02, taller fila 2) | `images.unsplash.com/photo-1772442125267-7640b4b5f2fe` | GN Group |
-| Mesa de trabajo con herramientas (clases nivel 03, taller fila 1) | `images.unsplash.com/photo-1659032882718-3e54e7da86ab` | Ruan Richard Rodrigues |
-
-5. **Favicon:** `./static/img/favicon.svg`, medallón con monograma «N» que se adapta a claro y oscuro. Medallón `brand.light` `#f5efe8` en claro (no blanco, para conservar la silueta en pestañas claras) y `surface.dark` `#202020` en oscuro; anillo y chispa en `brand.base` `#b69a74`; monograma `#202020` en claro y `#f5f5f5` en oscuro. Legible a 16 px.
-
-## 8. Movimiento
-
-- Permitido: una sola curva de easing, `--expo-out: cubic-bezier(0.16, 1, 0.3, 1)`; el subrayado del nav usa `cubic-bezier(0.86, 0, 0.07, 1)`. Duraciones: reveal 1 s · botón 0.5–0.55 s · nav y enlaces 0.3–0.4 s · paneles del hero 1.7 s · View Transition del cambio de tema 0.7 s · menú móvil 0.4–0.5 s. Animación `fade-in-up`: 1.5 s, `ease-out`, desde `opacity: 0` y `translateY(30px)`.
-- No se usa: animar desde JavaScript con estilos en línea, salvo valores calculados (el ancho de la barra de progreso). El CSS define qué se ve (estado inicial, final y transición); el JavaScript solo alterna **una clase de estado** (`is-visible`, `is-open`, `is-revealed`).
-- Con `prefers-reduced-motion: reduce`, se desactivan las animaciones y las transiciones (ya implementado); todo componente nuevo debe respetarlo.
-
-## 9. Implementación de los tokens
-
-- **Capa 1** vive en `tailwind.config.js` (`theme.extend.colors`: `brand`, `surface`, `content`, `metallic`), junto con `fontFamily` (`primary`, `secondary`, `body`, `script`, `nav`, `sans`), `letterSpacing` (`luxury`, `luxury-wide`, `luxury-ultrawide`) y la animación `fade-in-up`. Configuración en ESM (`export default`), `darkMode: "class"` y `content: ["./*.html", "./static/**/*.js"]`.
-- **Capa 2** vive en `static/css/input/styles.css`, en `:root` (claro) y `.dark` (oscuro), como **tripletes RGB sin comas** (`255 255 255`), para que Tailwind pueda aplicar opacidad (`bg-background/90`, `border-secondary/30`). En `tailwind.config.js` cada rol se declara como `rgb(var(--color-<rol>) / <alpha-value>)`.
-
-```css
-:root {
-    --color-background: 255 255 255; /* surface.light #ffffff */
-    --color-main: 32 32 32;          /* content.light.primary #202020 */
-    --color-title: 32 32 32;         /* content.light.primary #202020 */
-    --color-secondary: 156 149 138;  /* content.light.muted #9c958a · solo decorativo */
-    --color-accent: 125 99 64;       /* brand.deep #7d6340 · 5,63:1 sobre blanco */
-    --color-ornament: 182 154 116;   /* brand.base #b69a74 · solo decorativo */
-    --hairline-alpha: 0.6;
-    --hairline-soft-alpha: 0.22;
-    --hairline-faint-alpha: 0.12;
-    --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-.dark {
-    --color-background: 32 32 32;    /* surface.dark #202020 */
-    --color-main: 209 207 201;       /* content.dark.secondary #d1cfc9 */
-    --color-title: 245 245 245;      /* content.dark.primary #f5f5f5 */
-    --color-secondary: 128 126 123;  /* content.dark.muted #807e7b */
-    --color-accent: 182 154 116;     /* brand.base #b69a74 · 6,10:1 */
-    --color-ornament: 182 154 116;   /* brand.base #b69a74 */
-    --hairline-alpha: 0.48;
-    --hairline-soft-alpha: 0.16;
-    --hairline-faint-alpha: 0.08;
-}
 ```
 
-- **Modo oscuro:** la clase `dark` vive en `<html>`; la conmuta `ThemeManager`, se guarda en `localStorage["theme"]` y se aplica **antes del primer render** con el snippet anti-parpadeo del `<head>` (no cambies la clave `"theme"`). El cambio de tema usa la View Transitions API cuando el navegador la soporta.
-- **Capa 3** vive en `styles.css` (sección 5).
+**Texto propuesto:**
 
-## 10. Voz y textos
+```text
+Material Symbols Outlined, por Google Fonts (eje de peso 100–700 y relleno 0–1), como ligaduras dentro de `<span class="material-symbols-outlined">`. El `<link>` pide solo los íconos en uso con el parámetro `icon_names`, en orden alfabético. **Todo ícono nuevo, incluido el que el JavaScript escribe en `textContent`, se agrega a `icon_names` en las cinco páginas y a la tabla de abajo**; si no, se ve como texto.
+```
 
-- Español de Chile, trato de tú, frases cortas. Primero la acción, después la explicación.
-- Los textos de la clienta (descripciones de piezas, clases y filosofía) no se cambian sin su autorización.
-- Las palabras en inglés llevan su `lang="en"` (por ejemplo, «Jewelry Studio» en el hero).
-- Nombre de la marca en los `<title>` y el pie de página: PENDIENTE_CLIENTE («Orfebrería Sustentable» o «Joyería Sustentable»; el sitio usa los dos).
+## P-005 · Imagen Open Graph local en `DESIGN.md`
+
+- **Documento:** `DESIGN.md`
+- **Sección:** 7 «Imágenes», punto 1 («Origen») y tabla de licencias del punto 4.
+- **Por qué:** la iteración 01-03 agregó `static/img/og-imagen.jpg` (1200 × 630, recorte del colgante «Tierra Nómada» de Unsplash). Con eso, el punto 1 deja de ser cierto («solo `favicon.svg`») y la tabla de licencias no dice que esa foto también se usa como `og:image`. Si no se aplica, una auditoría de licencias o un agente podría tomar la imagen como de origen desconocido o borrarla.
+- **Estado:** Aplicada 2026-12-10, aplicada por el desarrollador.
+
+**Texto actual** (copiado literalmente):
+
+```text
+1. **Origen:** no hay fotografías de la clienta en `static/img/` (solo `favicon.svg`); las imágenes son de maqueta y remotas.
+```
+
+```text
+| Colgante «Tierra Nómada» (index, galería) | `images.unsplash.com/photo-1746458258667-63bf641e4db3` | Lena Laurentez |
+```
+
+**Texto propuesto:**
+
+```text
+1. **Origen:** no hay fotografías de la clienta en `static/img/`; ahí solo están `favicon.svg` y `og-imagen.jpg` (imagen Open Graph de 1200 × 630, recorte de maqueta del colgante «Tierra Nómada»). El resto de las imágenes son de maqueta y remotas.
+```
+
+```text
+| Colgante «Tierra Nómada» (index, galería y `static/img/og-imagen.jpg` para `og:image`) | `images.unsplash.com/photo-1746458258667-63bf641e4db3` | Lena Laurentez |
+```
+
+## P-006 · Licencias completas e inventario de ranuras en `DESIGN.md`
+
+- **Documento:** `DESIGN.md`
+- **Sección:** 7 «Imágenes», punto 4 (tabla de licencias) y un punto nuevo 6.
+- **Por qué:** la iteración 01-04 inventarió las 11 fotos en uso y las 8 ranuras de imagen del sitio ([bitácora 01-04](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04.md)). Hoy la tabla de §7 cubre 4 de las 11 fotos y no dice que **todas** son marcadores de posición. Si no se aplica, el próximo agente no sabrá qué imágenes son provisionales ni en qué formato pedirle las fotos a la clienta (Épica 03). Si se aplica P-005 antes, combina las dos.
+- **Estado:** Aplicada 2026-12-10, aplicada por el desarrollador.
+
+**Texto actual** (copiado literalmente):
+
+```text
+4. **Licencias:** no se usan imágenes con derechos de terceros sin licencia confirmada. Imágenes de maqueta documentadas, todas de Unsplash con Unsplash License (uso comercial gratuito, sin atribución obligatoria):
+```
+
+**Texto propuesto** (reemplaza el párrafo y la tabla del punto 4, y agrega el punto 6):
+
+```text
+4. **Licencias:** no se usan imágenes con derechos de terceros sin licencia confirmada. **Todas las imágenes actuales son marcadores de posición ficticios, no de la clienta; se reemplazan en la Épica 03.** Inventario (iteración 01-04):
+
+| Uso | URL base | Licencia |
+| :-- | :------- | :------- |
+| Portada panel 1 (index), taller fila 3, clases nivel 01, fondo de contacto | `images.unsplash.com/photo-1617038220319` | Unsplash License, autor sin registrar, provisional |
+| Portada panel 2 (index) | `images.unsplash.com/photo-1600003263720` | Unsplash License, autor sin registrar, provisional |
+| Obra «Génesis» (index, galería) | `images.unsplash.com/photo-1611591437281` | Unsplash License, autor sin registrar, provisional |
+| Colgante «Tierra Nómada» (index, galería, `static/img/og-imagen.jpg`) | `images.unsplash.com/photo-1746458258667-63bf641e4db3` | Unsplash License, Lena Laurentez |
+| Obra «Luz de Viento» (index, galería) | `images.unsplash.com/photo-1535632066927` | Unsplash License, autor sin registrar, provisional |
+| Brazalete «Erosión» (galería) | `images.unsplash.com/photo-1708221235482-a6e2a807198f` | Unsplash License, Oscar Ramirez |
+| Orfebre en su banco (clases nivel 02, taller fila 2) | `images.unsplash.com/photo-1772442125267-7640b4b5f2fe` | Unsplash License, GN Group |
+| Mesa de trabajo con herramientas (clases nivel 03, taller fila 1) | `images.unsplash.com/photo-1659032882718-3e54e7da86ab` | Unsplash License, Ruan Richard Rodrigues |
+| Portada panel 3 y marco «Raíces & Materia» (index) | `lh3.googleusercontent.com/aida-public/…` (2) | Desconocida y URL no permanente; riesgo aceptado por el desarrollador hasta la Épica 03 |
+
+6. **Ranuras de imagen** (para pedir fotos a la clienta; relaciones de las clases actuales y de la Épica 04):
+
+| Ranura | Página | Fotos | Relación | Ancho máx. a 1440 px |
+| :----- | :----- | :---- | :------- | :------------------- |
+| Portada (tríptico) | index | 3 | Vertical, ~3:4 (llena 1/3 de la portada) | ≈ 477 px |
+| Obras de autor | index | 3 | 3:4 (04-04: «Génesis» 4:5, las otras 3:4) | ≈ 368 px |
+| Marco «Raíces & Materia» | index | 1 | 4:5 | ≈ 437 px |
+| Obras de la galería | galeria | 4 | 4:5 móvil, 3:4 desde `md` | ≈ 705 px |
+| Filas del taller | taller | 3 | 4:5 | 552 px |
+| Niveles de clases | clases | 3 | 1:1, 3:4 desde `xl` | ≈ 420 px |
+| Fondo de contacto | contacto | 1 | La de la ventana (`fixed inset-0`) | Ancho de la ventana |
+| Imagen Open Graph | `<head>` | 1 | 1200 × 630 (1,91:1) | — |
+
+Al reemplazar una foto, se miden de nuevo su `width` y su `height` sobre lo que entrega la URL o el archivo.
+```
+
+## P-007 · `DESIGN.md` sin los tokens de fuente retirados
+
+- **Documento:** `DESIGN.md`
+- **Secciones:** 3 «Tipografía» (párrafo de `font-script` y `font-nav`) y 9 «Implementación de los tokens» (lista de `fontFamily`).
+- **Por qué:** la iteración 01-05 retiró `fontFamily.script` y `fontFamily.nav` de `tailwind.config.js` ([bitácora 01-05](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md)). Si no se aplica, `DESIGN.md` describe tokens que ya no existen, y un agente podría usar `font-script` sin que genere CSS.
+- **Estado:** Aplicada 2026-12-10, aplicada por el desarrollador.
+
+**Texto actual** (copiado literalmente):
+
+```text
+`font-script` (Pinyon Script, Great Vibes) y `font-nav` (Montserrat, Jost, Tenor Sans) existen en la configuración pero **no se usan**: el logotipo va en Playfair Display itálica y los rótulos en Cinzel. No se cargan fuentes para ellos.
+```
+
+```text
+junto con `fontFamily` (`primary`, `secondary`, `body`, `script`, `nav`, `sans`),
+```
+
+**Texto propuesto:**
+
+```text
+No hay otras familias: el logotipo va en Playfair Display itálica y los rótulos en Cinzel. Los tokens `font-script` y `font-nav` se retiraron en la iteración 01-05 (RDA-006); no se agregan fuentes sin una RDA.
+```
+
+```text
+junto con `fontFamily` (`primary`, `secondary`, `body`, `sans`),
+```
