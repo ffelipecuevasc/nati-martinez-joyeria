@@ -36,6 +36,7 @@ Mover las cinco páginas y `static/` a `public/`, de modo que esa carpeta conten
 - 2026-12-10: se trabaja con la regla vigente de `wrangler` (solo lo ejecuta el desarrollador).
 - 2026-12-11: la 02-02 va antes de la Épica 04; las rutas de las iteraciones 04-01 a 04-08 se actualizan al cerrar la 02-02, en un solo pase solo de `.md` y sin sumar tareas a esta iteración.
 - 2026-12-11: las consultas de las tareas 1, 3 y 4 quedan aprobadas solo con su alcance (`.gitignore`; `git mv` a `public/`; `package.json` y `content` de `tailwind.config.js`).
+- 2026-12-11, tras la revisión: se actualiza el comentario de la línea 11 de `tailwind.config.js` (solo la ruta citada); se acepta la verificación local con 2 capturas más consola y red en las 30 combinaciones, porque el HTML y el CSS son idénticos; en caso de falla del despliegue se usa «Rollback» antes de tocar el ajuste. Detalle en [bitacora-02-02-correccion.md](bitacoras/bitacora-02-02-correccion.md).
 
 ## Plan técnico
 
@@ -67,7 +68,7 @@ Orden exacto (decidido el 2026-12-11):
 1. **(a)** Cambiar el directorio de salida de Pages a `public` (Settings → Build → Build output directory), **justo antes de fusionar y sin otro despliegue en medio**. El comando `pnpm run build` y el directorio raíz (vacío) no cambian.
 2. **(b)** Fusionar a `main` de inmediato y esperar a que termine el despliegue automático.
 3. **(c)** Comprobar que `https://nataliamartinez.cl/` responde `200`.
-4. **(d)** Si no responde `200`, revertir el directorio de salida (y el commit, ver «Riesgos»).
+4. **(d)** Si no responde `200`, usar «Rollback» al despliegue anterior de producción **antes de tocar el ajuste**; después, volver el directorio de salida a vacío y revertir el commit (ver «Riesgos»).
 5. Avisar al agente, que verifica en producción con `curl` y escribe `bitacora-02-02-produccion.md`: las cinco páginas `200`, los siete documentos internos sin su contenido real (según `content-type`), el SHA-256 del CSS publicado y el *beacon* aún presente.
 
 ## Criterios de aceptación
@@ -82,7 +83,7 @@ Orden exacto (decidido el 2026-12-11):
 
 ## Riesgos
 
-- Fusionar sin cambiar antes el directorio de salida en Pages deja el sitio caído. Se mitiga con el orden de las tareas del desarrollador y se detecta con el último criterio. Para revertir: volver el directorio de salida a vacío (la raíz) y revertir el commit. Recomendación del agente (a decidir): como cambiar solo el ajuste no corrige un despliegue ya publicado sin portada, volver primero al despliegue anterior de producción desde el panel de Pages («Rollback», según la documentación de Cloudflare; confírmalo en el panel).
+- Fusionar sin cambiar antes el directorio de salida en Pages deja el sitio caído. Se mitiga con el orden de las tareas del desarrollador y se detecta con el último criterio. Para revertir: volver el directorio de salida a vacío (la raíz) y revertir el commit. Decidido el 2026-12-11: como cambiar solo el ajuste no corrige un despliegue ya publicado sin portada, el desarrollador usa primero «Rollback» al despliegue anterior de producción desde el panel de Pages, antes de tocar el ajuste (la función y su ubicación en el panel las confirma él).
 - Tras el cambio, Pages responde a lo que no existe con `200` y el inicio (bitácora 02-01, tabla 2): `/AGENTS.md` seguirá respondiendo `200`, pero con el HTML del inicio y no con el documento. En la verificación en producción se comprueba el `content-type` (`text/html`, no `text/markdown`), no solo el código.
 - WebStorm o Live Server pueden quedar apuntando a la raíz: se ajusta en el IDE, fuera del repositorio.
 

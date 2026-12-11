@@ -8,7 +8,7 @@
  *  - Usar SIEMPRE `export default` (nunca module.exports ni extensión .cjs).
  *  - `content` debe cubrir todas las páginas y scripts; si no, no se genera ninguna utilidad.
  *  - Los roles semánticos (background, main, title, secondary, accent, ornament) leen
- *    variables CSS definidas en static/css/input/styles.css (:root y .dark).
+ *    variables CSS definidas en public/static/css/input/styles.css (:root y .dark).
  */
 /** @type {import('tailwindcss').Config} */
 export default {

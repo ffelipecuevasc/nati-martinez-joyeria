@@ -15,12 +15,12 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-001 | `.claude/README.md` · secciones 2, 3 y 5 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
 | P-002 | `AGENTS.md` · secciones 1, 6 y 7 | Iteración 01-01 | 2026-12-10 | Aplicada 2026-12-10 |
 | P-003 | `AGENTS.md` · sección 1 (Dominio) | Iteración 01-02 | 2026-12-10 | Aplicada 2026-12-10 (aplicada por el desarrollador) |
-| P-004 | `DESIGN.md` · sección 6 «Iconografía» | Planificación de la 01-06 | 2026-12-10 | Pendiente |
-| P-005 | `DESIGN.md` · sección 7 «Imágenes» | Iteración 01-03 | 2026-12-10 | Pendiente |
-| P-006 | `DESIGN.md` · sección 7 «Imágenes» (licencias e inventario de ranuras) | Iteración 01-04 | 2026-12-10 | Pendiente |
-| P-007 | `DESIGN.md` · secciones 3 y 9 (tokens de fuente retirados) | Iteración 01-05 | 2026-12-10 | Pendiente |
-| P-008 | `AGENTS.md` · secciones 5, 6, 7 y 9; `README.md` · secciones 4 y 6; `DESIGN.md` · secciones 5, 7 y 9 (sobre el archivo restaurado por P-009); `.claude/settings.json` y `.claude/README.md` (rutas de `public/`) | Iteración 02-02 | 2026-12-11 | Pendiente |
-| P-009 | `DESIGN.md` · archivo completo (contiene el texto de este archivo de propuestas) | Iteración 02-02 | 2026-12-11 | Pendiente |
+| P-004 | `DESIGN.md` · sección 6 «Iconografía» | Planificación de la 01-06 | 2026-12-10 | Pendiente (se reaplica con P-009) |
+| P-005 | `DESIGN.md` · sección 7 «Imágenes» | Iteración 01-03 | 2026-12-10 | Pendiente (se reaplica con P-009) |
+| P-006 | `DESIGN.md` · sección 7 «Imágenes» (licencias e inventario de ranuras) | Iteración 01-04 | 2026-12-10 | Pendiente (se reaplica con P-009) |
+| P-007 | `DESIGN.md` · secciones 3 y 9 (tokens de fuente retirados) | Iteración 01-05 | 2026-12-10 | Pendiente (se reaplica con P-009) |
+| P-008 | `AGENTS.md` · secciones 5, 6, 7 y 9; `README.md` · secciones 4 y 6; `DESIGN.md` · introducción y secciones 5 y 9 (sobre el archivo restaurado por P-009); `.claude/settings.json` y `.claude/README.md` (rutas de `public/`) | Iteración 02-02 | 2026-12-11 | Pendiente |
+| P-009 | `DESIGN.md` · archivo completo: restaurar `32a16e0^` y reaplicar P-004 a P-007 | Iteración 02-02 | 2026-12-11 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -161,7 +161,7 @@ python -m http.server 8000 --bind 127.0.0.1    # sirve el sitio solo en tu equip
 - **Documento:** `DESIGN.md`
 - **Sección:** 6 «Iconografía», primer párrafo.
 - **Por qué:** la iteración 01-06 pedirá a Google Fonts solo los íconos en uso con el parámetro `icon_names`, porque la fuente completa pesa 1 146 960 B (línea base 01-02). Con ese parámetro, un ícono que no está en la lista no tiene glifo y se ve como texto (por ejemplo, la palabra «east»). Si no se aplica, una iteración de la Épica 04 que sume un ícono lo romperá sin que `DESIGN.md` lo advierta. Conviene aplicarla cuando la 01-06 esté `Terminada`, porque antes el `<link>` no tiene `icon_names`.
-- **Estado:** Pendiente.
+- **Estado:** Pendiente. El texto vigente a reaplicar está en P-009; el de esta sección queda reemplazado.
 
 **Texto actual** (copiado literalmente):
 
@@ -180,7 +180,7 @@ Material Symbols Outlined, por Google Fonts (eje de peso 100–700 y relleno 0�
 - **Documento:** `DESIGN.md`
 - **Sección:** 7 «Imágenes», punto 1 («Origen») y tabla de licencias del punto 4.
 - **Por qué:** la iteración 01-03 agregó `static/img/og-imagen.jpg` (1200 × 630, recorte del colgante «Tierra Nómada» de Unsplash). Con eso, el punto 1 deja de ser cierto («solo `favicon.svg`») y la tabla de licencias no dice que esa foto también se usa como `og:image`. Si no se aplica, una auditoría de licencias o un agente podría tomar la imagen como de origen desconocido o borrarla.
-- **Estado:** Pendiente.
+- **Estado:** Pendiente. El texto vigente a reaplicar, con la ruta `public/static/img/`, está en P-009; el de esta sección queda reemplazado.
 
 **Texto actual** (copiado literalmente):
 
@@ -207,7 +207,7 @@ Material Symbols Outlined, por Google Fonts (eje de peso 100–700 y relleno 0�
 - **Documento:** `DESIGN.md`
 - **Sección:** 7 «Imágenes», punto 4 (tabla de licencias) y un punto nuevo 6.
 - **Por qué:** la iteración 01-04 inventarió las 11 fotos en uso y las 8 ranuras de imagen del sitio ([bitácora 01-04](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-04.md)). Hoy la tabla de §7 cubre 4 de las 11 fotos y no dice que **todas** son marcadores de posición. Si no se aplica, el próximo agente no sabrá qué imágenes son provisionales ni en qué formato pedirle las fotos a la clienta (Épica 03). Si se aplica P-005 antes, combina las dos.
-- **Estado:** Pendiente.
+- **Estado:** Pendiente. El texto vigente a reaplicar, con la ruta `public/static/img/`, está en P-009; el de esta sección queda reemplazado.
 
 **Texto actual** (copiado literalmente):
 
@@ -253,7 +253,7 @@ Al reemplazar una foto, se miden de nuevo su `width` y su `height` sobre lo que 
 - **Documento:** `DESIGN.md`
 - **Secciones:** 3 «Tipografía» (párrafo de `font-script` y `font-nav`) y 9 «Implementación de los tokens» (lista de `fontFamily`).
 - **Por qué:** la iteración 01-05 retiró `fontFamily.script` y `fontFamily.nav` de `tailwind.config.js` ([bitácora 01-05](../10_epicas/epica-01-estabilizacion-y-medicion/bitacoras/bitacora-01-05.md)). Si no se aplica, `DESIGN.md` describe tokens que ya no existen, y un agente podría usar `font-script` sin que genere CSS.
-- **Estado:** Pendiente.
+- **Estado:** Pendiente. El texto vigente a reaplicar está en P-009; el de esta sección queda reemplazado.
 
 **Texto actual** (copiado literalmente):
 
@@ -277,7 +277,7 @@ junto con `fontFamily` (`primary`, `secondary`, `body`, `sans`),
 
 ## P-008 · Rutas de `public/` en los documentos protegidos
 
-- **Documentos:** `AGENTS.md` (secciones 5, 6, 7 y 9), `README.md` (secciones 4 y 6), `DESIGN.md` (secciones 5, 7 y 9), `.claude/settings.json` y `.claude/README.md` (secciones 3 y 5).
+- **Documentos:** `AGENTS.md` (secciones 5, 6, 7 y 9), `README.md` (secciones 4 y 6), `DESIGN.md` (introducción y secciones 5 y 9; la sección 7 va en P-009), `.claude/settings.json` y `.claude/README.md` (secciones 3 y 5).
 - **Por qué:** la iteración 02-02 mueve las cinco páginas y `static/` a `public/` y el build escribe ahí ([RDA-010](decisiones.md), [bitácora 02-02](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md)). Mientras no se aplique: (1) las reglas `Edit(/*.html)` y `Edit(/static/...)` de `.claude/settings.json` ya no calzan con nada, y editar las páginas pide confirmación cada vez; (2) la regla `deny` `Edit(/static/css/output/**)` ya no protege `public/static/css/output/tailwind.css`, así que ese archivo generado queda sin la barrera de permisos (la regla de `AGENTS.md` §7 sigue vigente, pero ya sin respaldo del permiso); (3) `AGENTS.md`, `README.md` y `DESIGN.md` mandan a rutas que no existen.
 - **Orden recomendado:** aplicar P-009 antes que la parte de `DESIGN.md`, y todo P-008 después de verificar el despliegue en producción (`bitacora-02-02-produccion.md`).
 - **Qué no cambia:** las rutas **relativas del HTML** (`./static/...`, `galeria.html`, `AGENTS.md` §9.4, §9.7 y §9.8) siguen igual, porque páginas y `static/` se mueven juntas. Tampoco cambian `tailwind.config.js`, `postcss.config.js`, `package.json` ni `pnpm-lock.yaml`, que siguen en la raíz.
@@ -482,18 +482,6 @@ Definidos en `static/css/input/styles.css`.
 Definidos en `public/static/css/input/styles.css`.
 ```
 
-**Texto actual** (línea 228, sección 7, punto 1; solo el principio que cita rutas):
-
-```text
-no hay fotografías de la clienta en `static/img/` (solo `favicon.svg`); las imágenes son de maqueta y remotas. Las fotos reales van en `./static/img/`, con nombres descriptivos
-```
-
-**Texto propuesto:**
-
-```text
-no hay fotografías de la clienta en `public/static/img/` (solo `favicon.svg`); las imágenes son de maqueta y remotas. Las fotos reales van en `public/static/img/` (se enlazan como `./static/img/...`), con nombres descriptivos
-```
-
 **Texto actual** (línea 251, sección 9):
 
 ```text
@@ -506,7 +494,7 @@ no hay fotografías de la clienta en `public/static/img/` (solo `favicon.svg`); 
 - **Capa 2** vive en `public/static/css/input/styles.css`, en `:root` (claro) y `.dark` (oscuro),
 ```
 
-Si P-005 y P-006 se aplican después de la 02-02, su «Texto propuesto» debe decir `public/static/img/` en vez de `static/img/` (menciones de `og-imagen.jpg` y de `static/img/` en esas dos propuestas). Esas mismas dos líneas se escriben en la sección 7 de la versión restaurada.
+La línea 228 (sección 7, punto 1 «Origen») y la ruta `public/static/img/` de P-005 y P-006 se aplican en P-009 (cambios 2 y 3), no aquí: así el texto de esa línea cambia una sola vez.
 
 ### 4. `.claude/settings.json`
 
@@ -568,27 +556,163 @@ Si P-005 y P-006 se aplican después de la 02-02, su «Texto propuesto» debe de
 | Edición (HTML y Tailwind) | `Edit(/public/static/css/output/**)`, `Edit(/pnpm-lock.yaml)` | `public/static/css/output/tailwind.css` lo genera `pnpm run build` y `pnpm-lock.yaml` lo escribe pnpm: editarlos a mano deja el repositorio desalineado con su fuente. |
 ```
 
-## P-009 · `DESIGN.md` contiene el texto del archivo de propuestas
+## P-009 · Restaurar `DESIGN.md` y reaplicar P-004 a P-007
 
 - **Documento:** `DESIGN.md`, archivo completo.
-- **Por qué:** el commit `32a16e0` («Épica 01 - Iteración 01-06: actualización de DESIGN.md», 2026-12-10) reemplazó el contenido de `DESIGN.md` (23 592 B, con sus 10 secciones) por texto que empieza con «# Propuestas de cambio a documentos protegidos» y reproduce las propuestas P-001 a P-007 (21 795 B, 273 líneas; no es idéntico byte a byte a ninguna versión confirmada de este archivo). Verificado el 2026-12-11 con `git show HEAD:DESIGN.md` y `git show 32a16e0^:DESIGN.md`; `git status` no muestra cambios sin confirmar en `DESIGN.md`. Si no se corrige, la fuente única de verdad del diseño no existe: `AGENTS.md` §4 manda leerla antes de tocar HTML o CSS, y la Épica 04 depende de ella.
-- **Qué no se sabe:** si la intención del commit era aplicar P-004 (la tabla de estado la marca `Pendiente`), ni qué cambios de diseño de la 01-06 contenía el archivo correcto.
-- **Estado:** Pendiente.
+- **Por qué:** `DESIGN.md` hoy no contiene el sistema de diseño: es una copia del archivo de propuestas. `AGENTS.md` §4 manda leerlo completo antes de tocar HTML, CSS o Tailwind, y la Épica 04 depende de él. Restaurar solo `32a16e0^` no basta, porque esa versión no tiene P-004 a P-007 (ver más abajo).
+- **Estado:** Pendiente. Lo restaura el desarrollador.
 
-**Texto actual** (primeras líneas de `DESIGN.md` en `HEAD`, copiadas literalmente):
+### 1. Qué contenía realmente el commit `32a16e0`
+
+Commit `32a16e0` («Épica 01 - Iteración 01-06: actualización de DESIGN.md», Felipe Cuevas, 2026-12-10). Toca un solo archivo, `DESIGN.md`:
+
+| | `32a16e0^` (antes) | `32a16e0` (después, y hoy en `main`) |
+| :-- | :----------------- | :------------------------------------ |
+| Tamaño | 23 592 B, 287 líneas | 21 795 B, 274 líneas |
+| Primera línea | `# DESIGN.md · Sistema de diseño de Natalia Martínez · Joyería Sustentable` | `# Propuestas de cambio a documentos protegidos` |
+| Contenido | Las 10 secciones del sistema de diseño (concepto, color, tipografía, espaciado, componentes, iconografía, imágenes, movimiento, implementación, voz) | Encabezado, «Cómo aplicarlas», tabla de estado y las secciones P-001 a P-007 |
+
+El texto de `32a16e0` es casi idéntico (97 %) al archivo de propuestas tal como quedó en el commit `44506e9` (iteración 01-05). Solo se diferencia en 8 líneas: en la tabla de estado y en la línea «Estado» de P-004, P-005, P-006 y P-007, que pasan de `Pendiente` a `Aplicada 2026-12-10 (aplicada por el desarrollador)`. Verificado con `git show` y una comparación línea a línea.
+
+Lectura probable, sin confirmar: el desarrollador aplicó P-004 a P-007 a `DESIGN.md` el 2026-12-10 y marcó su estado, pero la copia con los estados actualizados quedó guardada sobre `DESIGN.md`. Por eso el archivo de propuestas del repositorio sigue diciendo `Pendiente` en las cuatro, aunque `DESIGN.md` las daba por aplicadas.
+
+### 2. Qué propuestas constan como aplicadas y qué se perdería
+
+| Propuesta | Documento | Estado en el archivo de propuestas | Estado en la copia que hoy es `DESIGN.md` | ¿Se pierde al restaurar `32a16e0^`? |
+| :-------- | :-------- | :--------------------------------- | :---------------------------------------- | :----------------------------------- |
+| P-001 | `.claude/README.md` | Aplicada 2026-12-10 | Aplicada | No: no toca `DESIGN.md` |
+| P-002 | `AGENTS.md` | Aplicada 2026-12-10 | Aplicada | No: no toca `DESIGN.md` |
+| P-003 | `AGENTS.md` | Aplicada 2026-12-10 | Aplicada | No: no toca `DESIGN.md` |
+| P-004 | `DESIGN.md` §6 | Pendiente | Aplicada 2026-12-10 | **Sí** |
+| P-005 | `DESIGN.md` §7 | Pendiente | Aplicada 2026-12-10 | **Sí** |
+| P-006 | `DESIGN.md` §7 | Pendiente | Aplicada 2026-12-10 | **Sí** |
+| P-007 | `DESIGN.md` §3 y §9 | Pendiente | Aplicada 2026-12-10 | **Sí** |
+
+Comprobado con un script de solo lectura sobre `git show 32a16e0^:DESIGN.md`: el «Texto actual» de las cuatro está **literal** en esa versión (líneas 215, 228, 235, 231, 142 y 250), y ninguno de sus textos propuestos aparece. Es decir, `32a16e0^` es el estado anterior a la aplicación y hay que reaplicarlas las cuatro.
+
+No se puede saber si en la versión que el desarrollador editó había otros cambios además de estos cuatro: Git no conserva esa versión. Si WebStorm guarda historial local de `DESIGN.md`, ahí podría estar; no lo verifiqué.
+
+### 3. Pasos
+
+1. Restaurar el archivo desde `32a16e0^` (`git show 32a16e0^:DESIGN.md`).
+2. Reaplicar los cambios 1 a 6 de la sección siguiente, en ese orden. Los textos propuestos ya llevan la ruta `public/static/img/` de la 02-02, así que sustituyen a los de P-004 a P-007 (que dicen `static/img/`) y al ítem de la línea 228 de P-008.
+3. Aplicar el resto de P-008 sobre `DESIGN.md`: líneas 3, 185 y 251.
+4. Marcar P-004 a P-007 como aplicadas en la tabla de estado.
+
+### 4. Cambios a reaplicar
+
+Los números de línea son los de `32a16e0^:DESIGN.md`.
+
+#### Cambio 1 · P-004 · sección 6 «Iconografía», primer párrafo (línea 215)
+
+**Texto actual** (copiado literalmente):
 
 ```text
-# Propuestas de cambio a documentos protegidos
-
-Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_planificacion/README.md`, `_planificacion/plantillas/`, `_planificacion/00_producto/reglas-de-negocio.md` o `.claude/`.
+Material Symbols Outlined, por Google Fonts (eje de peso 100–700 y relleno 0–1), como ligaduras dentro de `<span class="material-symbols-outlined">`.
 ```
 
-**Texto propuesto:** restaurar `DESIGN.md` desde `git show 32a16e0^:DESIGN.md`, que empieza con:
+**Texto propuesto:**
 
 ```text
-# DESIGN.md · Sistema de diseño de Natalia Martínez · Joyería Sustentable
-
-Fuente única de verdad del diseño del proyecto.
+Material Symbols Outlined, por Google Fonts (eje de peso 100–700 y relleno 0–1), como ligaduras dentro de `<span class="material-symbols-outlined">`. El `<link>` pide solo los íconos en uso con el parámetro `icon_names`, en orden alfabético. **Todo ícono nuevo, incluido el que el JavaScript escribe en `textContent`, se agrega a `icon_names` en las cinco páginas y a la tabla de abajo**; si no, se ve como texto.
 ```
 
-Después, volver a aplicar sobre él lo que la 01-06 quería dejar en el archivo (por ejemplo P-004) y las propuestas `Pendiente` que correspondan (P-005, P-006 y P-007), y recién entonces P-008 (parte `DESIGN.md`).
+#### Cambio 2 · P-005 y P-008 · sección 7 «Imágenes», punto 1 «Origen» (línea 228, solo la primera oración y el inicio de la segunda)
+
+La tabla de licencias que pedía P-005 la reemplaza completa el cambio 3. El resto de la línea (los nombres `hero-creacion.jpg`… y la frase de las imágenes remotas) no cambia.
+
+**Texto actual** (copiado literalmente):
+
+```text
+1. **Origen:** no hay fotografías de la clienta en `static/img/` (solo `favicon.svg`); las imágenes son de maqueta y remotas. Las fotos reales van en `./static/img/`, con nombres descriptivos
+```
+
+**Texto propuesto:**
+
+```text
+1. **Origen:** no hay fotografías de la clienta en `public/static/img/`; ahí solo están `favicon.svg` y `og-imagen.jpg` (imagen Open Graph de 1200 × 630, recorte de maqueta del colgante «Tierra Nómada»). El resto de las imágenes son de maqueta y remotas. Las fotos reales van en `public/static/img/` (se enlazan como `./static/img/...`), con nombres descriptivos
+```
+
+#### Cambio 3 · P-006 · sección 7, punto 4: párrafo y tabla (líneas 231 a 238)
+
+**Texto actual** (copiado literalmente, párrafo y tabla):
+
+```text
+4. **Licencias:** no se usan imágenes con derechos de terceros sin licencia confirmada. Imágenes de maqueta documentadas, todas de Unsplash con Unsplash License (uso comercial gratuito, sin atribución obligatoria):
+
+| Uso | URL base | Autor |
+| :-- | :------- | :---- |
+| Colgante «Tierra Nómada» (index, galería) | `images.unsplash.com/photo-1746458258667-63bf641e4db3` | Lena Laurentez |
+| Brazalete «Erosión» (galería) | `images.unsplash.com/photo-1708221235482-a6e2a807198f` | Oscar Ramirez |
+| Orfebre en su banco (clases nivel 02, taller fila 2) | `images.unsplash.com/photo-1772442125267-7640b4b5f2fe` | GN Group |
+| Mesa de trabajo con herramientas (clases nivel 03, taller fila 1) | `images.unsplash.com/photo-1659032882718-3e54e7da86ab` | Ruan Richard Rodrigues |
+```
+
+**Texto propuesto** (reemplaza todo lo anterior):
+
+```text
+4. **Licencias:** no se usan imágenes con derechos de terceros sin licencia confirmada. **Todas las imágenes actuales son marcadores de posición ficticios, no de la clienta; se reemplazan en la Épica 03.** Inventario (iteración 01-04):
+
+| Uso | URL base | Licencia |
+| :-- | :------- | :------- |
+| Portada panel 1 (index), taller fila 3, clases nivel 01, fondo de contacto | `images.unsplash.com/photo-1617038220319` | Unsplash License, autor sin registrar, provisional |
+| Portada panel 2 (index) | `images.unsplash.com/photo-1600003263720` | Unsplash License, autor sin registrar, provisional |
+| Obra «Génesis» (index, galería) | `images.unsplash.com/photo-1611591437281` | Unsplash License, autor sin registrar, provisional |
+| Colgante «Tierra Nómada» (index, galería, `public/static/img/og-imagen.jpg`) | `images.unsplash.com/photo-1746458258667-63bf641e4db3` | Unsplash License, Lena Laurentez |
+| Obra «Luz de Viento» (index, galería) | `images.unsplash.com/photo-1535632066927` | Unsplash License, autor sin registrar, provisional |
+| Brazalete «Erosión» (galería) | `images.unsplash.com/photo-1708221235482-a6e2a807198f` | Unsplash License, Oscar Ramirez |
+| Orfebre en su banco (clases nivel 02, taller fila 2) | `images.unsplash.com/photo-1772442125267-7640b4b5f2fe` | Unsplash License, GN Group |
+| Mesa de trabajo con herramientas (clases nivel 03, taller fila 1) | `images.unsplash.com/photo-1659032882718-3e54e7da86ab` | Unsplash License, Ruan Richard Rodrigues |
+| Portada panel 3 y marco «Raíces & Materia» (index) | `lh3.googleusercontent.com/aida-public/…` (2) | Desconocida y URL no permanente; riesgo aceptado por el desarrollador hasta la Épica 03 |
+```
+
+#### Cambio 4 · P-006 · sección 7, punto 6 nuevo (sin texto actual)
+
+Se agrega **al final de la sección 7, después del punto 5 «Favicon» (línea 240) y antes de `## 8. Movimiento`**.
+
+**Texto nuevo:**
+
+```text
+6. **Ranuras de imagen** (para pedir fotos a la clienta; relaciones de las clases actuales y de la Épica 04):
+
+| Ranura | Página | Fotos | Relación | Ancho máx. a 1440 px |
+| :----- | :----- | :---- | :------- | :------------------- |
+| Portada (tríptico) | index | 3 | Vertical, ~3:4 (llena 1/3 de la portada) | ≈ 477 px |
+| Obras de autor | index | 3 | 3:4 (04-04: «Génesis» 4:5, las otras 3:4) | ≈ 368 px |
+| Marco «Raíces & Materia» | index | 1 | 4:5 | ≈ 437 px |
+| Obras de la galería | galeria | 4 | 4:5 móvil, 3:4 desde `md` | ≈ 705 px |
+| Filas del taller | taller | 3 | 4:5 | 552 px |
+| Niveles de clases | clases | 3 | 1:1, 3:4 desde `xl` | ≈ 420 px |
+| Fondo de contacto | contacto | 1 | La de la ventana (`fixed inset-0`) | Ancho de la ventana |
+| Imagen Open Graph | `<head>` | 1 | 1200 × 630 (1,91:1) | — |
+
+Al reemplazar una foto, se miden de nuevo su `width` y su `height` sobre lo que entrega la URL o el archivo.
+```
+
+#### Cambio 5 · P-007 · sección 3 «Tipografía» (línea 142)
+
+**Texto actual** (copiado literalmente):
+
+```text
+`font-script` (Pinyon Script, Great Vibes) y `font-nav` (Montserrat, Jost, Tenor Sans) existen en la configuración pero **no se usan**: el logotipo va en Playfair Display itálica y los rótulos en Cinzel. No se cargan fuentes para ellos.
+```
+
+**Texto propuesto:**
+
+```text
+No hay otras familias: el logotipo va en Playfair Display itálica y los rótulos en Cinzel. Los tokens `font-script` y `font-nav` se retiraron en la iteración 01-05 (RDA-006); no se agregan fuentes sin una RDA.
+```
+
+#### Cambio 6 · P-007 · sección 9 «Implementación de los tokens», capa 1 (línea 250)
+
+**Texto actual** (copiado literalmente):
+
+```text
+junto con `fontFamily` (`primary`, `secondary`, `body`, `script`, `nav`, `sans`),
+```
+
+**Texto propuesto:**
+
+```text
+junto con `fontFamily` (`primary`, `secondary`, `body`, `sans`),
+```
