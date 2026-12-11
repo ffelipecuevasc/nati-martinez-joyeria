@@ -1,7 +1,7 @@
 # Iteración 02-02 · Sitio publicable en la carpeta `public/`
 
 - **Épica:** 02 · Migración a Cloudflare Workers y Web Analytics
-- **Estado:** En revisión
+- **Estado:** Terminada (con una excepción documentada: criterio (b), riesgo aceptado)
 - **Rama sugerida:** iteracion/02-02-sitio-en-carpeta-public
 - **Depende de:** 02-01
 - **Especificación:** —
@@ -80,13 +80,15 @@ Orden exacto (decidido el 2026-12-11):
 - [x] Servido desde `public/`, las cinco páginas y los cuatro recursos de la tarea 6 responden `200`; Playwright: 30 cargas sin mensajes en la consola en claro y oscuro a 390, 768 y 1440 px.
 - [x] RDA-010 en `decisiones.md` y P-008 (más P-009) en `propuestas-documentos-protegidos.md`, con su fila en la tabla de estado.
 - [x] Tras el despliegue en Pages (verificación en producción, 2026-12-11 16:14 UTC): las cinco URL limpias responden `200`, los `.html` siguen respondiendo `308` a la URL limpia (`curl`), y el `tailwind.css` publicado tiene el mismo SHA-256 que el repositorio (`e681b79f…3cc6`). Evidencia en [bitacora-02-02-produccion.md](bitacoras/bitacora-02-02-produccion.md).
-- [ ] (Ajustado por el desarrollador el 2026-12-11) Los seis documentos internos (`/AGENTS.md`, `/README.md`, `/package.json`, `/_planificacion/README.md`, `/.claude/settings.json` y `/.mcp.json`) no responden con su contenido real en `nataliamartinez.cl`, comprobado por `content-type` y por el cuerpo. `/static/css/input/styles.css` se publica a propósito (RDA-010) y el desarrollador lo acepta: no cuenta para este criterio. **Aún no se cumple:** tras el «Purge Everything» del desarrollador, los seis siguen reales sin parámetro, con la misma copia de antes (mismo `ETag`, misma hora de almacenamiento, `Age` 56 744 s a las 17:37 UTC); con `?cb=` y en `pages.dev` devuelven el inicio. Evidencia en [bitacora-02-02-produccion.md](bitacoras/bitacora-02-02-produccion.md), [bitacora-02-02-produccion-2.md](bitacoras/bitacora-02-02-produccion-2.md) y [bitacora-02-02-produccion-3.md](bitacoras/bitacora-02-02-produccion-3.md) (diagnóstico: no es la caché de zona; el mecanismo no está identificado).
+- [x] (a) El despliegue no publica los documentos internos. Evidencia de la verificación en producción (2026-12-11): en `pages.dev`, que sirve el despliegue sin intermediarios, los seis documentos devuelven el inicio (`200`, `text/html`, 24 930 B); en `nataliamartinez.cl` con `?cb=` distinto devuelven el inicio (25 170 B, sin `Age`); y siete rutas más de la raíz (`/DESIGN.md`, `/tailwind.config.js`, `/postcss.config.js`, `/pnpm-lock.yaml`, `/.gitignore`, `/_planificacion/00_producto/registro-pendientes.md`, `/.claude/hooks/documentos-permitidos.md`) devuelven el inicio. `/static/css/input/styles.css` se publica a propósito (RDA-010) y el desarrollador lo acepta: no cuenta. Ver [bitacora-02-02-produccion-2.md](bitacoras/bitacora-02-02-produccion-2.md) y [bitacora-02-02-produccion-3.md](bitacoras/bitacora-02-02-produccion-3.md).
+- [ ] (b) El dominio no sirve copias antiguas de los seis documentos (`/AGENTS.md`, `/README.md`, `/package.json`, `/_planificacion/README.md`, `/.claude/settings.json` y `/.mcp.json`). **Riesgo aceptado por el desarrollador el 2026-12-11; no se marca.** Medido: los seis siguen reales sin parámetro, con `s-maxage=604800`, el mismo `ETag` y la misma hora de almacenamiento antes y después de la purga de la zona (exitosa a las 17:29:44 UTC), de modo que no es la caché de zona y el mecanismo no está identificado ([bitacora-02-02-produccion.md](bitacoras/bitacora-02-02-produccion.md), [-2](bitacoras/bitacora-02-02-produccion-2.md) y [-3](bitacoras/bitacora-02-02-produccion-3.md)). **Motivo de la aceptación:** las copias están en una capa que el desarrollador no controla, los seis archivos no contienen secretos (bitácora 02-01) y no se harán cambios en Cloudflare por esto. **Vencimiento calculado:** 2026-12-18 01:49:46 UTC (22:49:46 del 17 en Chile), o la migración a Workers (02-05), lo que ocurra primero. **Supuestos** (bitácora 3): `Age` no se reinicia, la capa respeta `s-maxage` y nada la renueva; que la migración las retire es un supuesto del desarrollador, no verificado. Seguimiento en la 02-05, que mide solo después del cambio de dominio.
 
 ## Riesgos
 
 - Fusionar sin cambiar antes el directorio de salida en Pages deja el sitio caído. Se mitiga con el orden de las tareas del desarrollador y se detecta con el último criterio. Para revertir: volver el directorio de salida a vacío (la raíz) y revertir el commit. Decidido el 2026-12-11: como cambiar solo el ajuste no corrige un despliegue ya publicado sin portada, el desarrollador usa primero «Rollback» al despliegue anterior de producción desde el panel de Pages, antes de tocar el ajuste (la función y su ubicación en el panel las confirma él).
 - Tras el cambio, Pages responde a lo que no existe con `200` y el inicio (bitácora 02-01, tabla 2): `/AGENTS.md` seguirá respondiendo `200`, pero con el HTML del inicio y no con el documento. En la verificación en producción se comprueba el `content-type` (`text/html`, no `text/markdown`), no solo el código.
 - WebStorm o Live Server pueden quedar apuntando a la raíz: se ajusta en el IDE, fuera del repositorio.
+- **Riesgo aceptado el 2026-12-11 (criterio (b)):** `/AGENTS.md`, `/README.md`, `/package.json`, `/_planificacion/README.md`, `/.claude/settings.json` y `/.mcp.json` siguen sirviendo su contenido real en `nataliamartinez.cl` desde una capa que el desarrollador no controla, hasta el vencimiento calculado (2026-12-18 01:49:46 UTC) o la migración a Workers, lo que ocurra primero. Decisión del desarrollador; los archivos no contienen secretos; no se propone ningún cambio en Cloudflare. Supuesto: lo que dicen los supuestos del criterio (b) y de la [bitácora 3](bitacoras/bitacora-02-02-produccion-3.md). Se verifica en la 02-05.
 
 ## Fuera de alcance
 
@@ -105,3 +107,13 @@ Orden exacto (decidido el 2026-12-11):
 - Aprobación de las consultas de las tareas 1, 3 y 4.
 - Directorio de salida actual de Pages: vacío, es decir la raíz (entregado en la 02-01, 2026-12-10).
 - Decisión del orden entre esta iteración y la Épica 04 (registro, sección 5).
+
+## Cierre
+
+- **Fecha y estado:** 2026-12-11, `Terminada` con una excepción documentada (criterio (b), riesgo aceptado por el desarrollador).
+- **Resultado frente al objetivo:** cumplido. El sitio se publica desde `public/`, el despliegue de Pages con el directorio de salida `public` salió bien y el sitio funciona igual que antes (páginas, recursos, redirecciones, cabeceras y CSS idéntico). El despliegue no publica los documentos internos; lo que queda es el riesgo aceptado del criterio (b).
+- **Qué aprendimos:**
+  1. (H2, hipótesis sin probar) Consultar una ruta pública antes de retirarla puede dejar una copia: las seis copias se guardaron hacia las 01:49:46 UTC del 2026-12-11, dentro de la ventana de las mediciones de la 02-01, y solo existen para los seis archivos pedidos entonces. La 02-01 no registró las cabeceras de esas respuestas, así que no hay confirmación.
+  2. El plan daba por hecho que los siete documentos dejaban de ser reales, sin comprobar que uno seguía dentro de `public/`.
+  3. Para diagnosticar copias hay que comparar el reloj local con el `Date` del servidor, el `HEAD` con el `GET` y las respuestas normales con las sospechosas (bitácora 3).
+- **Qué cambia para lo que sigue:** la 02-05 mide los seis documentos solo después del cambio de dominio y no los consulta antes; la 02-03 puede empezar cuando el desarrollador responda sus decisiones.

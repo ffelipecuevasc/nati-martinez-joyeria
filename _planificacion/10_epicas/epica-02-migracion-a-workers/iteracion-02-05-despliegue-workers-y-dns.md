@@ -40,12 +40,13 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 - **`pages.dev`:** se aplica al final, después de verificar, según la decisión del desarrollador: borrar o desconectar el proyecto de Pages (deja de servir el sitio) o mantenerlo con una redirección al canónico.
 - **`*.workers.dev`:** desactivado por `workers_dev: false` (02-03); se comprueba con su código HTTP.
 - **Mecanismo de despliegue:** manual desde el equipo del desarrollador (`pnpm dlx wrangler@<versión> deploy`) o Workers Builds conectado al repositorio. Con Workers Builds, el comando de despliegue no puede ser `npx wrangler deploy` (falla por `devEngines`): se usa `pnpm dlx wrangler@<versión> deploy`. Decide el desarrollador.
+- **Regla de medición de los seis documentos internos** (`/AGENTS.md`, `/README.md`, `/package.json`, `/_planificacion/README.md`, `/.claude/settings.json` y `/.mcp.json`), por el riesgo aceptado en la 02-02 (criterio (b)): (1) medir solo **después** del cambio de dominio y no consultar esas rutas en el dominio antes: pedir una ruta pública antes de retirarla puede dejar una copia (H2, hipótesis sin probar; [bitácora 02-02-produccion-3](bitacoras/bitacora-02-02-produccion-3.md)); (2) medir cada una con `HEAD` y `GET`, sin parámetro y con `?cb=<aleatorio>`, y registrar código, `content-type`, tamaño, `Age`, `ETag` y `x-robots-tag`; (3) comparar el `Date` del servidor con el reloj local antes de calcular horas con `Age`; (4) pasa si ninguna devuelve su contenido real (código, `content-type` y cuerpo); si alguna sigue real, anotar su `Age`, su hora de almacenamiento (`Date` − `Age`) y compararla con la de las copias de la 02-02 (2026-12-11 01:49:46 UTC); (5) si esta iteración se ejecuta después del 2026-12-18 01:49:46 UTC, la misma medición comprueba también el vencimiento del `s-maxage`.
 
 ## Tareas
 
 1. Con consulta previa, agrega `routes` con `custom_domain: true` a `wrangler.jsonc` para `nataliamartinez.cl` y, si el desarrollador lo decidió, `www.nataliamartinez.cl`.
 2. Completa «Evidencia del desarrollador» con los pasos de despliegue y DNS en el orden del plan técnico, y espera la respuesta.
-3. Mide con `curl` las cinco URL limpias (`200`), sus `.html`, `/index.html` y `/galeria/` (redirección a la URL limpia con el código decidido en la 02-03), una ruta inexistente y los documentos internos (`/AGENTS.md`, `/package.json`, `/_planificacion/README.md`: ninguno `200`).
+3. Mide con `curl` las cinco URL limpias (`200`), sus `.html`, `/index.html` y `/galeria/` (redirección a la URL limpia con el código decidido en la 02-03), una ruta inexistente y, **solo después del cambio de dominio**, los seis documentos internos con la regla de medición del plan técnico.
 4. Mide con `curl` las reglas de la zona: `https://www.nataliamartinez.cl/`, `http://nataliamartinez.cl/`, `http://www.nataliamartinez.cl/`, `https://www.nataliamartinez.cl/galeria.html` y `https://www.nataliamartinez.cl/clases?x=1` (código, destino y saltos con `-L -w '%{num_redirects}'`); `curl -sI` de `/` y de `tailwind.css`, `index.js`, `favicon.svg` y `og-imagen.jpg` (`cache-control` y `strict-transport-security`); y `https://natalia-martinez.pages.dev/` y el subdominio `*.workers.dev` del Worker.
 5. Compara el SHA-256 de `tailwind.css` y de los 9 módulos JS publicados con los del repositorio.
 6. Con `curl`, cuenta el *beacon* en el HTML publicado de las cinco páginas (1 por página) y `email-decode.min.js` en `/` y `/contacto` (1 en cada una). Con Playwright (390 × 844, sin `filename`), lee la consola de las cinco páginas y revisa que el correo de contacto se vea completo.
@@ -70,7 +71,7 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 - [ ] `email-decode.min.js` aparece en el HTML publicado de `/` y `/contacto` (`curl` + `grep -c`), como hoy por la ofuscación de correos de la zona.
 - [ ] `*.workers.dev` del Worker no sirve el sitio: responde un código distinto de `200`, o `301`/`308` al canónico (`curl`).
 - [ ] `https://natalia-martinez.pages.dev/` tiene el comportamiento decidido (no sirve el sitio o redirige al canónico), comprobado con su código HTTP después de la tarea del desarrollador 5.
-- [ ] Los documentos internos no responden `200`, y `tailwind.css` y los 9 módulos JS publicados tienen el mismo SHA-256 que el repositorio.
+- [ ] Los seis documentos internos no devuelven su contenido real, medidos con la regla de medición del plan técnico (cierra el criterio (b) y el riesgo aceptado de la 02-02, con el vencimiento del 2026-12-18 si corresponde); y `tailwind.css` y los 9 módulos JS publicados tienen el mismo SHA-256 que el repositorio.
 - [ ] Consola de las cinco páginas sin errores propios del sitio (solo el *beacon* bloqueado por `--allowed-origins`, como en la línea base §1.3), y el *beacon* aparece exactamente una vez en el HTML de cada página.
 - [ ] Web Analytics registra visitas después del cambio de dominio (evidencia del desarrollador, panel).
 
@@ -79,6 +80,7 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 - Caída breve entre quitar el dominio de Pages y asignarlo al Worker: se mide de inmediato y se revierte como dice el plan.
 - Las reglas de la zona (Always Use HTTPS, `www`, caché de 4 h, ofuscación de correos) podrían no aplicarse igual a las respuestas del Worker. Si un criterio de zona falla, se registra con su medición y decide el desarrollador; el agente no cambia la zona.
 - `www` puede dejar de responder si al quitarlo de Pages se borra su registro DNS y no pasa al Worker: se mitiga con el paso 2 del plan.
+- Copias antiguas de los seis documentos internos en el dominio (riesgo aceptado por el desarrollador en la 02-02, criterio (b)): vencen el 2026-12-18 01:49:46 UTC según lo calculado, o con la migración, lo que ocurra primero; que la migración las retire es un supuesto sin verificar. Se mide solo después del cambio de dominio.
 - Cabeceras que Pages agregaba por defecto pueden faltar en Workers: se comparan con el inventario 02-01 y con lo resuelto en la 02-03; lo que falte se propone, no se agrega en esta iteración.
 
 ## Despliegue
