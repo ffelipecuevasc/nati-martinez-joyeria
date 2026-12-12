@@ -8,7 +8,7 @@ Instrucciones de trabajo para cualquier agente de IA (Claude Code, Antigravity, 
 
 - **Cliente:** Natalia Martínez, orfebre de joyería sustentable en Chile.
 - **Objetivo:** mostrar el portafolio, la filosofía del taller y las clases de la orfebre en un sitio estático de alta gama, en modo claro y oscuro.
-- **Alcance:** cinco páginas (`index.html`, `galeria.html`, `taller.html`, `clases.html`, `contacto.html`), sin formularios, tienda, reservas ni cuentas de usuario. Todo lo que salga de ese alcance se anota como propuesta en `registro-pendientes.md`; no se construye.
+- **Alcance:** seis páginas (`index.html`, `galeria.html`, `taller.html`, `clases.html`, `contacto.html` y `guia-de-tallas.html`, esta última desde la iteración 06-04), sin formularios, tienda, reservas ni cuentas de usuario. Todo lo que salga de ese alcance se anota como propuesta en `registro-pendientes.md`; no se construye.
 - **Dominio:** publicado en Cloudflare Pages. El canónico es `https://nataliamartinez.cl` (el que usan `canonical` y Open Graph, con la URL limpia que sirve Cloudflare, por ejemplo `https://nataliamartinez.cl/galeria`); `https://www.nataliamartinez.cl` redirige a él con `301`. `https://natalia-martinez.pages.dev` sirve el mismo sitio sin redirigir: se resuelve en la Épica 02.
 - **Desarrollador responsable:** Felipe Cuevas (https://github.com/ffelipecuevasc).
 
@@ -57,20 +57,21 @@ Si algo de lo leído está en conflicto (una instrucción contra `DESIGN.md`, o 
 
 - HTML5 semántico, **Tailwind CSS 3.4** con PostCSS y Autoprefixer, y JavaScript vanilla (ES Modules) sin frameworks ni bundler. No actualices Tailwind a la versión 4 ni agregues un framework sin una RDA aprobada.
 - Node.js y **pnpm 11.5** (lo exige `devEngines` en `package.json`). `package.json` es `"type": "module"`.
-- Hosting: Cloudflare Pages.
+- Hosting: Cloudflare Pages, que publica solo la carpeta `public/` (RDA-010).
 
 ## 6. Comandos
 
 ```bash
 pnpm install                  # instala las dependencias
 pnpm run dev                  # Tailwind en modo watch
-pnpm run build                # compila y minifica el CSS en static/css/output/tailwind.css
+pnpm run build                # compila y minifica el CSS en public/static/css/output/tailwind.css
 python -m http.server 8000 --bind 127.0.0.1    # sirve el sitio solo en tu equipo, en http://localhost:8000 (en Windows también: py -m http.server 8000 --bind 127.0.0.1)
 ```
 
 Usa siempre pnpm. Nunca npm ni yarn: generan otro archivo de bloqueo. No dejes servidores de desarrollo corriendo al terminar.
 
 - **Servidor local siempre con `--bind 127.0.0.1`:** sin esa opción escucha en toda la red local y expone la carpeta del repositorio, incluido `.git`. Los permisos de Claude Code solo aceptan ese comando exacto.
+- **El servidor sirve `public/`:** ejecuta el comando con el directorio de trabajo en `public/` (sin `--directory`, para que siga calzando con los permisos). Si lo ejecutas desde la raíz, el sitio queda en `/public/...` y expone la carpeta del repositorio.
 - **Playwright MCP** se lanza desde `.mcp.json` con `cmd /c pnpm dlx`. `npx` no sirve en este proyecto: el `devEngines` de `package.json` lo rechaza (`EBADDEVENGINES`).
 - **Sirve siempre por HTTP** (el comando de arriba o Live Server de WebStorm). Abrir los `.html` con `file://` bloquea los ES Modules: el JavaScript no corre y el contenido `.reveal` queda invisible. No es un error del código.
 - Después de agregar o cambiar clases de Tailwind o de editar `styles.css`, ejecuta `pnpm run build`. El CSS compilado **se versiona** (no está en `.gitignore`) porque es el archivo que se publica.
@@ -82,9 +83,9 @@ Usa siempre pnpm. Nunca npm ni yarn: generan otro archivo de bloqueo. No dejes s
 - `git commit`, `git push`, `git merge`, `git pull`, `git rebase`, `git reset`, `git tag` y cualquier operación que reescriba o publique historial, también desde PowerShell.
 - Desplegar o modificar la configuración del hosting, del DNS o de servicios externos (Cloudflare Pages y Workers, Cloudflare Web Analytics, el DNS del dominio). Eso incluye ejecutar `wrangler` de cualquier forma.
 - Editar, eliminar, mover o renombrar los documentos protegidos (sección 2), editar `.git/`, o crear `CLAUDE.md` o `CLAUDE.local.md`.
-- Leer, buscar o editar archivos con secretos: `.env` y sus variantes, `.dev.vars`, llaves privadas y archivos de credenciales. Acota tus búsquedas y copias a carpetas o tipos de archivo (`static/`, `--include='*.html'`, `git grep`): un hook bloquea las que recorren toda la raíz. `.env.example` sí se puede leer.
+- Leer, buscar o editar archivos con secretos: `.env` y sus variantes, `.dev.vars`, llaves privadas y archivos de credenciales. Acota tus búsquedas y copias a carpetas o tipos de archivo (`public/`, `--include='*.html'`, `git grep`): un hook bloquea las que recorren toda la raíz. `.env.example` sí se puede leer.
 - Crear archivos `.md` que no estén en la lista de documentos permitidos (sección 3).
-- Editar a mano `static/css/output/tailwind.css` (se regenera con `pnpm run build`) o `pnpm-lock.yaml` (lo escribe pnpm).
+- Editar a mano `public/static/css/output/tailwind.css` (se regenera con `pnpm run build`) o `pnpm-lock.yaml` (lo escribe pnpm).
 - En el navegador de Playwright MCP: ejecutar código en la página (`browser_run_code_unsafe`, y `browser_evaluate` o `browser_run_code` si una versión futura los trae), subir o soltar archivos locales (`browser_drop`, `browser_file_upload`), instalar navegadores (`browser_install`), usar el parámetro `filename` de cualquier herramienta (podría sobrescribir archivos del repositorio), escribir credenciales o datos personales, y navegar a sitios que no sean el servidor local (`http://localhost`) o el sitio de producción del proyecto. Los nombres de las herramientas cambian entre versiones de `@playwright/mcp`: al cambiar la versión en `.mcp.json`, repite el inventario y revisa las reglas `deny` de `.claude/settings.json`.
 
 **Requiere consulta previa:**
@@ -98,7 +99,7 @@ Usa siempre pnpm. Nunca npm ni yarn: generan otro archivo de bloqueo. No dejes s
 - Agregar imágenes cuya licencia no esté confirmada.
 - Usar en Playwright MCP las herramientas que interactúan con la página (clic, escribir, teclas, formularios): Claude Code las confirma una a una.
 
-**Permitido sin consulta:** editar las páginas `*.html` de la raíz, `static/js/`, `static/css/input/` y `static/img/`, y los documentos vivos de `_planificacion/` de la sección 3 (salvo `_planificacion/README.md` y `plantillas/`); ejecutar los comandos de la sección 6; leer el repositorio, salvo los archivos con secretos; en Playwright MCP, abrir el sitio servido en local, tomar capturas y snapshots (sin `filename`), cambiar el tamaño de la ventana y leer la consola y las peticiones de red.
+**Permitido sin consulta:** editar las páginas `public/*.html`, `public/static/js/`, `public/static/css/input/` y `public/static/img/`, y los documentos vivos de `_planificacion/` de la sección 3 (salvo `_planificacion/README.md` y `plantillas/`); ejecutar los comandos de la sección 6; leer el repositorio, salvo los archivos con secretos; en Playwright MCP, abrir el sitio servido en local, tomar capturas y snapshots (sin `filename`), cambiar el tamaño de la ventana y leer la consola y las peticiones de red.
 
 En Claude Code, `.claude/settings.json` y sus hooks aplican estos límites; `.claude/README.md` explica cada regla.
 
@@ -113,19 +114,19 @@ En Claude Code, `.claude/settings.json` y sus hooks aplican estos límites; `.cl
 ## 9. Reglas técnicas
 
 1. **Configuración en ESM.** `tailwind.config.js` y `postcss.config.js` usan `export default`. Nunca `module.exports` ni la extensión `.cjs`: con `"type": "module"` el archivo no carga y Tailwind compila sin error pero **sin utilidades** (síntoma: `warn - No utility classes were detected`).
-2. **`content` de Tailwind:** `["./*.html", "./static/**/*.js"]`. Toda página nueva en la raíz queda cubierta; si creas HTML en otra carpeta, amplía el glob con consulta. Nunca copies globs de otros frameworks (`./pages`, `./app`, `./components`).
+2. **`content` de Tailwind:** `["./public/*.html", "./public/static/**/*.js"]`. Toda página nueva en `public/` queda cubierta; si creas HTML en otra carpeta, amplía el glob con consulta. Nunca copies globs de otros frameworks (`./pages`, `./app`, `./components`).
 3. **Un build «exitoso» no basta:** comprueba que el CSS resultante contiene las utilidades esperadas (por ejemplo `.bg-background` y `.flex`).
 4. **Rutas relativas siempre** (`./static/...`, `galeria.html`), nunca absolutas desde la raíz (`/static/...`): así el sitio funciona igual en el servidor local, en el hosting y servido desde una subcarpeta. Excepción: `<link rel="canonical">` y las etiquetas Open Graph, que exigen la URL absoluta del dominio de producción.
 5. **HTML semántico y accesible:** `header`, `nav`, `main`, `section`, `footer`; un solo `<h1>` por página; jerarquía de encabezados sin saltos; `alt` en toda imagen (`alt=""` si es decorativa).
 6. **Cero CSS y cero JavaScript en línea**, sin `<style>`, atributos `style` ni manejadores `onclick=""`. Única excepción: el snippet anti-parpadeo del tema en el `<head>`, que tiene que ser síncrono; no cambies su clave `"theme"`.
 7. **Enlaces a archivos de página** (`galeria.html`), nunca `index.html#seccion` para una página que existe. El logotipo enlaza a `index.html`.
-8. **Cada página incluye:** el snippet anti-parpadeo, el `<link>` de Google Fonts, el favicon `./static/img/favicon.svg`, la hoja `./static/css/output/tailwind.css`, el `<noscript>` de respaldo y `<script type="module" src="./static/js/index.js">` al final del `<body>`.
+8. **Cada página incluye:** el snippet anti-parpadeo, el `<link>` de Google Fonts, el favicon `./static/img/favicon.svg`, la hoja `./static/css/output/tailwind.css`, el `<noscript>` de respaldo, el snippet oficial de Cloudflare Web Analytics (RDA-013) y `<script type="module" src="./static/js/index.js">`. Los dos scripts van al final del `<body>`, en ese orden, y el snippet de Web Analytics es idéntico en todas las páginas, sin `defer` ni cambios.
 9. **Página nueva:** agrega su enlace en el nav de **todas** las páginas (lista de escritorio **y** menú móvil) y marca su estado activo en ella.
-10. **CSS:** consume los roles semánticos de `DESIGN.md` (`bg-background`, `text-main`, `text-accent`…), sin hex sueltos. Utilidades de Tailwind en el HTML para composición y espaciado; estilos repetidos, estados y animaciones como clases semánticas en `static/css/input/styles.css` (patrón `.reveal`, `.btn-outline`), el único lugar para CSS propio.
+10. **CSS:** consume los roles semánticos de `DESIGN.md` (`bg-background`, `text-main`, `text-accent`…), sin hex sueltos. Utilidades de Tailwind en el HTML para composición y espaciado; estilos repetidos, estados y animaciones como clases semánticas en `public/static/css/input/styles.css` (patrón `.reveal`, `.btn-outline`), el único lugar para CSS propio.
 11. **Mobile-first.** Verifica a 390, 768 y 1440 px, en claro y oscuro. Todo lo animado respeta `prefers-reduced-motion`.
-12. **JavaScript:** punto de entrada único `static/js/index.js`. Cada módulo exporta un `init*()` que se auto-protege (no hace nada si su HTML no está en la página) y se registra en `bootstrap()`. Imports con extensión `.js` y rutas relativas. El JS alterna **una clase de estado** (`is-visible`, `is-open`, `is-revealed`); la presentación vive en CSS. Sin `eval`. `localStorage` solo para la clave `"theme"`, siempre dentro de `try/catch`.
-13. **Recursos de terceros:** el sitio carga Google Fonts y Material Symbols. No agregues otros (scripts, fuentes, CDN, analítica) sin consulta. Nunca uses fuentes propietarias de otras marcas ni imites su identidad (detalle en `DESIGN.md`).
-14. **Imágenes:** `loading="eager"` solo en la imagen sobre el pliegue y `loading="lazy"` en el resto. Las fotografías propias van en `./static/img/` con nombres descriptivos en ASCII. No introduzcas imágenes con derechos de terceros sin confirmar su licencia.
+12. **JavaScript:** punto de entrada único `public/static/js/index.js`. Cada módulo exporta un `init*()` que se auto-protege (no hace nada si su HTML no está en la página) y se registra en `bootstrap()`. Imports con extensión `.js` y rutas relativas. El JS alterna **una clase de estado** (`is-visible`, `is-open`, `is-revealed`); la presentación vive en CSS. Sin `eval`. `localStorage` solo para la clave `"theme"`, siempre dentro de `try/catch`.
+13. **Recursos de terceros:** el sitio carga Google Fonts, Material Symbols y el beacon de Cloudflare Web Analytics (RDA-013). No agregues otros (scripts, fuentes, CDN, analítica) sin consulta. Nunca uses fuentes propietarias de otras marcas ni imites su identidad (detalle en `DESIGN.md`).
+14. **Imágenes:** `loading="eager"` solo en la imagen sobre el pliegue y `loading="lazy"` en el resto. Las fotografías propias van en `public/static/img/` (se enlazan como `./static/img/...` desde el HTML) con nombres descriptivos en ASCII. No introduzcas imágenes con derechos de terceros sin confirmar su licencia.
 
 ## 10. Estándares de calidad
 
@@ -151,14 +152,14 @@ Trabaja como un **desarrollador senior experto en HTML5 semántico, Tailwind CSS
 
 1. Lee el registro y la iteración activa (sección 4).
 2. Comprueba la definición de preparada (sección 13.1). Si no se cumple, no implementes: avisa al desarrollador qué falta.
-3. Propón el nombre de la rama de la iteración y espera aprobación antes de crearla.
+3. Antes de editar cualquier archivo, ejecuta `git branch --show-current`. Si la rama es `main`, detente: no edites ni marques la iteración `En curso`; propón el nombre `iteracion/XX-YY-descripcion-corta` (o `correccion/descripcion-corta`) y pide al desarrollador que cree la rama. Sigue solo cuando él confirme que existe y que estás en ella. La rama la crea el desarrollador.
 4. Sigue el plan técnico y las tareas de la iteración, aplicando los estándares de calidad (sección 10). Implementa solo lo descrito en los criterios de aceptación. Si detectas trabajo fuera de alcance, anótalo como propuesta en `registro-pendientes.md`; no lo hagas.
 5. Ejecuta la iteración completa. Resuelve por tu cuenta todo lo que puedas, incluidas las verificaciones contra producción con las herramientas que tengas permitidas. Pide datos al desarrollador solo si, después de intentarlo por todos los medios, no puedes obtenerlos: en ese caso completa la sección «Evidencia del desarrollador» de la iteración, según `_planificacion/README.md`.
 6. Verifica según la definición de terminado (sección 13.2).
 7. Escribe la bitácora en `_planificacion/10_epicas/<epica>/bitacoras/` con `_planificacion/plantillas/bitacora.md`, incluida su revisión: resultado frente al objetivo, qué se aprendió y qué cambia para lo que sigue.
 8. Actualiza en la misma pasada `registro-pendientes.md` (estado de la iteración, filas del backlog que cubrió, historial de una línea con enlace a la bitácora) y, si corresponde, `decisiones.md`, las auditorías y la línea base de producción. Si el cambio debe quedar en `DESIGN.md`, `AGENTS.md` o `README.md`, regístralo como propuesta (sección 2). No toques documentos que el trabajo no afectó.
 9. Deja la iteración en `En revisión` y entrega al desarrollador un resumen con los archivos nuevos y los modificados, y un mensaje de commit sugerido con el formato `Épica N - Iteración NN-NN: descripción`, en una sola línea de máximo 200 caracteres y en español de Chile; cuenta los caracteres antes de entregarlo. Por ejemplo: `Épica 1 - Iteración 01-03: agrega meta description, Open Graph y canonical en las cinco páginas`. El commit lo hace el desarrollador.
-10. Si era la última iteración de su épica, en la misma entrega cierra la épica y propón las iteraciones de la siguiente, según la sección 4.4 de `_planificacion/README.md`: bitácora de cierre, revisión como experto en el stack, propuesta con nombre y objetivo de cada iteración, y espera de aprobación. Con la aprobación, genera todas las iteraciones de la épica siguiente de una vez. El desarrollador también puede pedirlo en cualquier momento («planifica la siguiente épica» o `/siguiente-epica`).
+10. Si era la última iteración de su épica, en la misma entrega cierra la épica y propón las iteraciones de la siguiente, según la sección 4.4 de `_planificacion/README.md`: bitácora de cierre, revisión como experto en el stack, propuesta con nombre y objetivo de cada iteración, y espera de aprobación. Con la aprobación, genera todas las iteraciones de la épica siguiente de una vez. El desarrollador también puede pedirlo en cualquier momento («planifica la siguiente épica» o `/siguiente-epica`). Las épicas permanentes (como la Épica 06 · Ajustes continuos, RDA-011) no se cierran.
 
 En Claude Code, `/iteracion XX-YY` recorre estos pasos.
 

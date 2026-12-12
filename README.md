@@ -41,17 +41,20 @@ Todas las páginas comparten un único punto de entrada de JavaScript, que arran
 
 ```text
 /
-├── index.html · galeria.html · taller.html · clases.html · contacto.html   Las cinco páginas
+├── public/                            Lo único que se publica
+│   ├── index.html · galeria.html · taller.html · clases.html · contacto.html   Las cinco páginas
+│   ├── _headers · _redirects          Cabeceras y redirecciones de Cloudflare
+│   └── static/
+│       ├── css/input/styles.css       Tokens y componentes propios (fuente)
+│       ├── css/output/tailwind.css    Hoja compilada que se publica
+│       ├── img/                       Imágenes y favicon
+│       └── js/
+│           ├── index.js               Punto de entrada único
+│           ├── modules/               Un módulo por funcionalidad (tema, revelado, galería, contacto, menú)
+│           └── utils/                 Utilidades compartidas
 ├── tailwind.config.js · postcss.config.js                                  Configuración de los estilos
 ├── package.json · pnpm-lock.yaml                                           Dependencias de desarrollo
-├── static/
-│   ├── css/input/styles.css       Tokens y componentes propios (fuente)
-│   ├── css/output/tailwind.css    Hoja compilada que se publica
-│   ├── img/                       Imágenes y favicon
-│   └── js/
-│       ├── index.js               Punto de entrada único
-│       ├── modules/               Un módulo por funcionalidad (tema, revelado, galería, contacto, menú)
-│       └── utils/                 Utilidades compartidas
+├── wrangler.jsonc                     Configuración del Worker de Cloudflare
 ├── AGENTS.md · DESIGN.md · README.md
 ├── .claude/                       Permisos y protecciones para Claude Code
 └── _planificacion/                Producto, backlog, decisiones, auditorías, épicas e iteraciones
@@ -63,7 +66,7 @@ Node.js y pnpm para compilar los estilos, y un servidor HTTP local para ver el s
 
 ## 6. Cómo se publica
 
-Cloudflare sirve el repositorio como sitio estático: entrega las páginas, la hoja de estilos compilada y los módulos de JavaScript tal como están en el repositorio, con rutas relativas entre ellos.
+Cloudflare sirve la carpeta `public/` como sitio estático: entrega las páginas, la hoja de estilos compilada y los módulos de JavaScript tal como están en esa carpeta, con rutas relativas entre ellos. Lo que queda fuera de `public/` (documentos, configuración y planificación) no se publica.
 
 ## 7. Metodología de trabajo
 

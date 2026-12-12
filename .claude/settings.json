@@ -48,10 +48,10 @@
       "mcp__playwright__browser_wait_for",
       "mcp__playwright__browser_close",
 
-      "Edit(/*.html)",
-      "Edit(/static/js/**)",
-      "Edit(/static/css/input/**)",
-      "Edit(/static/img/**)",
+      "Edit(/public/*.html)",
+      "Edit(/public/static/js/**)",
+      "Edit(/public/static/css/input/**)",
+      "Edit(/public/static/img/**)",
       "Edit(/_planificacion/00_producto/producto.md)",
       "Edit(/_planificacion/00_producto/registro-pendientes.md)",
       "Edit(/_planificacion/00_producto/registro-archivo.md)",
@@ -108,7 +108,9 @@
       "Edit(/wrangler.json)",
       "Edit(/wrangler.jsonc)",
       "Edit(/_headers)",
-      "Edit(/_redirects)"
+      "Edit(/_redirects)",
+      "Edit(/public/_headers)",
+      "Edit(/public/_redirects)"
     ],
     "deny": [
       "Bash(npm install *)",
@@ -234,7 +236,7 @@
       "Edit(**/.env.prod)",
       "Edit(**/.env.dev)",
       "Edit(**/.env.preview)",
-      "Edit(/static/css/output/**)",
+      "Edit(/public/static/css/output/**)",
       "Edit(/pnpm-lock.yaml)",
       "Edit(/AGENTS.md)",
       "Edit(/DESIGN.md)",

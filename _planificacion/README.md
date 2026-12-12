@@ -52,6 +52,8 @@ Una subcarpeta por épica, con nombre descriptivo en ASCII (`epica-01-fundacion/
 
 Si el proyecto ya tenía código cuando se adoptó esta documentación, existe `epica-00-linea-base/`: describe lo que ya estaba construido, está `Terminada` y no lleva iteraciones ni carpeta de bitácoras. No se modifica; sirve de punto de partida para el backlog y la primera auditoría.
 
+Una épica puede ser **permanente** si una RDA lo decide (por ejemplo, la de ajustes continuos): su estado es `Permanente`, no tiene criterio de término ni bitácora de cierre, y cada iteración nueva se agrega a su tabla cuando el desarrollador la pide. No se cierra al terminar sus iteraciones ni cuenta como «épica siguiente» de otra.
+
 ### 2.3 `plantillas/`
 
 Las plantillas de los documentos que se crean durante el proyecto (sección 6). Son protegidas, como este archivo: ningún agente las edita, y un documento nuevo siempre parte de su plantilla.
@@ -115,7 +117,7 @@ Una iteración es una unidad de trabajo que se puede revisar de una vez: una ses
 
 ### 4.4 Cierre de una épica y planificación de la siguiente
 
-Se activa en dos casos: como paso final de la última iteración de una épica, o cuando el desarrollador lo pide («planifica la siguiente épica», o el comando `/siguiente-epica` en Claude Code). Si la épica todavía tiene iteraciones sin terminar, el agente lo dice y no la cierra.
+Se activa en dos casos: como paso final de la última iteración de una épica, o cuando el desarrollador lo pide («planifica la siguiente épica», o el comando `/siguiente-epica` en Claude Code). Si la épica todavía tiene iteraciones sin terminar, el agente lo dice y no la cierra. No se activa en una épica permanente (sección 2.2): al terminar su última iteración escrita, solo se actualiza el registro.
 
 1. **Bitácora de cierre.** El agente escribe `bitacoras/bitacora-XX-cierre.md` con la plantilla `plantillas/bitacora-cierre.md`: criterio de término comprobado con evidencia, hallazgos abiertos, decisiones del desarrollador y revisión al cierre (resultado, qué se aprendió y qué cambia en el backlog o en las épicas siguientes). En la definición de la épica solo enlaza ese archivo. Si la revisión cambia algo, lo aplica en el registro en la misma pasada; si justifica cambiar un documento protegido, registra la propuesta (sección 4.5).
 2. **Lectura.** Lee `AGENTS.md`, `README.md`, `DESIGN.md` si existe, la definición de la épica siguiente, el backlog, las especificaciones relacionadas y las RDA vigentes.
