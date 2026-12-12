@@ -142,6 +142,37 @@ Medición en producción después de desplegar `icon_names` (iteración 01-06), 
 - **Advertencia de CPU:** apareció en 0 de 15 corridas.
 - **Consola** (Playwright, nivel `warning`): en cada página, 1 error (`ERR_BLOCKED_BY_CLIENT` del *beacon*, el mismo de la sección 1.3) y 0 advertencias.
 
+### 1.8 Medición en Workers (producción, 2026-12-12, iteración 02-06)
+
+Medición del sitio servido desde el Worker `natalia-martinez`, con los mismos métodos de las secciones 1.2 y 1.7, para compararlo con la §1.7 (las anteriores se conservan). Detalle y comparación en [bitacora-02-06.md](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-06.md).
+
+- **Qué se midió:** el contenido de `cce9c7b` (último commit que tocó algo publicado; los posteriores, hasta `97a585d`, solo cambian `_planificacion/`). El HTML, el CSS y los 9 módulos JS publicados tienen el mismo SHA-256 que `git show HEAD:ruta`. Versión del Worker: `48a6eba2-6aa2-43dd-82ed-78b05b6481b5` (declarada por el desarrollador; el agente no puede consultarla). Recursos con `Cache-Control: public, max-age=0, must-revalidate`.
+- **Cambio esperado de peso:** desde el despliegue por Workers Builds el HTML y los módulos se sirven con LF; antes se subían con CRLF (inicio 25 341 → 24 940 B sin comprimir).
+- **DNS:** normal, sin `--resolve`. Comando de Lighthouse: el de la sección 1.6.
+
+**`woff2` por página** (Playwright 390 × 844, navegador cerrado entre páginas; bytes con `curl`, `Accept-Encoding: br, gzip`, sobre las URL que pidió Playwright):
+
+| Página | `woff2` §1.7 | `woff2` 02-06 |
+| :----- | ----: | ----: |
+| `/` | 143 752 | 143 752 |
+| `/galeria`, `/taller`, `/clases`, `/contacto` | 105 348 | 105 348 |
+
+**Lighthouse móvil.** Lighthouse 12.8.2, mediana de 3 corridas [mín.–máx.]. Corridas entre las 19:28 y las 19:33 UTC, en el orden inicio → contacto, repetido tres veces. 15 corridas con `exit=0` y `lighthouseVersion` 12.8.2 en las 15.
+
+| Página | Puntaje | FCP | LCP | CLS | TBT | Speed Index | Peso total (B) | Peticiones |
+| :----- | ------: | --: | --: | --: | --: | ----------: | -------------: | ---------: |
+| `/` | 81 [80–81] | 3,4 s [3,3–3,4] | 3,9 s [3,7–3,9] | 0,000 [0,000–0,000] | 0 ms [0–0] | 3,8 s [3,7–3,8] | 621 136 [621 135–621 137] | 29 |
+| `/galeria` | 86 [85–89] | 3,0 s [2,0–3,1] | 3,4 s [3,4–3,5] | 0,000 [0,000–0,000] | 0 ms [0–0] | 3,0 s [2,8–3,1] | 622 885 [622 855–622 910] | 25 |
+| `/taller` | 86 [85–89] | 3,0 s [2,0–3,0] | 3,4 s [3,3–3,4] | 0,000 [0,000–0,000] | 0 ms [0–2] | 3,7 s [3,4–3,8] | 275 723 [275 713–275 756] | 24 |
+| `/clases` | 90 [86–91] | 2,0 s [2,0–2,8] | 3,3 s [3,3–3,4] | 0,000 [0,000–0,000] | 0 ms [0–0] | 2,8 s [2,1–3,2] | 276 106 [276 105–276 111] | 24 |
+| `/contacto` | 88 [88–91] | 3,0 s [2,0–3,0] | 3,2 s [3,0–3,2] | 0,000 [0,000–0,000] | 0 ms [0–17] | 3,0 s [2,8–3,0] | 200 506 [200 462–200 511] | 22 |
+
+- **Advertencia de CPU** («The tested device appears to have a slower CPU than Lighthouse expects»): apareció en 0 de 15 corridas (`runWarnings` vacío en las 15; `benchmarkIndex` entre 1 207 y 1 899).
+- **Consola** (Playwright, nivel `warning`, 390 × 844): en cada página, 1 error (`ERR_BLOCKED_BY_CLIENT` del *beacon*, el mismo de la sección 1.3) y 0 advertencias.
+- **Peso total:** con la regla de rangos de la iteración, galería, taller y clases pesan más que en §1.7 (+905, +988 y +1 045 B, +0,15 % a +0,38 %); inicio y contacto pesan menos (−37 y −126 B). La causa no está establecida.
+- **Peticiones:** 29, 25, 24, 24 y 22 (§1.7: 30, 25, 24, 24 y 23): una menos en inicio y contacto.
+- **Datos de campo de Web Analytics:** no se usan como línea base ni como comparación (mezclan el servicio por Pages y por Workers, y tienen muy pocas muestras).
+
 ## 2. Lo que no se pudo medir
 
 - **INP: sin datos.** Necesita interacción de personas reales (datos de campo), y Lighthouse no lo mide. Tampoco hay cifra del desarrollador al 2026-12-10. Si más adelante aparece en el panel de Cloudflare Web Analytics, se agrega con su fecha y su fuente.

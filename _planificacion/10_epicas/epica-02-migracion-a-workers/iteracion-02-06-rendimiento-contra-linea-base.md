@@ -1,7 +1,7 @@
 # Iteración 02-06 · Rendimiento en Workers contra la línea base
 
 - **Épica:** 02 · Migración a Cloudflare Workers y Web Analytics
-- **Estado:** Pendiente
+- **Estado:** En curso
 - **Rama sugerida:** iteracion/02-06-rendimiento-contra-linea-base
 - **Depende de:** 02-05
 - **Especificación:** —
@@ -50,10 +50,10 @@ Medir el sitio servido desde Workers con los mismos métodos de la línea base �
 
 ## Criterios de aceptación
 
-- [ ] 15 corridas de Lighthouse 12.8.2 con `exit=0` y el comando de la 01-06; mediana de 3 por página registrada en §1.8.
-- [ ] Ninguna métrica de Lighthouse (puntaje, FCP, LCP, CLS, TBT, Speed Index) queda como «empeoró» frente a §1.7; las de rangos solapados quedan como «no concluyente», sin afirmar mejora ni empeoramiento.
-- [ ] Peso total y peticiones (Lighthouse) por página iguales o menores que §1.7, o con rangos solapados.
-- [ ] `woff2` por página igual al de §1.7 (143 752 B en el inicio y 105 348 B en las otras cuatro), medido con `curl`.
+- [x] *(cumplido)* 15 corridas de Lighthouse 12.8.2 con `exit=0` y el comando de la 01-06; mediana de 3 por página registrada en §1.8. Evidencia: 15 de 15 `exit=0` y `lighthouseVersion` 12.8.2, 0 advertencias de CPU ([bitácora 02-06](bitacoras/bitacora-02-06.md)).
+- [x] *(cumplido)* Ninguna métrica de Lighthouse (puntaje, FCP, LCP, CLS, TBT, Speed Index) queda como «empeoró» frente a §1.7; las de rangos solapados quedan como «no concluyente», sin afirmar mejora ni empeoramiento. Evidencia: las 30 comparaciones quedan no concluyentes.
+- [ ] *(incumplido)* Peso total y peticiones (Lighthouse) por página iguales o menores que §1.7, o con rangos solapados. Evidencia: peticiones 29, 25, 24, 24 y 22 (cumplen); peso total mayor con rangos que no se tocan en galería (+905 B), taller (+988 B) y clases (+1 045 B), menor en inicio (−37 B) y contacto (−126 B). Causa sin establecer; decide el desarrollador.
+- [x] *(cumplido)* `woff2` por página igual al de §1.7 (143 752 B en el inicio y 105 348 B en las otras cuatro), medido con `curl`. Evidencia: 143 752 y 105 348 B exactos.
 
 ## Riesgos
 
