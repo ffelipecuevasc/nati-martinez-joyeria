@@ -1,13 +1,13 @@
 # Iteración 02-05 · Despliegue en Workers y cambio de DNS
 
 - **Épica:** 02 · Migración a Cloudflare Workers y Web Analytics
-- **Estado:** En revisión
+- **Estado:** Terminada
 - **Rama sugerida:** iteracion/02-05-despliegue-workers-y-dns
 - **Depende de:** 02-03, 02-04
 - **Especificación:** —
 - **Reglas de negocio:** —
 - **RDA relacionadas:** RDA-003 (queda reemplazada), RDA-012 (se acepta), RDA-013 (Web Analytics con *snippet* manual, ya aceptada), RDA-014 (Workers Builds desde `main`, decidida el 2026-12-12: revierte el despliegue manual)
-- **Hallazgos que cierra:** AUD-01-010
+- **Hallazgos que cierra:** AUD-01-010 *(cerrado el 2026-12-12 con la evidencia de producción de esta iteración; ver la [bitácora de cierre 4](bitacoras/bitacora-02-05-cierre-4.md))*
 
 ## Objetivo
 
@@ -73,7 +73,7 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 1. Ejecutar el corte con el guion de «Evidencia del desarrollador»: (a) despliegue sin dominio y comprobación en el panel; (b) quitar los dos dominios de Pages; (c) `wrangler deploy` con `routes`; (d) mediciones inmediatas, con la hora de inicio y de término de la interrupción.
 2. Dar el OK al diff de `routes` y commitear el cambio antes del paso (c).
 3. Mantener el sitio `nataliamartinez.cl` en «JS Snippet» y el sitio de Pages sin tocar (su historial queda en su panel).
-4. Tras el corte, visitar `/contacto` y `/zz-prueba-dominio` en el navegador y, al día siguiente, revisar en el panel que Web Analytics registra visitas después del cambio.
+4. Tras el corte, visitar `/contacto` y `/zz-prueba-dominio` en el navegador y, al día siguiente, revisar en el panel que Web Analytics registra visitas después del cambio. *(Seguimiento sugerido, no bloqueante, por decisión del 2026-12-12.)*
 5. Después de la verificación del agente y de al menos 24 h de visitas en el sitio `nataliamartinez.cl`, decidir entre borrar y desconectar el proyecto de Pages, sabiendo que borrarlo podría eliminar su sitio de Web Analytics y su historial (no verificado), y aplicarlo.
 
 ## Criterios de aceptación
@@ -95,7 +95,7 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 - [x] *(cumplido)* `*.workers.dev` del Worker no sirve el sitio: responde un código distinto de `200`, o `301`/`308` al canónico (`curl`). *`natalia-martinez.felipe-cuevas.workers.dev` → `404`; el panel muestra `workers.dev` desactivado (declarado).*
 - [x] *(cumplido)* Los seis documentos internos no devuelven su contenido real, medidos **solo después del cambio de DNS** con la regla de medición del plan técnico (cierra el criterio (b) y el riesgo aceptado de la 02-02, con el vencimiento del 2026-12-18 01:49:46 UTC si corresponde); y `tailwind.css` (referencia `415e474d…d6e0`, 31 910 B) y los 9 módulos JS publicados tienen el mismo SHA-256 que el repositorio. *Medido el 2026-12-12 sobre el despliegue manual `e36b7a33`; se repite tras el merge (criterio de Workers Builds, abajo).*
 - [x] *(cumplido)* Consola de las cinco páginas sin errores propios del sitio (solo el *beacon* bloqueado por `--allowed-origins`, como en la línea base §1.3), y el *beacon* aparece exactamente una vez en el HTML publicado de cada página después del DNS (el de Pages ya no se inyecta; token `c03f3b12…4667`). *Beacon: 1 por página, `c03f3b12` = 1, `14df16cd` = 0. Consola medida el 2026-12-12 15:25 UTC con el DNS normal, Playwright 390 × 844: un solo mensaje por página, `net::ERR_BLOCKED_BY_CLIENT` del `beacon.min.js`; el correo de contacto se ve completo ([bitácora de cierre](bitacoras/bitacora-02-05-cierre.md)).*
-- [ ] *(abierto)* Web Analytics registra visitas después del cambio de dominio en el sitio `nataliamartinez.cl` (evidencia del desarrollador, panel): visita a una página real revisada en Page views, y la ruta inexistente `/zz-prueba-dominio` como control negativo tras el DNS (no debería aparecer). *Lo revisa el desarrollador en el panel, hoy y mañana. Panel del Worker (declarado): Metrics no está disponible para Workers solo con estáticos; Web Analytics es la única fuente de visitas.*
+- [x] *(cumplido por decisión)* Web Analytics registra visitas después del cambio de dominio en el sitio `nataliamartinez.cl` (evidencia del desarrollador, panel): visita a una página real revisada en Page views, y la ruta inexistente `/zz-prueba-dominio` como control negativo tras el DNS (no debería aparecer). *Cerrado con evidencia indirecta por decisión del desarrollador (2026-12-12), que acepta que **no se probó** el registro de visitas posteriores al corte. Evidencia: (1) el *beacon* aparece una vez por página con el token `c03f3b12` en producción tras el corte (`curl` del agente, 2026-12-12 17:48 UTC); (2) el mismo mecanismo ya contó una visita antes del corte (02-04, `/zz-prueba-dos`); (3) el panel registra el host `nataliamartinez.cl`. Panel declarado (5 PDF, 11/12 a 12/12/2026, capturados el 12/12 a las 14:57 y 14:58 hora local, sin filtro horario): 5 Visits y 5 Page views, `/` 3 y `/zz-prueba-dos` 2; no aparecen `/contacto` ni `/zz-prueba-dominio`. **Límite:** los PDF no tienen resolución horaria, así que no distinguen vistas anteriores al corte (14:31 UTC) de posteriores; no hay prueba de visitas posteriores al corte ni un control negativo concluyente (no se sabe si `/zz-prueba-dominio` se visitó). Riesgo aceptado por el desarrollador; la revisión de Page views queda como seguimiento sugerido, no bloqueante. Detalle en la [bitácora de cierre 4](bitacoras/bitacora-02-05-cierre-4.md).*
 - [x] *(cumplido por decisión)* (ajustado) El despliegue previo sin dominio (paso (a)) se hizo, con la salida de `wrangler` guardada, y la interrupción quedó anotada con su hora de inicio y de término. *Salida de (a) guardada: `No targets deployed`, versión `3eedec51-…`. La comprobación en el panel no se hizo en su momento; el desarrollador da el criterio por cumplido (2026-12-12). Panel, Deployments (declarado): `e36b7a33` (activa) y `3eedec51`, ambas Ready, Manually deployed, Wrangler, «2h ago». Sin paso (b): la interrupción va del borrado de Pages (~23:30 del 11, hora local) al deploy de (c) (11:31 del 12), unas 12 h, declarada y sin sondeo.*
 - [x] *(incumplido aceptado)* (ajustado) ~~El proyecto de Pages sigue existiendo hasta la verificación y 24 h de visitas.~~ *Motivo: desviación; el desarrollador lo borró antes del corte. Destino: ninguno, queda registrado; el historial del sitio de Web Analytics de Pages puede haberse perdido (no verificado).*
 - [x] *(cumplido)* (ajustado) `https://natalia-martinez.pages.dev/` no sirve el sitio. *`nslookup … 1.1.1.1` → `Non-existent domain`; `curl` → `000`.*
@@ -243,7 +243,7 @@ curl -s https://nataliamartinez.cl/ | grep -o 'beacon.min.js' | wc -l
 3. **Dato:** salidas de las mediciones inmediatas del paso (d) · **Para qué criterio:** redirecciones, cabeceras y *beacon* · **Cómo obtenerlo:** ejecuta los comandos del paso (d) y pégalos.
    - **Respuesta:** llegó el texto `[pegar]`, sin salidas. Las reemplazan las mediciones del agente del 2026-12-12 14:55 UTC ([bitácora](bitacoras/bitacora-02-05.md)).
 4. **Dato:** visitas registradas en Web Analytics después de la hora del corte, en el sitio `nataliamartinez.cl`, y que `/zz-prueba-dominio` no aparece · **Para qué criterio:** Web Analytics registra visitas · **Cómo obtenerlo:** Analytics & Logs → Web Analytics → sitio → filtra desde la hora del corte y anota el número de visitas de página y la ruta (sin datos personales).
-   - **Respuesta:** pendiente (2026-12-12): el desarrollador revisa Page views hoy y mañana.
+   - **Respuesta:** declarado (2026-12-12), 5 PDF del panel de Web Analytics del sitio `nataliamartinez.cl`, rango 11/12/2026 a 12/12/2026, capturados a las 14:57 y 14:58 (hora local), sin filtro horario: Visits 5 y Page views 5; rutas `/` 3 y `/zz-prueba-dos` 2; host `nataliamartinez.cl` 5; origen directo 5; navegadores Chrome 3 (159 ×2, 158 ×1) y MobileSafari 16.5 ×2; SO Windows 2, iOS 2, Linux 1; países Brasil 4 y Estados Unidos 1. Datos de campo (RUM, solo 5 vistas): carga P75 3 791 ms, FCP P75 2 908 ms, LCP P75 2 064 ms (únicas muestras: `/zz-prueba-dos`, 2), INP sin datos, CLS 0. No aparecen `/contacto` ni `/zz-prueba-dominio`. Los PDF no distinguen vistas anteriores al corte (14:31 UTC) de posteriores. Ver el criterio de Web Analytics.
 5. **Dato:** subdominio `*.workers.dev` de la cuenta · **Para qué criterio:** `*.workers.dev` no sirve el sitio · **Cómo obtenerlo:** es el `<subdominio>` de `<subdominio>.workers.dev` que muestra el panel de Workers y Pages; pásalo sin más datos de la cuenta.
    - **Respuesta:** `felipe-cuevas`.
 6. **Dato:** decisión sobre el proyecto de Pages (borrar o desconectar) aplicada · **Para qué criterio:** comportamiento de `pages.dev` · **Cómo obtenerlo:** tras la verificación del agente y al menos 24 h de visitas, aplica la opción elegida y avisa al agente para que mida su código HTTP.
@@ -275,3 +275,9 @@ curl -s https://nataliamartinez.cl/ | grep -o 'beacon.min.js' | wc -l
 3. **RDA-014:** pasa a `Aceptada` tras la verificación del agente ([bitácora de cierre 3](bitacoras/bitacora-02-05-cierre-3.md)).
 4. **Comentario de `compatibility_date` en `wrangler.jsonc`:** no se aplica; queda para la 02-06 (tarea 8) para no provocar otro despliegue ahora.
 5. **Estado:** queda en `En revisión`. Solo Web Analytics sigue `(abierto)`: cuando el desarrollador confirme Page views, se propone `Terminada`.
+
+### Decisión del desarrollador del 2026-12-12 (cierre 4)
+
+1. **Web Analytics:** cierra la 02-05 con evidencia indirecta, aceptando que no se probó el registro de visitas posteriores al corte. El criterio queda *(cumplido por decisión)*; la revisión de Page views es un seguimiento sugerido y no bloquea.
+2. **Estado:** `Terminada` el 2026-12-12 (sin ningún criterio `(abierto)`). La Épica 02 sigue `En curso`: falta la 02-06.
+3. **AUD-01-010:** cerrado con la evidencia de producción de esta iteración ([bitácora de cierre 4](bitacoras/bitacora-02-05-cierre-4.md)).

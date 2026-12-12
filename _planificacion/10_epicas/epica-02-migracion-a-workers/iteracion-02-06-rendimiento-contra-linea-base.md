@@ -41,7 +41,7 @@ Medir el sitio servido desde Workers con los mismos métodos de la línea base �
 
 1. Confirma con `curl` que el canónico responde desde el Worker (criterios de la 02-05 vigentes) y anota el commit desplegado.
 2. Pide aprobación para `pnpm dlx lighthouse@12.8.2` y ejecuta las 15 corridas (3 por página); comprueba `exit=0` y `lighthouseVersion` 12.8.2 en cada JSON.
-3. Calcula mediana y rango por página de puntaje, FCP, LCP, CLS, TBT, Speed Index, peso total y peticiones.
+3. Calcula mediana y rango por página de puntaje, FCP, LCP, CLS, TBT, Speed Index, peso total y peticiones. **No uses los datos de campo de Web Analytics (RUM) como línea base ni como comparación:** el panel (declarado el 2026-12-12) mezcla el servicio por Pages y por Workers y tiene muy pocas muestras (5 vistas; carga P75 3 791 ms, FCP P75 2 908 ms, LCP P75 2 064 ms con solo 2 muestras, INP sin datos). La referencia sigue siendo la medición de laboratorio de `linea-base-produccion.md` §1.7.
 4. Mide el `woff2` por página con Playwright y `curl`.
 5. Agrega la sección 1.8 a la línea base y escribe la comparación en la bitácora con la regla de arriba.
 6. Si es la última iteración pendiente de la épica, sigue con el cierre (AGENTS.md §11.10); si no, actualiza el registro.
