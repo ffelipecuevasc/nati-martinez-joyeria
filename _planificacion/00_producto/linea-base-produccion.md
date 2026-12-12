@@ -18,6 +18,8 @@ Cifras reales de producción contra las que se compara toda corrección u optimi
 | `https://natalia-martinez.pages.dev/` | 200 | No redirige: sirve el sitio completo en su propio dominio |
 | `https://nataliamartinez.cl/galeria.html` | 308 | `https://nataliamartinez.cl/galeria` (Cloudflare Pages quita `.html`) |
 
+**Actualización 2026-12-12 (Worker, 02-05, `curl --resolve` a 104.21.6.9):** `/` → `200`; `www` → `301` `https://nataliamartinez.cl/`; `http://` → `301` `https://nataliamartinez.cl/`; `natalia-martinez.pages.dev` → no existe (NXDOMAIN); `natalia-martinez.felipe-cuevas.workers.dev` → `404`; los cinco `.html` y `/galeria/` → `308` a la URL limpia (`public/_redirects`); ruta inexistente → `404` sin cuerpo; `/index` y `/index/` → `307`; `/galeria.html/` y `/Galeria` → `404`. Recursos con `Cache-Control: public, max-age=0, must-revalidate` (antes `max-age=14400`). Detalle en la [bitácora 02-05](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-05.md).
+
 ### 1.2 Peticiones y peso transferido por página (carga inicial a 390 px, 2026-12-10)
 
 Peticiones: Playwright, incluida la petición bloqueada al *beacon* de Cloudflare. Bytes: suma con `curl` de los recursos que pidió el navegador, en bytes del cuerpo comprimido. No incluye las imágenes diferidas (`lazy`) que solo se piden al desplazarse ni el *beacon*.

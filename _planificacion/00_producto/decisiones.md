@@ -6,7 +6,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 | :-- | :----- | :----- |
 | RDA-001 | Nivel de proceso | Aceptada |
 | RDA-002 | Stack: HTML, Tailwind CSS 3.4 y JavaScript sin frameworks | Aceptada |
-| RDA-003 | Hosting en Cloudflare Pages con el CSS compilado versionado | Aceptada |
+| RDA-003 | Hosting en Cloudflare Pages con el CSS compilado versionado | Reemplazada por RDA-012 |
 | RDA-004 | Configuración de Tailwind en ESM con alias de compatibilidad | Aceptada |
 | RDA-005 | Paleta v2, roles semánticos y filetes centralizados | Aceptada |
 | RDA-006 | Tipografía: se mantienen Playfair Display, Cinzel y Montserrat | Aceptada |
@@ -15,7 +15,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 | RDA-009 | Refinamiento visual del sitio sin cambiar estructura, paleta ni tipografía | Aceptada |
 | RDA-010 | Sitio publicable en la carpeta `public/` | Aceptada |
 | RDA-011 | Épica 06 permanente para ajustes menores | Aceptada |
-| RDA-012 | Hosting en Cloudflare Workers con recursos estáticos | Propuesta |
+| RDA-012 | Hosting en Cloudflare Workers con recursos estáticos | Aceptada |
 | RDA-013 | Web Analytics con *snippet* manual versionado en el HTML | Aceptada |
 
 ---
@@ -47,7 +47,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 ## RDA-003 · Hosting en Cloudflare Pages con el CSS compilado versionado
 
 - **Fecha:** 2026-12-08
-- **Estado:** Aceptada
+- **Estado:** Reemplazada por RDA-012
 
 **Contexto:** el sitio está publicado en Cloudflare Pages, según confirmó el desarrollador. La documentación anterior nombraba GitHub Pages y una futura migración a Netlify; ninguna de las dos está vigente.
 **Decisión:** Cloudflare Pages como hosting de producción. El CSS compilado (`static/css/output/tailwind.css`) se versiona en el repositorio y se publica tal cual. Rutas relativas en todo el sitio.
@@ -55,6 +55,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Consecuencias:** el agente nunca despliega ni ejecuta `wrangler`. Queda por confirmar si el proyecto de Cloudflare Pages ejecuta un comando de compilación o publica el repositorio sin compilar, y cuál es el dominio de producción: PENDIENTE_DESARROLLADOR. La migración a Cloudflare Workers con Web Analytics se trabaja en la Épica 02 y se registrará como una RDA nueva que reemplace a esta.
 **Actualización 2026-12-10:** el desarrollador confirmó que el proyecto de Cloudflare Pages ejecuta el comando de compilación `pnpm run build`; el directorio de salida se documenta en la iteración 02-01. El dominio canónico es `https://nataliamartinez.cl` (iteración 01-02). En la Épica 02 el sitio pasa a la carpeta `public/` (02-02) y `wrangler` lo ejecuta solo el desarrollador.
 **Actualización 2026-12-11:** la iteración 02-02 mueve el sitio a `public/` (RDA-010): el CSS compilado versionado pasa a `public/static/css/output/tailwind.css` y Pages debe publicar solo `public`. La decisión de hosting no cambia hasta la RDA de la migración a Workers ([bitácora 02-02](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-02.md)).
+**Actualización 2026-12-12:** reemplazada por RDA-012. El dominio se sirve desde el Worker desde el deploy del commit `e16c891`, y el proyecto de Pages se borró el 2026-12-11 ([bitácora 02-05](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-05.md)).
 
 ---
 
@@ -170,13 +171,14 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 ## RDA-012 · Hosting en Cloudflare Workers con recursos estáticos
 
 - **Fecha:** 2026-12-11
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 
 **Contexto:** RDA-003 fija Cloudflare Pages como hosting y la RDA-010 dejó el sitio publicable en `public/`. La Épica 02 migra el sitio a un Worker de recursos estáticos para tener la configuración versionada en el repositorio (AUD-01-010), y la iteración 02-01 inventarió lo que Pages y la zona hacen hoy ([bitácora 02-01](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-01.md)).
 **Decisión (propuesta, decidida por el desarrollador el 2026-12-11):** `wrangler.jsonc` en la raíz, sin `main` (solo recursos estáticos): `name` `natalia-martinez`, `assets.directory` `./public`, `html_handling` `auto-trailing-slash`, `not_found_handling` `404-page`, `workers_dev` `false` y `preview_urls` `false`. `routes` con `custom_domain` no va aquí: se agrega en la 02-05 junto al cambio de DNS. No se reproducen `Access-Control-Allow-Origin: *` ni la cabecera `Link` de *preconnect* que hoy envía Pages. Medido en `wrangler dev` (2026-12-11): Workers no envía `nosniff` ni `referrer-policy` y redirige con `307`. Por eso se agregan `public/_headers` (esas dos cabeceras para todas las rutas, sin `Cache-Control`) y `public/_redirects` (9 reglas en `308`, sin comodines: los 4 `.html`, `/index.html` y las 4 URL con barra final). Remedidos en `wrangler dev` (2026-12-11 19:34 UTC): las 9 redirecciones responden `308` a la URL limpia y terminan en `200` sin bucles (`_redirects` prevalece sobre `html_handling`), las dos cabeceras llegan en todas las rutas medidas, y ninguno de los dos archivos se sirve. El `wrangler deploy --dry-run` con `wrangler@4.172.1` terminó sin errores (salida del desarrollador, 2026-12-11). Versión de `wrangler`: `4.172.1` y `compatibility_date` `2026-12-07`, elegidas por el desarrollador el 2026-12-11. La fecha es una inferencia del número de `workerd` (1.20261207.1) que trae esa versión, sin comprobarla ejecutando `wrangler`; si `wrangler dev` la ajusta, se corrige.
 **Alternativas consideradas:** `not_found_handling` `none` (el agente la recomendaba: `404` real sin depender de un archivo) y `single-page-application` (reproduce el `200` con el inicio de hoy), descartadas; reproducir `Access-Control-Allow-Origin: *` y `Link`, descartado porque ningún otro origen consume los recursos y el HTML ya tiene sus `<link rel="preconnect">`. Versión `4.173.1` de `wrangler`, la estable del momento: descartada porque exige Node ≥ 22.19.0 y el build actual de Pages usa Node 22.13.0; la `4.172.1` exige ≥ 22.12.0 y lleva unas 43 horas más en el registro. Aceptar el `307` de Workers (opción A), descartada por el desarrollador: se prefiere conservar el `308` actual.
 **Consecuencias:** al aceptarse en la 02-05, reemplaza a RDA-003. Con `404-page`, Workers busca el `404.html` más cercano (según la documentación consultada); como esa página no se crea en esta iteración, qué responde Workers sin el archivo se mide en `wrangler dev` y, si no es un `404` real, se vuelve a decidir. La página 404 propia queda como propuesta fuera de alcance, con impacto en las Épicas 04, 05 y 06. La Épica 05 cambia `assets.directory` a `./dist` (05-01). Con `wrangler@4.172.1` (Node ≥ 22.12.0), el build actual de Pages (Node 22.13.0) la cumple sin subir `NODE_VERSION`; la `4.173.1` exigiría ≥ 22.19.0. Si más adelante se sube de versión, hay que revisar el Node del despliegue (02-05, si es con Workers Builds). **Cambio de comportamiento visible (aceptado por el desarrollador el 2026-12-11):** hoy, una ruta inexistente muestra el inicio con `200`; con `404-page` y sin `404.html`, Workers respondió `404` sin cuerpo ni `Content-Type` en `wrangler dev`, es decir, una página en blanco. Se midió en local, no en producción, y no se crea `404.html` en esta iteración. El `Content-Type` de los `.js` pasa de `application/javascript` (Pages) a `text/javascript; charset=utf-8` (Workers): cambio benigno. Al fusionar a `main`, el proyecto de Pages (que sirve hoy el sitio desde `public/`) también procesa `public/_headers` y `public/_redirects` según su documentación; `wrangler.jsonc` en la raíz tiene un efecto en Pages que la documentación no describe.
 **Actualización 2026-12-12 (decisiones del desarrollador para la 02-05; la RDA sigue en `Propuesta` hasta que el corte se verifique):** `routes` con `custom_domain: true` para `nataliamartinez.cl` y `www.nataliamartinez.cl` (el diff se muestra al desarrollador y no se aplica sin su OK); el despliegue es manual, `pnpm dlx wrangler@4.172.1 deploy`, sin Workers Builds por ahora. Antes del corte solo se despliega el Worker sin dominio y se comprueba en el panel, sin `curl`. Alternativas descartadas: un subdominio de prueba con `custom_domain`; `workers_dev: true` por un despliegue; `www` como registro DNS proxied suelto; Workers Builds (por ahora). Si la cabecera `Link` llega en el Worker se registra con su valor y decide el desarrollador (en Pages volvió tras la 02-04, causa desconocida); `Access-Control-Allow-Origin` sigue sin esperarse. El proyecto de Pages se borra o desconecta al final, después de la verificación y de al menos 24 h de visitas en el sitio `nataliamartinez.cl`; borrarlo podría eliminar su sitio de Web Analytics y su historial (no verificado), y el desarrollador decide entonces entre borrar y desconectar.
+**Actualización 2026-12-12 (02-05, aceptada):** el Worker sirve `nataliamartinez.cl` y `www` como `custom_domain` (commit `e16c891`, versión `e36b7a33-…`) y reemplaza a RDA-003. Medido con `curl`: URL limpias `200`; las 9 redirecciones `308`; `nosniff` y `referrer-policy` una vez; sin `ACAO` ni `Link`; `*.workers.dev` `404`; `pages.dev` inexistente. Desviaciones: Pages se borró antes del corte (sin reversión); los recursos llegan con `max-age=0, must-revalidate` y no con 14400; la ofuscación de correos de la zona no actúa; `/index` y `/index/` dan `307`, y `/galeria.html/` y `/Galeria` dan `404`. Las decide el desarrollador. La `compatibility_date` sigue sin confirmar ([bitácora 02-05](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-05.md)).
 
 ---
 
