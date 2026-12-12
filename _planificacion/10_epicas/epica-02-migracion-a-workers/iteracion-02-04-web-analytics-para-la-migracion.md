@@ -1,7 +1,7 @@
 # Iteración 02-04 · Cloudflare Web Analytics decidido para la migración
 
 - **Épica:** 02 · Migración a Cloudflare Workers y Web Analytics
-- **Estado:** En revisión
+- **Estado:** Terminada
 - **Rama sugerida:** iteracion/02-04-web-analytics-para-la-migracion
 - **Depende de:** 02-01
 - **Especificación:** —
@@ -40,7 +40,8 @@ Consecuencias que se anotan a propósito:
 
 - El historial del sitio de Pages queda en su propio panel; el sitio `nataliamartinez.cl` parte de cero.
 - El *snippet* manual también mide a visitantes de la UE, que el modo anterior («excluding visitor data in the EU») excluía.
-- **Traslape hasta la 02-05:** mientras Pages siga sirviendo el dominio, inyecta su propio *beacon*, así que tras fusionar esta iteración cada página tendrá dos (el del sitio de Pages y el manual). No es un defecto. No se sabe cuál prevalece ni si ambos sitios registran las mismas visitas: se mide el HTML publicado tras la fusión y la confirmación de datos en el sitio `nataliamartinez.cl` pasa a la 02-05, salvo que el panel ya los muestre.
+- **Traslape hasta la 02-05:** mientras Pages siga sirviendo el dominio, inyecta su propio *beacon*, así que cada página tiene dos (el manual y el del sitio de Pages). No es un defecto. Medido en producción el 2026-12-12 (`bitacora-02-04-produccion.md`): el manual va antes de `index.js` y el de Pages, con `defer`, después.
+- **Datos del sitio `nataliamartinez.cl` (criterio de esta iteración, cumplido):** En una prueba del desarrollador (declarada por él, 2026-12-12), una visita desde su navegador, sin bloqueador, a `https://nataliamartinez.cl/zz-prueba-dos` con Pages sirviendo y las dos etiquetas presentes: unos 10 minutos después la ruta apareció solo en el sitio `nataliamartinez.cl` (`c03f3b12…`) y no en el sitio de Pages (`14df16cd…`). Es una sola prueba y no se generaliza: lo observado es que, en esa visita, el *snippet* manual contó y el de Pages no. El desarrollador declara que el sitio de Pages dejó de contar desde el despliegue; su historial queda en su propio panel.
 
 ## Alcance y entregables
 
@@ -60,7 +61,7 @@ Consecuencias que se anotan a propósito:
 - **Duplicado:** una página del repositorio lleva exactamente un *beacon*. En producción, mientras Pages inyecte el suyo, habrá dos hasta el cambio de DNS; después del cambio, uno (02-05).
 - **Token:** el token de Web Analytics es público (va en el HTML de cualquier sitio que lo use); no es un secreto. En la documentación se abrevia (`c03f3b12…4667`); el HTML lleva el completo.
 - **Rendimiento:** el *beacon* ya está en la línea base §1.7 (Lighthouse lo cuenta en peso y peticiones). Mantenerlo permite comparar la 02-06 sin ajustes.
-- **CSS:** `pnpm run build` agrega `.static{position:static}` (24 B) porque Tailwind lee la palabra `static` de `static.cloudflareinsights.com` como una clase. No tiene efecto visual (es el valor por defecto) y no hay elementos con esa clase. Evitarlo exigiría un `blocklist` en `tailwind.config.js` (consulta previa); no se hizo.
+- **CSS:** `pnpm run build` agrega `.static{position:static}` (24 B) porque Tailwind lee la palabra `static` de `static.cloudflareinsights.com` como una clase. No tiene efecto visual (es el valor por defecto) y no hay elementos con esa clase. El desarrollador la aceptó el 2026-12-12 (sin `blocklist`, sin tocar `tailwind.config.js`): observación cerrada. El SHA-256 de referencia del CSS pasa a `415e474d…d6e0` (31 910 B; la anterior, `e681b79f…3cc6`).
 
 ## Tareas
 
@@ -70,14 +71,16 @@ Consecuencias que se anotan a propósito:
 4. Verifica en local: una etiqueta `static.cloudflareinsights.com/beacon.min.js` por página (`curl` y conteo) y consola de Playwright solo con el *beacon* bloqueado por `--allowed-origins`.
 5. Documenta el traslape y escribe en la bitácora los pasos que el desarrollador seguirá en la 02-05.
 6. Registra la propuesta a `AGENTS.md` (P-012) y ajusta la 02-05.
-7. Tras la fusión del desarrollador, mide con `curl` el *beacon* en producción y registra el conteo real en `bitacora-02-04-produccion.md`.
+7. Tras la publicación, mide con `curl` el *beacon* en producción y registra el conteo real en `bitacora-02-04-produccion.md` (hecho el 2026-12-12).
+8. Incorpora la prueba del desarrollador en el panel y cierra la iteración (hecho el 2026-12-12).
 
 ## Tareas del desarrollador
 
 1. Dejar el sitio `nataliamartinez.cl` en «Enable with JS Snippet installation». **Hecho el 2026-12-11.**
 2. Mantener ese modo (no volver a «Automatic setup»: volvería la inyección automática y el *beacon* se duplicaría).
 3. No eliminar el sitio de Web Analytics del proyecto de Pages ni el proyecto: conservan el historial y la reversión de la 02-05.
-4. Revisar la iteración y fusionarla a `main`. Después, avisar al agente para que mida el HTML publicado.
+4. Revisar la iteración y publicarla. **Hecho:** el trabajo se commiteó directamente en `main` (`031ceb3`), sin rama de iteración, y Pages lo desplegó; después se creó la rama `iteracion/02-04-web-analytics-para-la-migracion` para este cierre.
+5. Probar en el panel qué sitio cuenta una visita durante el traslape. **Hecho el 2026-12-12** (resultado arriba).
 
 ## Criterios de aceptación
 
@@ -87,13 +90,14 @@ Consecuencias que se anotan a propósito:
 - [x] El traslape está documentado (decisión de arriba y bitácora) y la confirmación de datos en el sitio `nataliamartinez.cl` pasa a la 02-05.
 - [x] Pasos para la 02-05 escritos en la bitácora, con el momento de cada uno respecto del cambio de dominio y la verificación que los comprueba, y la 02-05 ajustada.
 - [x] Propuesta P-012 registrada en `propuestas-documentos-protegidos.md`.
-- [ ] Conteo real del *beacon* en el HTML publicado tras la fusión (`curl`, `bitacora-02-04-produccion.md`). Pendiente: depende de la fusión del desarrollador.
-- [ ] La iteración queda `Terminada` antes de que el desarrollador quite el dominio del proyecto de Pages (registro: fecha de cierre de la 02-04 anterior a la del paso 2 de la 02-05). Pendiente: la cierra el desarrollador tras la revisión.
+- [x] Conteo real del *beacon* en el HTML publicado (`curl`, 2026-12-12 03:58 UTC, tras comprobar que corre `031ceb3` con el SHA-256 del CSS): 2 por página en las cinco, el manual (`c03f3b12…4667`) antes de `index.js` y el de Pages (`14df16cd…ffda`) después. Detalle en `bitacora-02-04-produccion.md`.
+- [x] Confirmación de datos en el sitio `nataliamartinez.cl`: la ruta `/zz-prueba-dos` apareció en ese sitio y no en el de Pages (prueba única, declarada por el desarrollador el 2026-12-12). Ya no es tarea de la 02-05.
+- [x] La iteración queda `Terminada` antes de que el desarrollador quite el dominio del proyecto de Pages: cerrada el 2026-12-12; el paso 2 de la 02-05 no se ha ejecutado (el dominio sigue sirviéndolo Pages, con `200`).
 
 ## Riesgos
 
 - Doble conteo si conviven el *snippet* manual y la inyección automática de la zona: se evita manteniendo el modo «JS Snippet» y se detecta contando el *beacon* en el HTML publicado.
-- Durante el traslape (hasta la 02-05) hay dos *beacons* por página: pueden contarse visitas en dos sitios o solo en uno. No está medido; el historial del sitio de Pages no se pierde.
+- Durante el traslape (hasta la 02-05) hay dos *beacons* por página. En la única prueba hecha contó solo el manual; no se sabe si siempre es así. El historial del sitio de Pages queda en su panel.
 - Hueco de registro si se cambia el DNS antes de fusionar esta iteración: por eso va antes de la 02-05.
 - Un cambio de dominio de prueba (02-05) puede quedar fuera del *hostname* configurado del sitio `nataliamartinez.cl` y no registrarse: se revisa en el panel antes de usarlo.
 
@@ -101,7 +105,7 @@ Consecuencias que se anotan a propósito:
 
 - Agregar otra analítica o eventos personalizados.
 - Cambiar el DNS o el panel (02-05).
-- Evitar la clase `.static` con un `blocklist` de Tailwind (propuesta si molesta).
+- Evitar la clase `.static` con un `blocklist` de Tailwind: observación cerrada, el desarrollador la acepta.
 
 ## Datos requeridos
 
@@ -112,4 +116,4 @@ Consecuencias que se anotan a propósito:
 ### Del desarrollador
 
 - Decisión B2 y token: **entregados el 2026-12-12** (en el *snippet* de arriba).
-- Después de la fusión: aviso para medir en producción.
+- Aviso para medir en producción y prueba en el panel: **entregados el 2026-12-12**.

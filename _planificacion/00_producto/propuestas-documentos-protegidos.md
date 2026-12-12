@@ -24,6 +24,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-010 | `_planificacion/README.md` · secciones 2.2 y 4.4; `AGENTS.md` · sección 11, paso 10; `.claude/commands/iteracion.md` · paso 9 (épica permanente) | Planificación de la Épica 06 | 2026-12-11 | Pendiente |
 | P-011 | `AGENTS.md` · sección 1 (Alcance: seis páginas con la guía de tallas) | Planificación de la Épica 06 | 2026-12-11 | Pendiente |
 | P-012 | `AGENTS.md` · sección 9, reglas 8 y 13 (*beacon* de Web Analytics en cada página) | Iteración 02-04 | 2026-12-12 | Pendiente |
+| P-013 | `AGENTS.md` · sección 11, paso 3; `.claude/commands/iteracion.md` · paso 3 (si la rama es `main`, el agente se detiene antes de editar) | Iteración 02-04 | 2026-12-12 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -839,4 +840,40 @@ Se activa en dos casos: como paso final de la última iteración de una épica, 
 
 ```text
 13. **Recursos de terceros:** el sitio carga Google Fonts, Material Symbols y el beacon de Cloudflare Web Analytics (RDA-013). No agregues otros (scripts, fuentes, CDN, analítica) sin consulta. Nunca uses fuentes propietarias de otras marcas ni imites su identidad (detalle en `DESIGN.md`).
+```
+
+---
+
+## P-013 · Regla de inicio: no editar desde `main`
+
+- **Documentos:** `AGENTS.md` (sección 11, paso 3) y `.claude/commands/iteracion.md` (paso 3).
+- **Por qué:** en la iteración 02-04 el agente empezó a editar con la rama `main` activa, sin crear ni pedir la rama, y el trabajo se commiteó directamente en `main` (`031ceb3`). Hoy la regla dice «propón el nombre de la rama y espera aprobación», pero no obliga a comprobar dónde se está ni a detenerse antes de la primera edición, así que depende de que el agente lo recuerde. Si no se aplica, una iteración puede volver a quedar en `main` sin rama, sin revisión previa a la fusión y sin poder descartarla. Una alternativa más fuerte, que decide el desarrollador, es un *hook* en `.claude/` que bloquee `Edit` y `Write` cuando `git branch --show-current` sea `main`.
+- **Estado:** Pendiente.
+
+### 1. `AGENTS.md` · sección 11, paso 3
+
+**Texto actual** (copiado literalmente):
+
+```text
+3. Propón el nombre de la rama de la iteración y espera aprobación antes de crearla.
+```
+
+**Texto propuesto:**
+
+```text
+3. Antes de editar cualquier archivo, ejecuta `git branch --show-current`. Si la rama es `main`, detente: no edites ni marques la iteración `En curso`; propón el nombre `iteracion/XX-YY-descripcion-corta` (o `correccion/descripcion-corta`) y pide al desarrollador que cree la rama. Sigue solo cuando él confirme que existe y que estás en ella. El agente no crea ramas (sección 7).
+```
+
+### 2. `.claude/commands/iteracion.md` · paso 3
+
+**Texto actual** (copiado literalmente):
+
+```text
+3. **Marca la iteración `En curso`** en el registro y, si el proyecto trabaja con ramas, propón el nombre de la rama y espera aprobación.
+```
+
+**Texto propuesto:**
+
+```text
+3. **Comprueba la rama** con `git branch --show-current`. Si es `main`, detente antes de editar: propón el nombre de la rama (`iteracion/XX-YY-descripcion-corta`) y pide al desarrollador que la cree; sigue solo cuando confirme que estás en ella. Después **marca la iteración `En curso`** en el registro.
 ```

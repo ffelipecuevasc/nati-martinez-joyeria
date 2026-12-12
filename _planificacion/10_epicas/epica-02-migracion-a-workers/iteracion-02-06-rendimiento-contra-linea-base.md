@@ -6,7 +6,7 @@
 - **Depende de:** 02-05
 - **Especificación:** —
 - **Reglas de negocio:** —
-- **RDA relacionadas:** RDA de la 02-03
+- **RDA relacionadas:** RDA-012, RDA-013
 - **Hallazgos que cierra:** —
 
 ## Objetivo
@@ -22,7 +22,8 @@ Medir el sitio servido desde Workers con los mismos métodos de la línea base �
   - Peso total: 621 173, 621 980, 274 735, 275 061, 200 632 B. Peticiones: 30, 25, 24, 24, 23.
 - §1.7, `woff2`: 143 752 B en el inicio y 105 348 B en las otras cuatro.
 - Comando de Lighthouse de la 01-06: `pnpm dlx lighthouse@12.8.2 <url> --form-factor=mobile --only-categories=performance --output=json --chrome-flags="--headless=new" --quiet`.
-- El *beacon* de Web Analytics sigue presente tras la 02-05, así que la medición es comparable con §1.7, que lo incluye.
+- El *beacon* de Web Analytics sigue presente tras la 02-05, así que la medición es comparable con §1.7, que lo incluye: §1.7 midió el *beacon* inyectado por Pages (uno por página); desde la 02-04 el del repositorio es el manual (uno por página tras el DNS; hasta entonces, dos).
+- `tailwind.css` publicado desde la 02-04: SHA-256 `415e474d…d6e0`, 31 910 B (+24 B por `.static`, aceptada por el desarrollador); la `e681b79f…3cc6` (31 886 B) de las bitácoras anteriores ya no rige.
 
 ## Alcance y entregables
 
