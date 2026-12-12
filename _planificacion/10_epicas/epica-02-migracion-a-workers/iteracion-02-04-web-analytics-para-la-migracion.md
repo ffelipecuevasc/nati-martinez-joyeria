@@ -1,73 +1,107 @@
 # Iteración 02-04 · Cloudflare Web Analytics decidido para la migración
 
 - **Épica:** 02 · Migración a Cloudflare Workers y Web Analytics
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/02-04-web-analytics-para-la-migracion
 - **Depende de:** 02-01
 - **Especificación:** —
 - **Reglas de negocio:** —
-- **RDA relacionadas:** RDA-003; RDA nueva de esta iteración
+- **RDA relacionadas:** RDA-003; RDA-012; RDA-013 (nueva, de esta iteración)
 - **Hallazgos que cierra:** —
 
 ## Objetivo
 
-Decidir en una RDA cómo se activa Cloudflare Web Analytics cuando el sitio se sirva desde Workers, y dejarlo listo antes del cambio de DNS, para que no haya días sin registro de visitas.
+Versionar en el HTML el *beacon* de Cloudflare Web Analytics con el token del sitio `nataliamartinez.cl`, para que siga registrando visitas cuando el sitio se sirva desde Workers y no haya días sin registro.
 
-**Iteración obligatoria:** debe quedar `Terminada` antes del paso 2 de la 02-05 (quitar el dominio del proyecto de Pages). Motivo: la 02-01 confirmó que el *beacon* lo inyecta el proyecto de Pages, así que desaparece en cuanto el dominio deja Pages.
+**Iteración obligatoria:** debe quedar `Terminada` antes del paso 2 de la 02-05 (quitar el dominio del proyecto de Pages). Motivo: la 02-01 confirmó que el proyecto de Pages inyecta su propio *beacon*, así que ese desaparece en cuanto el dominio deja Pages; el del repositorio, no.
 
 ## Punto de partida
 
-- Línea base 01-02: Cloudflare inyecta `static.cloudflareinsights.com/beacon.min.js` en las cinco páginas; el repositorio no lo incluye.
-- La 02-01 confirmó con el panel (2026-12-10) que Web Analytics está activado desde el proyecto de Pages («Web analytics is enabled») y que la zona no lo activa por separado; el *beacon* lleva el comentario «Cloudflare Pages Analytics» y aparece también en `pages.dev` (bitácora 02-01, tablas 1 y 6). Al dejar de servir desde Pages, el *beacon* desaparece.
-- AGENTS.md §9.13: agregar un script de terceros requiere consulta; el *beacon* ya se carga hoy, así que no es un recurso nuevo para el visitante.
+- Línea base 01-02: Cloudflare inyecta `static.cloudflareinsights.com/beacon.min.js` en las cinco páginas; el repositorio no lo incluía.
+- La 02-01 confirmó con el panel (2026-12-10) que Web Analytics está activado desde el proyecto de Pages («Web analytics is enabled») y que el *beacon* publicado lleva el comentario «Cloudflare Pages Analytics» (bitácora 02-01, tablas 1 y 6).
+- **Hallazgo del panel (2026-12-11, declarado por el desarrollador) que corrige la 02-01:** existen **dos** sitios de Web Analytics.
+  1. El sitio creado por Pages: cubre `natalia-martinez.pages.dev` y `nataliamartinez.cl`, se administra desde Pages y su token es `14df16cd…ffda`. Es el que lleva hoy el *beacon* de producción (relación inferida del comentario y del token publicado).
+  2. Un sitio `nataliamartinez.cl` con token propio (`c03f3b12…4667`), que estaba en «Automatic setup» («Enable, excluding visitor data in the EU») y con 0 vistas. Esto contradice la frase «la zona no lo activa por separado» de la 02-01 (bitácora 02-01, línea 33, que no se edita). Por qué ese modo no inyectaba nada mientras Pages inyectaba el suyo no se ha determinado.
+  El desarrollador dejó el segundo sitio en «Enable with JS Snippet installation», con lo que la inyección automática queda apagada, y Cloudflare entregó el *snippet*.
+- AGENTS.md §9.13: agregar un script de terceros requiere consulta; el *beacon* ya se carga hoy y la consulta la resolvió el desarrollador al decidir la RDA-013.
+
+## Decisión (RDA-013)
+
+Opción **B2**: *snippet* manual versionado con el token del sitio `nataliamartinez.cl`, no el del sitio de Pages. Opciones evaluadas:
+
+| Opción | Qué es | Resultado |
+| :----- | :----- | :-------- |
+| A1 | Inyección automática en la zona (el sitio `nataliamartinez.cl` en «Automatic setup») | Descartada: nada queda en el repositorio, que es lo que la épica busca evitar; era el estado del sitio con 0 vistas |
+| A2 | Reutilizar el sitio de Pages sin tocar el HTML | Descartada: ese sitio se administra desde el proyecto de Pages, que la 02-05 deja de usar |
+| B1 | *Snippet* versionado con el token del sitio de Pages | Descartada: conserva el historial, pero ata el registro al ciclo de vida del proyecto de Pages |
+| **B2** | *Snippet* versionado con el token del sitio `nataliamartinez.cl` | **Elegida:** no depende del proyecto de Pages, evita la inyección automática duplicada y queda en el repositorio |
+
+Consecuencias que se anotan a propósito:
+
+- El historial del sitio de Pages queda en su propio panel; el sitio `nataliamartinez.cl` parte de cero.
+- El *snippet* manual también mide a visitantes de la UE, que el modo anterior («excluding visitor data in the EU») excluía.
+- **Traslape hasta la 02-05:** mientras Pages siga sirviendo el dominio, inyecta su propio *beacon*, así que tras fusionar esta iteración cada página tendrá dos (el del sitio de Pages y el manual). No es un defecto. No se sabe cuál prevalece ni si ambos sitios registran las mismas visitas: se mide el HTML publicado tras la fusión y la confirmación de datos en el sitio `nataliamartinez.cl` pasa a la 02-05, salvo que el panel ya los muestre.
 
 ## Alcance y entregables
 
-- RDA nueva «Activación de Cloudflare Web Analytics» con una de estas opciones:
-  - **A · Inyectado por Cloudflare, nada en el repositorio**, en una de dos variantes (los pasos exactos del panel los confirma el desarrollador):
-    - **A1 · Inyección automática en la zona:** activar Web Analytics con «automatic setup» para `nataliamartinez.cl`.
-    - **A2 · Reutilizar el sitio de Web Analytics existente** (el que hoy usa el proyecto de Pages), para conservar el historial de visitas en un solo sitio.
-  - **B · Versionado en el HTML:** la etiqueta `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "…"}'>` al final del `<body>` de las cinco páginas, antes del módulo propio. Sin JavaScript en línea (AGENTS.md §9.6).
-- Si se elige B: el cambio en las cinco páginas y la propuesta a `DESIGN.md` o `README.md` sobre recursos de terceros, si lo citan.
-- Los pasos exactos que el desarrollador sigue en la 02-05 para que el *beacon* siga presente después del cambio de DNS.
+- RDA-013 «Web Analytics con *snippet* manual versionado» en `decisiones.md`, con su fila en la tabla índice.
+- El *snippet* oficial, idéntico en las cinco páginas de `public/`, al final del `<body>` y antes del módulo propio (`index.js`), copiado exactamente con sus comentarios:
+
+```html
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c03f3b12e641411e8f10ea345a404667"}'></script><!-- End Cloudflare Web Analytics -->
+```
+
+- Propuesta P-012 a `AGENTS.md` §9.8 y §9.13.
+- Pasos para la 02-05 en `bitacora-02-04.md` y ajustes de la propia 02-05.
 
 ## Plan técnico
 
-- **Criterio de elección:** la opción más simple que no deje un hueco de registro ni duplique el *beacon*. A no toca el repositorio pero deja la configuración fuera de él (lo que la épica busca evitar); B la versiona, pero exige desactivar la inyección automática para no contar cada visita dos veces.
-- **Duplicado:** con B, una página no debe cargar el *beacon* dos veces. Se verifica contando `cloudflareinsights` en el HTML publicado (02-05).
-- **Token:** el token de Web Analytics es público (va en el HTML de cualquier sitio que lo use); no es un secreto. Igual no se escribe en la bitácora.
-- **Rendimiento:** el *beacon* ya está en la línea base §1.7 (Lighthouse lo cuenta en peso y peticiones). Mantenerlo permite comparar la 02-06 contra esa cifra sin ajustes.
+- **Sin cambios al *snippet*:** no se pasa a `defer` ni se mueve al `<head>`. Es `type='module'` (los módulos se ejecutan diferidos por defecto) y va al final del `<body>`. No es JavaScript en línea (AGENTS.md §9.6): es un script externo con un atributo `data-`.
+- **Duplicado:** una página del repositorio lleva exactamente un *beacon*. En producción, mientras Pages inyecte el suyo, habrá dos hasta el cambio de DNS; después del cambio, uno (02-05).
+- **Token:** el token de Web Analytics es público (va en el HTML de cualquier sitio que lo use); no es un secreto. En la documentación se abrevia (`c03f3b12…4667`); el HTML lleva el completo.
+- **Rendimiento:** el *beacon* ya está en la línea base §1.7 (Lighthouse lo cuenta en peso y peticiones). Mantenerlo permite comparar la 02-06 sin ajustes.
+- **CSS:** `pnpm run build` agrega `.static{position:static}` (24 B) porque Tailwind lee la palabra `static` de `static.cloudflareinsights.com` como una clase. No tiene efecto visual (es el valor por defecto) y no hay elementos con esa clase. Evitarlo exigiría un `blocklist` en `tailwind.config.js` (consulta previa); no se hizo.
 
 ## Tareas
 
-1. Lee la respuesta del desarrollador en la 02-01 sobre la activación actual de Web Analytics.
-2. Escribe en el chat las opciones A1, A2 y B con lo que implica cada una para este sitio (historial de visitas, doble conteo, qué queda versionado), y espera la decisión del desarrollador.
-3. Escribe la RDA con la decisión.
-4. Solo con B: pide el token al desarrollador y agrega la etiqueta en las cinco páginas (`public/*.html`), idéntica en todas, al final del `<body>` y antes de `index.js`.
-5. Solo con B: sirve `public/` en local y comprueba con `curl` que cada página tiene exactamente una etiqueta del *beacon*, y con Playwright que la consola no tiene errores nuevos (el *beacon* bloqueado por `--allowed-origins` es el error esperado de la línea base §1.3).
-6. Escribe en la bitácora los pasos que el desarrollador seguirá en la 02-05 (A1, A2 o B) y en qué momento respecto del cambio de dominio, para que no haya hueco de registro ni doble *beacon*; actualiza el registro.
+1. Lee las respuestas del desarrollador sobre la activación actual y los hallazgos del panel (2026-12-11).
+2. Reescribe esta iteración con la decisión B2 y registra la RDA-013.
+3. Agrega el *snippet* en las cinco páginas (`public/*.html`), idéntico, antes del módulo propio.
+4. Verifica en local: una etiqueta `static.cloudflareinsights.com/beacon.min.js` por página (`curl` y conteo) y consola de Playwright solo con el *beacon* bloqueado por `--allowed-origins`.
+5. Documenta el traslape y escribe en la bitácora los pasos que el desarrollador seguirá en la 02-05.
+6. Registra la propuesta a `AGENTS.md` (P-012) y ajusta la 02-05.
+7. Tras la fusión del desarrollador, mide con `curl` el *beacon* en producción y registra el conteo real en `bitacora-02-04-produccion.md`.
 
 ## Tareas del desarrollador
 
-1. Elegir entre A1, A2 y B.
-2. Con B: entregar el token del sitio de Web Analytics.
+1. Dejar el sitio `nataliamartinez.cl` en «Enable with JS Snippet installation». **Hecho el 2026-12-11.**
+2. Mantener ese modo (no volver a «Automatic setup»: volvería la inyección automática y el *beacon* se duplicaría).
+3. No eliminar el sitio de Web Analytics del proyecto de Pages ni el proyecto: conservan el historial y la reversión de la 02-05.
+4. Revisar la iteración y fusionarla a `main`. Después, avisar al agente para que mida el HTML publicado.
 
 ## Criterios de aceptación
 
-- [ ] RDA nueva en `decisiones.md` con la opción elegida, aceptada por el desarrollador, y su fila en la tabla índice.
-- [ ] Con B: `grep -c 'static.cloudflareinsights.com/beacon.min.js'` da 1 en cada una de las cinco páginas del repositorio, y la consola en local solo muestra el error esperado del *beacon* bloqueado.
-- [ ] Pasos para la 02-05 escritos en la bitácora, con el momento de cada uno respecto del cambio de dominio y la verificación que los comprueba (código del *beacon* en el HTML publicado y visitas en el panel).
-- [ ] La iteración queda `Terminada` antes de que el desarrollador quite el dominio del proyecto de Pages (registro: fecha de cierre de la 02-04 anterior a la del paso 2 de la 02-05).
+- [x] RDA-013 en `decisiones.md` con la opción B2, la decisión del desarrollador y su fila en la tabla índice (cita la RDA-012).
+- [x] `grep -c 'static.cloudflareinsights.com/beacon.min.js' public/*.html` da 1 en cada una de las cinco páginas, y la línea completa del *snippet* es idéntica en las cinco (`grep -c -F` con el texto exacto). Medido el 2026-12-12: 1 en cada una.
+- [x] En local, la consola de las cinco páginas solo muestra el error esperado del *beacon* bloqueado por `--allowed-origins` (línea base §1.3) y la red registra una sola petición a `beacon.min.js`. Medido el 2026-12-12: un error por página, `ERR_BLOCKED_BY_CLIENT`, a 390 px en las cinco, a 768 px en el inicio y a 1440 px en la galería.
+- [x] El traslape está documentado (decisión de arriba y bitácora) y la confirmación de datos en el sitio `nataliamartinez.cl` pasa a la 02-05.
+- [x] Pasos para la 02-05 escritos en la bitácora, con el momento de cada uno respecto del cambio de dominio y la verificación que los comprueba, y la 02-05 ajustada.
+- [x] Propuesta P-012 registrada en `propuestas-documentos-protegidos.md`.
+- [ ] Conteo real del *beacon* en el HTML publicado tras la fusión (`curl`, `bitacora-02-04-produccion.md`). Pendiente: depende de la fusión del desarrollador.
+- [ ] La iteración queda `Terminada` antes de que el desarrollador quite el dominio del proyecto de Pages (registro: fecha de cierre de la 02-04 anterior a la del paso 2 de la 02-05). Pendiente: la cierra el desarrollador tras la revisión.
 
 ## Riesgos
 
-- Doble conteo si conviven B y la inyección automática: se evita con los pasos de la 02-05 y se detecta contando el *beacon* en el HTML publicado.
-- Hueco de registro si se cambia el DNS antes de tener lista la opción elegida: por eso esta iteración va antes de la 02-05.
+- Doble conteo si conviven el *snippet* manual y la inyección automática de la zona: se evita manteniendo el modo «JS Snippet» y se detecta contando el *beacon* en el HTML publicado.
+- Durante el traslape (hasta la 02-05) hay dos *beacons* por página: pueden contarse visitas en dos sitios o solo en uno. No está medido; el historial del sitio de Pages no se pierde.
+- Hueco de registro si se cambia el DNS antes de fusionar esta iteración: por eso va antes de la 02-05.
+- Un cambio de dominio de prueba (02-05) puede quedar fuera del *hostname* configurado del sitio `nataliamartinez.cl` y no registrarse: se revisa en el panel antes de usarlo.
 
 ## Fuera de alcance
 
 - Agregar otra analítica o eventos personalizados.
 - Cambiar el DNS o el panel (02-05).
+- Evitar la clase `.static` con un `blocklist` de Tailwind (propuesta si molesta).
 
 ## Datos requeridos
 
@@ -77,5 +111,5 @@ Decidir en una RDA cómo se activa Cloudflare Web Analytics cuando el sitio se s
 
 ### Del desarrollador
 
-- Decisión A1, A2 o B (PENDIENTE_DESARROLLADOR).
-- Con B, el token de Web Analytics.
+- Decisión B2 y token: **entregados el 2026-12-12** (en el *snippet* de arriba).
+- Después de la fusión: aviso para medir en producción.

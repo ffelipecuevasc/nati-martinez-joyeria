@@ -23,6 +23,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-009 | `DESIGN.md` · archivo completo: restaurar `32a16e0^` y reaplicar P-004 a P-007 | Iteración 02-02 | 2026-12-11 | Pendiente |
 | P-010 | `_planificacion/README.md` · secciones 2.2 y 4.4; `AGENTS.md` · sección 11, paso 10; `.claude/commands/iteracion.md` · paso 9 (épica permanente) | Planificación de la Épica 06 | 2026-12-11 | Pendiente |
 | P-011 | `AGENTS.md` · sección 1 (Alcance: seis páginas con la guía de tallas) | Planificación de la Épica 06 | 2026-12-11 | Pendiente |
+| P-012 | `AGENTS.md` · sección 9, reglas 8 y 13 (*beacon* de Web Analytics en cada página) | Iteración 02-04 | 2026-12-12 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -802,3 +803,40 @@ Se activa en dos casos: como paso final de la última iteración de una épica, 
 - **Alcance:** seis páginas (`index.html`, `galeria.html`, `taller.html`, `clases.html`, `contacto.html` y `guia-de-tallas.html`, esta última desde la iteración 06-04), sin formularios, tienda, reservas ni cuentas de usuario. Todo lo que salga de ese alcance se anota como propuesta en `registro-pendientes.md`; no se construye.
 ```
 
+---
+
+## P-012 · El *beacon* de Web Analytics como parte de cada página
+
+- **Documento:** `AGENTS.md`
+- **Sección:** 9 «Reglas técnicas», reglas 8 («Cada página incluye») y 13 («Recursos de terceros»).
+- **Por qué:** la iteración 02-04 (RDA-013) versiona en las cinco páginas el *snippet* oficial de Cloudflare Web Analytics con el token del sitio `nataliamartinez.cl`. Hoy la regla 13 dice que el sitio carga solo Google Fonts y Material Symbols y que cualquier otro script, incluida la analítica, exige consulta, y la regla 8 no lista el *beacon*. Si no se aplica: (1) un agente puede tomar el *beacon* por un recurso de terceros no autorizado y retirarlo; (2) una página nueva (la guía de tallas de la 06-04, el layout de la Épica 05) puede quedar sin él y dejar de registrar visitas. La regla 6 (cero JavaScript en línea) no cambia: el *snippet* es un script externo con un atributo `data-`, no código en línea.
+- **Qué no cambia:** el *snippet* no se pasa a `defer` ni se mueve al `<head>`; es `type='module'` y va antes de `index.js`.
+- **Estado:** Pendiente.
+
+### 1. `AGENTS.md` · sección 9, regla 8
+
+**Texto actual** (copiado literalmente):
+
+```text
+8. **Cada página incluye:** el snippet anti-parpadeo, el `<link>` de Google Fonts, el favicon `./static/img/favicon.svg`, la hoja `./static/css/output/tailwind.css`, el `<noscript>` de respaldo y `<script type="module" src="./static/js/index.js">` al final del `<body>`.
+```
+
+**Texto propuesto:**
+
+```text
+8. **Cada página incluye:** el snippet anti-parpadeo, el `<link>` de Google Fonts, el favicon `./static/img/favicon.svg`, la hoja `./static/css/output/tailwind.css`, el `<noscript>` de respaldo, el snippet oficial de Cloudflare Web Analytics (RDA-013) y `<script type="module" src="./static/js/index.js">`. Los dos scripts van al final del `<body>`, en ese orden, y el snippet de Web Analytics es idéntico en todas las páginas, sin `defer` ni cambios.
+```
+
+### 2. `AGENTS.md` · sección 9, regla 13
+
+**Texto actual** (copiado literalmente):
+
+```text
+13. **Recursos de terceros:** el sitio carga Google Fonts y Material Symbols. No agregues otros (scripts, fuentes, CDN, analítica) sin consulta. Nunca uses fuentes propietarias de otras marcas ni imites su identidad (detalle en `DESIGN.md`).
+```
+
+**Texto propuesto:**
+
+```text
+13. **Recursos de terceros:** el sitio carga Google Fonts, Material Symbols y el beacon de Cloudflare Web Analytics (RDA-013). No agregues otros (scripts, fuentes, CDN, analítica) sin consulta. Nunca uses fuentes propietarias de otras marcas ni imites su identidad (detalle en `DESIGN.md`).
+```
