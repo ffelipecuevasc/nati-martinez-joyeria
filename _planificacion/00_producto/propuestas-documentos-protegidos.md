@@ -27,6 +27,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-013 | `AGENTS.md` · sección 11, paso 3; `.claude/commands/iteracion.md` · paso 3 (si la rama es `main`, el agente se detiene antes de editar) | Iteración 02-04 | 2026-12-12 | Pendiente |
 | P-014 | `AGENTS.md` · secciones 5 y 7 (el push a `main` despliega con Workers Builds; el agente sigue sin hacer push ni desplegar) | Iteración 02-05 | 2026-12-12 | Pendiente |
 | P-015 | `_planificacion/plantillas/iteracion.md` · «Criterios de aceptación»; `_planificacion/README.md` · secciones 4.6 y 5.4 (etiquetas de estado de los criterios) | Iteración 02-05 | 2026-12-12 | Pendiente |
+| P-016 | `AGENTS.md` · sección 1 (Dominio); `README.md` · cabecera, secciones 2 y 6 (el sitio ya se sirve desde Workers y Pages no existe) | Cierre de la Épica 02 | 2026-12-12 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -990,4 +991,69 @@ Se activa en dos casos: como paso final de la última iteración de una épica, 
 
 ```text
 1. El auditor lee las fuentes de verdad (iteraciones, bitácoras, RDA, especificaciones, `AGENTS.md`, `DESIGN.md`) y **comprueba con mediciones reales**, no con lo que dicen las bitácoras, cada criterio marcado como cumplido (`*(cumplido)*` o `*(cumplido por decisión)*`). Los `*(incumplido aceptado)*` los lista como excepciones documentadas, aunque lleven `[x]`.
+```
+
+---
+
+## P-016 · Dominio y hosting al día tras el paso a Workers
+
+- **Documentos:** `AGENTS.md` (sección 1, viñeta «Dominio») y `README.md` (cabecera, sección 2 «Tecnologías» y sección 6 «Cómo se publica»).
+- **Por qué:** la revisión al cierre de la Épica 02 ([bitácora de cierre](../10_epicas/epica-02-migracion-a-workers/bitacoras/bitacora-02-cierre.md)) comprobó que el sitio se sirve desde el Worker `natalia-martinez` (RDA-012) y que el proyecto de Pages se borró el 2026-12-11: `natalia-martinez.pages.dev` no resuelve y `*.workers.dev` responde `404` (medido el 2026-12-12). `AGENTS.md` §1 todavía dice que el sitio está en Cloudflare Pages, que `pages.dev` «sirve el mismo sitio sin redirigir» y que eso «se resuelve en la Épica 02». `README.md` deja el sitio como `PENDIENTE_DESARROLLADOR` aunque el canónico está decidido desde el 2026-12-10, y no dice cómo se publica hoy. Si no se aplica, un agente puede buscar o medir `pages.dev`, o creer que hay un proyecto de Pages que configurar.
+- **Relación con otras propuestas:** la sección 5 de `AGENTS.md` («Hosting: Cloudflare Pages…») y la sección 7 ya están en [P-014](#p-014--el-push-a-main-despliega-reflejarlo-en-agentsmd), que dice expresamente que la línea «Dominio» no se toca ahí; esta propuesta la cubre. Con P-014 y P-016 aplicadas, `AGENTS.md` ya no nombra Pages salvo donde habla de la RDA-003.
+- **Estado:** Pendiente.
+
+### 1. `AGENTS.md` · sección 1, viñeta «Dominio»
+
+**Texto actual** (copiado literalmente):
+
+```text
+- **Dominio:** publicado en Cloudflare Pages. El canónico es `https://nataliamartinez.cl` (el que usan `canonical` y Open Graph, con la URL limpia que sirve Cloudflare, por ejemplo `https://nataliamartinez.cl/galeria`); `https://www.nataliamartinez.cl` redirige a él con `301`. `https://natalia-martinez.pages.dev` sirve el mismo sitio sin redirigir: se resuelve en la Épica 02.
+```
+
+**Texto propuesto:**
+
+```text
+- **Dominio:** publicado en Cloudflare Workers (RDA-012). El canónico es `https://nataliamartinez.cl` (el que usan `canonical` y Open Graph, con la URL limpia que sirve el Worker, por ejemplo `https://nataliamartinez.cl/galeria`); `https://www.nataliamartinez.cl` redirige a él con `301`. `natalia-martinez.pages.dev` ya no existe (el proyecto de Pages se borró el 2026-12-11) y el subdominio `workers.dev` del Worker está desactivado (responde `404`).
+```
+
+### 2. `README.md` · cabecera
+
+**Texto actual** (copiado literalmente):
+
+```text
+🔹 **Sitio:** PENDIENTE_DESARROLLADOR
+```
+
+**Texto propuesto:**
+
+```text
+🔹 **Sitio:** https://nataliamartinez.cl
+```
+
+### 3. `README.md` · sección 2 «Tecnologías»
+
+**Texto actual** (copiado literalmente):
+
+```text
+🔸 **Cloudflare:** el hosting del sitio publicado.
+```
+
+**Texto propuesto:**
+
+```text
+🔸 **Cloudflare Workers (recursos estáticos) y Workers Builds:** el hosting del sitio publicado y su despliegue automático desde la rama `main`.
+```
+
+### 4. `README.md` · sección 6 «Cómo se publica»
+
+**Texto actual** (copiado literalmente):
+
+```text
+Cloudflare sirve la carpeta `public/` como sitio estático: entrega las páginas, la hoja de estilos compilada y los módulos de JavaScript tal como están en esa carpeta, con rutas relativas entre ellos. Lo que queda fuera de `public/` (documentos, configuración y planificación) no se publica.
+```
+
+**Texto propuesto:**
+
+```text
+Un Worker de Cloudflare sin código (`wrangler.jsonc`) sirve la carpeta `public/` como sitio estático: entrega las páginas, la hoja de estilos compilada y los módulos de JavaScript tal como están en esa carpeta, con rutas relativas entre ellos. Lo que queda fuera de `public/` (documentos, configuración y planificación) no se publica. Cada merge a `main` despliega: Workers Builds ejecuta `pnpm run build` y `pnpm dlx wrangler@4.172.1 deploy` (RDA-012 y RDA-014). Las cabeceras y las redirecciones están en `public/_headers` y `public/_redirects`.
 ```

@@ -1,6 +1,6 @@
 # Épica 02 · Migración a Cloudflare Workers y Web Analytics
 
-- **Estado:** Pendiente
+- **Estado:** Terminada (2026-12-12, con excepciones aceptadas por el desarrollador: ver la bitácora de cierre)
 - **Objetivo:** servir el sitio desde Cloudflare Workers con la configuración de despliegue versionada en el repositorio y conservar Cloudflare Web Analytics (ya activo en producción) con su forma de activación decidida, sin empeorar las cifras de la línea base de producción.
 
 ## Alcance
@@ -19,7 +19,7 @@
 
 ## Iteraciones
 
-Escritas en detalle el 2026-12-10. La 02-02 prevista («Configuración de Workers») se partió en dos (estructura `public/` y configuración) por tamaño, y el despliegue se separó de la verificación de rendimiento; Web Analytics pasa antes del despliegue para que no haya un hueco de registro.
+Las seis iteraciones están `Terminada`. Escritas en detalle el 2026-12-10. La 02-02 prevista («Configuración de Workers») se partió en dos (estructura `public/` y configuración) por tamaño, y el despliegue se separó de la verificación de rendimiento; Web Analytics pasa antes del despliegue para que no haya un hueco de registro.
 
 | Iteración | Nombre | Depende de |
 | :-------- | :----- | :--------- |
@@ -58,4 +58,4 @@ Escritas en detalle el 2026-12-10. La 02-02 prevista («Configuración de Worker
 
 Al cerrar la épica se escribe `bitacoras/bitacora-02-cierre.md`, con la revisión al cierre. Aquí solo se enlaza.
 
-- **Bitácora de cierre:** —
+- **Bitácora de cierre:** [bitacora-02-cierre.md](bitacoras/bitacora-02-cierre.md)
