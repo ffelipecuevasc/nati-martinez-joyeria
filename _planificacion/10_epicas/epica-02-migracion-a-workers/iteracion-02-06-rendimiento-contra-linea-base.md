@@ -45,6 +45,7 @@ Medir el sitio servido desde Workers con los mismos métodos de la línea base �
 4. Mide el `woff2` por página con Playwright y `curl`.
 5. Agrega la sección 1.8 a la línea base y escribe la comparación en la bitácora con la regla de arriba.
 6. Si es la última iteración pendiente de la épica, sigue con el cierre (AGENTS.md §11.10); si no, actualiza el registro.
+7. (Heredada de la 02-05, decisión del 2026-12-12) Propón, **con consulta previa** (`public/_headers` es archivo de configuración), una regla `Cache-Control` para `/static/*` que restituya 4 h (`max-age=14400`), que la 02-05 midió en `max-age=0, must-revalidate`. Decide con mediciones antes y después (cabeceras con `curl -sI` y Lighthouse en visita repetida); no apliques la regla sin el OK del desarrollador.
 
 ## Criterios de aceptación
 
@@ -57,10 +58,11 @@ Medir el sitio servido desde Workers con los mismos métodos de la línea base �
 
 - La variabilidad del equipo puede dar rangos amplios (pasó en la 01-02). La regla «no concluyente» evita afirmar cambios que la medición no sostiene; si una página queda no concluyente en todo, se puede repetir la tanda con aprobación.
 - Si una métrica empeora, la causa probable son cabeceras de caché o de compresión distintas entre Pages y Workers: se compara con el inventario 02-01 y se propone el ajuste.
+- Los archivos de `static/` no llevan hash en el nombre: con una caché de 4 h, tras cada despliegue puede servirse una copia vieja hasta 4 h. Es el riesgo de la regla de la tarea 7 y se pesa en la decisión.
 
 ## Fuera de alcance
 
-- Optimizar imágenes, fuentes o caché.
+- Optimizar imágenes, fuentes o caché (salvo la propuesta de la regla `Cache-Control` de la tarea 7, que no se aplica sin el OK del desarrollador).
 - INP y datos de campo (sin datos, línea base §2).
 
 ## Datos requeridos
