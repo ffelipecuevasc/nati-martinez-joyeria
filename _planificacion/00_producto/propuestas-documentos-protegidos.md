@@ -886,8 +886,8 @@ Se activa en dos casos: como paso final de la última iteración de una épica, 
 
 - **Documento:** `AGENTS.md`
 - **Secciones:** 5 «Stack y versiones» y 7 «Límites de actuación».
-- **Por qué:** el desarrollador conectó el repositorio al Worker con Workers Builds (RDA-014): un push o merge a `main` ejecuta `pnpm run build` y `wrangler deploy` en la nube. Hoy `AGENTS.md` dice que el hosting es Cloudflare Pages y prohíbe `git push` solo por reescribir o publicar historial. Si no se aplica: (1) un agente puede creer que un push es solo historial y no un despliegue a producción; (2) la sección 7 sigue nombrando Cloudflare Pages, que ya no existe (se borró el 2026-12-11); (3) un cambio en la conexión del repositorio, el comando de build o el token de API del Worker no figura como configuración prohibida.
-- **Qué no cambia:** el agente sigue sin hacer `commit`, `push`, `merge` ni despliegues, y sigue sin ejecutar `wrangler`. Si P-008 se aplica antes, revisa que su texto actual de la sección 5 coincida con el de abajo (P-008 cita `Hosting: Cloudflare Pages.`); la línea «Dominio» de la sección 1 también nombra Pages y no se toca aquí.
+- **Por qué:** el desarrollador conectó el repositorio al Worker con Workers Builds (RDA-014): un push o merge a `main` ejecuta `pnpm run build` y `pnpm dlx wrangler@4.172.1 deploy` en la nube (el primer *build* usó `npx wrangler deploy` y falló con `EBADDEVENGINES`; el comando que funciona es el de `pnpm dlx`, verificado el 2026-12-12). Hoy `AGENTS.md` dice que el hosting es Cloudflare Pages y prohíbe `git push` solo por reescribir o publicar historial. Si no se aplica: (1) un agente puede creer que un push es solo historial y no un despliegue a producción; (2) la sección 7 sigue nombrando Cloudflare Pages, que ya no existe (se borró el 2026-12-11); (3) un cambio en la conexión del repositorio, el comando de build o el token de API del Worker no figura como configuración prohibida.
+- **Qué no cambia:** el agente sigue sin hacer `commit`, `push`, `merge` ni despliegues, y sigue sin ejecutar `wrangler`. `AGENTS.md` §6 ya dice que `npx` no sirve en este proyecto; sigue valiendo para el comando de despliegue de Workers Builds. Si P-008 se aplica antes, revisa que su texto actual de la sección 5 coincida con el de abajo (P-008 cita `Hosting: Cloudflare Pages.`); la línea «Dominio» de la sección 1 también nombra Pages y no se toca aquí.
 - **Estado:** Pendiente.
 
 ### 1. `AGENTS.md` · sección 5
@@ -901,7 +901,7 @@ Se activa en dos casos: como paso final de la última iteración de una épica, 
 **Texto propuesto:**
 
 ```text
-- Hosting: Cloudflare Workers con recursos estáticos (RDA-012), que publica solo la carpeta `public/` (RDA-010). Workers Builds está conectado al repositorio (RDA-014): un push o merge a `main` ejecuta `pnpm run build` y despliega.
+- Hosting: Cloudflare Workers con recursos estáticos (RDA-012), que publica solo la carpeta `public/` (RDA-010). Workers Builds está conectado al repositorio (RDA-014): un push o merge a `main` ejecuta `pnpm run build` y `pnpm dlx wrangler@4.172.1 deploy`.
 ```
 
 ### 2. `AGENTS.md` · sección 7, primer punto de «Prohibido»

@@ -46,6 +46,7 @@ Medir el sitio servido desde Workers con los mismos métodos de la línea base �
 5. Agrega la sección 1.8 a la línea base y escribe la comparación en la bitácora con la regla de arriba.
 6. Si es la última iteración pendiente de la épica, sigue con el cierre (AGENTS.md §11.10); si no, actualiza el registro.
 7. (Heredada de la 02-05, decisión del 2026-12-12) Propón, **con consulta previa** (`public/_headers` es archivo de configuración), una regla `Cache-Control` para `/static/*` que restituya 4 h (`max-age=14400`), que la 02-05 midió en `max-age=0, must-revalidate`. Decide con mediciones antes y después (cabeceras con `curl -sI` y Lighthouse en visita repetida); no apliques la regla sin el OK del desarrollador. Antes de elegir la regla de `_headers`, consulta en la documentación oficial de Cloudflare qué controla **«Cache: Disabled»** de Settings → Runtime del Worker (el desarrollador lo vio en el panel el 2026-12-12 y no sabe qué es); anota la fuente y si afecta al `Cache-Control` o a la caché de borde.
+8. (Heredada de la 02-05, cierre 3) Aplica, con consulta previa, el diff del comentario de `compatibility_date` de `wrangler.jsonc` propuesto en la [bitácora de cierre 2 de la 02-05](bitacoras/bitacora-02-05-cierre-2.md), para no provocar un despliegue extra en la 02-05. Cualquier cambio de ese archivo en `main` despliega por Workers Builds.
 
 ## Criterios de aceptación
 
@@ -58,6 +59,7 @@ Medir el sitio servido desde Workers con los mismos métodos de la línea base �
 
 - La variabilidad del equipo puede dar rangos amplios (pasó en la 01-02). La regla «no concluyente» evita afirmar cambios que la medición no sostiene; si una página queda no concluyente en todo, se puede repetir la tanda con aprobación.
 - Si una métrica empeora, la causa probable son cabeceras de caché o de compresión distintas entre Pages y Workers: se compara con el inventario 02-01 y se propone el ajuste.
+- Desde el despliegue por Workers Builds (`cce9c7b`, 2026-12-12) el HTML y los módulos se sirven con el contenido de git (LF); el despliegue manual anterior subía la copia local (CRLF), unos 1,5 a 1,8 % más grande por página (inicio 25 341 → 24 940 B). La medición de esta iteración se hace sobre el contenido LF.
 - Los archivos de `static/` no llevan hash en el nombre: con una caché de 4 h, tras cada despliegue puede servirse una copia vieja hasta 4 h. Es el riesgo de la regla de la tarea 7 y se pesa en la decisión.
 
 ## Fuera de alcance
