@@ -1,5 +1,5 @@
 // Worker de recursos estáticos de nataliamartinez.cl (RDA-012, estado Propuesta).
-// Sin código de servidor: no hay `main`. El dominio (`routes` con `custom_domain`) se agrega en la iteración 02-05, no aquí.
+// Sin código de servidor: no hay `main`. El dominio (`routes` con `custom_domain`, apex y www) se aplicó en la iteración 02-05.
 {
   "name": "natalia-martinez",
   // Inferida del número de workerd 1.20261207.1, el que trae wrangler 4.172.1; no se comprobó ejecutando wrangler.
@@ -10,5 +10,9 @@
     "not_found_handling": "404-page"
   },
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "nataliamartinez.cl", "custom_domain": true },
+    { "pattern": "www.nataliamartinez.cl", "custom_domain": true }
+  ]
 }
