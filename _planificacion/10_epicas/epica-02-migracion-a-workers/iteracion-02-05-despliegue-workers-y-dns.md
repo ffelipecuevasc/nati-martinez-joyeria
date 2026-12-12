@@ -6,7 +6,7 @@
 - **Depende de:** 02-03, 02-04
 - **Especificación:** —
 - **Reglas de negocio:** —
-- **RDA relacionadas:** RDA-003 (queda reemplazada), RDA-012 (se acepta), RDA-013 (Web Analytics con *snippet* manual, ya aceptada)
+- **RDA relacionadas:** RDA-003 (queda reemplazada), RDA-012 (se acepta), RDA-013 (Web Analytics con *snippet* manual, ya aceptada), RDA-014 (Workers Builds desde `main`, decidida el 2026-12-12: revierte el despliegue manual)
 - **Hallazgos que cierra:** AUD-01-010
 
 ## Objetivo
@@ -37,13 +37,13 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 - **Decisiones del desarrollador (2026-12-12), ya tomadas:**
   1. **`www`:** `custom_domain` del Worker, junto al apex. `wrangler deploy` reemplaza también su CNAME.
   2. **Verificación previa del Worker:** ninguna con `curl`. El primer paso del corte es desplegar el Worker sin dominio (sin `routes`) y comprobarlo en el panel: que el despliegue funciona, la `compatibility_date` con la primera salida de `wrangler`, y que no hay errores de cuenta ni de versión de Node.
-  3. **Mecanismo de despliegue:** manual, `pnpm dlx wrangler@4.172.1 deploy`, desde el equipo del desarrollador.
+  3. **Mecanismo de despliegue:** manual, `pnpm dlx wrangler@4.172.1 deploy`, desde el equipo del desarrollador. **Revertido el 2026-12-12 (declarado por el desarrollador, [RDA-014](../../00_producto/decisiones.md)):** el repositorio quedó conectado al Worker con Workers Builds; el corte se hizo manual, pero desde el merge a `main` despliega la nube.
   4. **`pages.dev`:** al final se borra o se desconecta el proyecto de Pages. No es parte del corte: va después de la verificación del agente y de al menos 24 h de visitas en el sitio `nataliamartinez.cl` de Web Analytics.
 - **Alternativas descartadas:**
   - Subdominio de prueba con `custom_domain` (el agente lo recomendaba): descartado por el desarrollador; no se prueba el Worker con las reglas de la zona antes del corte.
   - `workers_dev: true` por un despliegue: descartado; `workers_dev` y `preview_urls` quedan en `false`.
   - `www` como registro DNS proxied solo para la regla de la zona: descartado; `www` queda declarado en la configuración versionada.
-  - Workers Builds conectado al repositorio: descartado por ahora; el despliegue es manual.
+  - Workers Builds conectado al repositorio: descartado por ahora; el despliegue es manual. *(Revertido el 2026-12-12 por la RDA-014: queda conectado, rama de producción `main`, build `pnpm run build`, deploy `npx wrangler@4.172.1 deploy`, *Preview builds* habilitados.)*
 - **Orden del corte** (el guion ejecutable está en «Evidencia del desarrollador»):
   - (a) Desplegar el Worker **sin dominio** y comprobarlo en el panel. Se hace con `wrangler.jsonc` tal como está hoy (sin `routes`): si el bloque `routes` ya estuviera aplicado, este paso asignaría el dominio.
   - (b) Quitar `nataliamartinez.cl` y `www.nataliamartinez.cl` del proyecto de Pages (un *hostname* no puede estar en Pages y en un Worker a la vez). **Aquí empieza la interrupción.**
@@ -66,6 +66,7 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 5. Compara el SHA-256 de `tailwind.css` y de los 9 módulos JS publicados con los del repositorio. Referencia de `tailwind.css` desde la 02-04: `415e474d…d6e0` (31 910 B; la anterior, `e681b79f…3cc6`, ya no rige).
 6. Con `curl`, cuenta el *beacon* en el HTML publicado de las cinco páginas (`grep -o 'beacon.min.js' | wc -l`: 1 por página, con el token `c03f3b12…4667` y sin el `14df16cd…ffda` de Pages) y `email-decode.min.js` en `/` y `/contacto` (1 en cada una). Con Playwright (390 × 844, sin `filename`), lee la consola de las cinco páginas y revisa que el correo de contacto se vea completo.
 7. Pasa la RDA de la 02-03 a `Aceptada` y RDA-003 a reemplazada; escribe la bitácora y actualiza el registro y la línea base §1.1 con los códigos nuevos.
+8. Tras el merge a `main`, verifica el despliegue de Workers Builds: repite la tarea 5 (SHA-256 de `tailwind.css` y de los 9 módulos JS), las cabeceras de la tarea 4 y los dominios. Anota el ID y la hora de la versión nueva que pasa el desarrollador; no los inventes.
 
 ## Tareas del desarrollador
 
@@ -77,25 +78,28 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 
 ## Criterios de aceptación
 
-> **Ajuste del 2026-12-12 (desviación):** el desarrollador borró el proyecto de Pages el 2026-12-11 hacia las 23:30 (hora local), antes del corte. No hubo paso (b) ni reversión posible. Los criterios que suponían Pages vivo se reescriben abajo, marcados «ajustado». Evidencia en la [bitácora 02-05](bitacoras/bitacora-02-05.md) y, para lo posterior (decisiones del desarrollador del 2026-12-12, DNS normal y consola), en la [bitácora de cierre](bitacoras/bitacora-02-05-cierre.md).
+> **Convención de estado (2026-12-12; se propone como P-015):** cada criterio empieza con una etiqueta en cursiva y entre paréntesis: *(cumplido)*, *(cumplido por decisión)*, *(incumplido aceptado)* con su motivo y su destino, o *(abierto)*. Las tres primeras llevan `[x]`; las abiertas, `[ ]`.
 
-- [ ] `nataliamartinez.cl` y `www.nataliamartinez.cl` están asignados al Worker como `custom_domain` y el despliegue corresponde al commit anotado por el desarrollador, que queda en `main` (evidencia del desarrollador). *Asignación cumplida (salida de (c): dos custom domains; versión `e36b7a33-…` del commit `e16c891`). Falta que `e16c891` llegue a `main`: el desarrollador hace el merge.*
-- [x] Las cinco URL limpias responden `200` y sus `.html` responden `308` a la URL limpia (`curl`, cinco páginas). Si el código difiere, aplica lo decidido en la 02-03.
-- [x] `/index.html` redirige a `/` y `/galeria/` a `/galeria`, con el código decidido en la 02-03 (`curl -w '%{http_code} %{redirect_url}'`). Motivo: hoy los dos responden `308` (bitácora 02-01). *Ambos `308`.*
-- [x] Always Use HTTPS sigue vigente: `http://nataliamartinez.cl/` responde `301` a `https://nataliamartinez.cl/` (`curl`).
-- [x] La regla `www` sigue vigente con `www` como `custom_domain` del Worker, con ruta y query: `https://www.nataliamartinez.cl/` responde `301` a `https://nataliamartinez.cl/`, `https://www.nataliamartinez.cl/clases?x=1` a `https://nataliamartinez.cl/clases?x=1`, y `http://www.nataliamartinez.cl/` termina en el canónico con `200` (`curl -L`, saltos comparados con la bitácora 02-01, tabla 4).
-- [ ] `tailwind.css`, `index.js`, `favicon.svg` y `og-imagen.jpg` envían `max-age=14400` (Browser Cache TTL de la zona), y ninguna respuesta envía `strict-transport-security`, igual que hoy (`curl -sI`). Si cambia, se registra y decide el desarrollador. *Incumplido; pasa a la 02-06 (decisión del 2026-12-12): llega `public, max-age=0, must-revalidate` en las cinco respuestas medidas. HSTS ausente, como se esperaba. La 02-06 propone, con consulta previa, una regla `Cache-Control` para `/static/*` que restituya 4 h (riesgo: sin hash en el nombre, copia vieja hasta 4 h tras cada despliegue).*
-- [x] `nosniff` y `referrer-policy` llegan una sola vez en `/`, en `tailwind.css` y en un recurso de `static/`, y no llega `Access-Control-Allow-Origin` (decisión de la 02-03). Si llega `Link`, se registra con su valor y decide el desarrollador: no es un fallo automático (en Pages volvió tras la 02-04 sin causa conocida; referencia de la 02-03: una línea de cada cabecera, `Access-Control-Allow-Origin: *` presente y `Link` ausente, `bitacora-02-03-produccion.md`).
-- [x] `/index`, `/index/`, `/galeria.html/` y `/Galeria` medidos en el Worker (código, destino, `content-type` y tamaño) y comparados con la referencia de Pages (`/index` y `/index/`: `308` a `/`; `/galeria.html/` y `/Galeria`: `200` con el inicio de 25 170 B) y con `wrangler dev` de la 02-03 (`307`, `307`, `404`, `404`). Las diferencias se registran y las decide el desarrollador; no son un fallo por sí solas. *Cumplido por decisión del desarrollador (2026-12-12): acepta `307`, `307`, `404` y `404`, iguales a `wrangler dev*.
-- [ ] La `compatibility_date` `2026-12-07`, inferida en la 02-03, se confirma o se corrige con la primera salida de `wrangler` de esta iteración, la del paso (a) (si la ajusta o advierte, se anota y se corrige en `wrangler.jsonc` con consulta previa). *Sin confirmar: la salida de (a) no muestra la fecha ni la versión de `workerd` y no trae advertencias. El mensaje de cierre del 2026-12-12 trajo el marcador `[PEGAR]` sin datos del panel; se cierra cuando el desarrollador los entregue. Si el panel muestra otra fecha, se anota y no se corrige sin consulta.*
-- [ ] `email-decode.min.js` aparece en el HTML publicado de `/` y `/contacto` (`curl` + `grep -c`), como hoy por la ofuscación de correos de la zona. *No cumplido por causa externa (decisión del 2026-12-12, sin acción): 0 en ambas; el correo va en texto plano. `hola@nataliamartinez.cl` no existe y sigue como `PENDIENTE_CLIENTE`. Hipótesis sin verificar: la ofuscación de la zona no actúa sobre respuestas del Worker.*
-- [x] `*.workers.dev` del Worker no sirve el sitio: responde un código distinto de `200`, o `301`/`308` al canónico (`curl`). *`natalia-martinez.felipe-cuevas.workers.dev` → `404`.*
-- [x] Los seis documentos internos no devuelven su contenido real, medidos **solo después del cambio de DNS** con la regla de medición del plan técnico (cierra el criterio (b) y el riesgo aceptado de la 02-02, con el vencimiento del 2026-12-18 01:49:46 UTC si corresponde); y `tailwind.css` (referencia `415e474d…d6e0`, 31 910 B) y los 9 módulos JS publicados tienen el mismo SHA-256 que el repositorio.
-- [x] Consola de las cinco páginas sin errores propios del sitio (solo el *beacon* bloqueado por `--allowed-origins`, como en la línea base §1.3), y el *beacon* aparece exactamente una vez en el HTML publicado de cada página después del DNS (el de Pages ya no se inyecta; token `c03f3b12…4667`). *Beacon cumplido (1 por página, `c03f3b12` = 1, `14df16cd` = 0). Consola medida el 2026-12-12 15:25 UTC con el DNS normal, Playwright 390 × 844: un solo mensaje por página, `net::ERR_BLOCKED_BY_CLIENT` del `beacon.min.js`; el correo de contacto se ve completo ([bitácora de cierre](bitacoras/bitacora-02-05-cierre.md)).*
-- [ ] Web Analytics registra visitas después del cambio de dominio en el sitio `nataliamartinez.cl` (evidencia del desarrollador, panel): visita a una página real revisada en Page views, y la ruta inexistente `/zz-prueba-dominio` como control negativo tras el DNS (no debería aparecer). *Abierto: lo revisa el desarrollador en el panel (Page views), hoy y mañana.*
-- [ ] (ajustado) El despliegue previo sin dominio (paso (a)) se hizo, con la salida de `wrangler` guardada, y la interrupción quedó anotada con su hora de inicio y de término. *Salida de (a) guardada (versión `3eedec51-…`, `No targets deployed`); comprobación en el panel no informada. Sin paso (b): la interrupción va del borrado de Pages (~23:30 del 11, hora local) al deploy de (c) (11:31 del 12), unas 12 h, declarada y sin sondeo.*
-- [ ] (ajustado, incumplido) ~~El proyecto de Pages sigue existiendo hasta la verificación y 24 h de visitas.~~ Se borró antes del corte. Queda registrado como desviación; el historial del sitio de Web Analytics de Pages puede haberse perdido (no verificado).
-- [x] (ajustado) `https://natalia-martinez.pages.dev/` no sirve el sitio. *`nslookup … 1.1.1.1` → `Non-existent domain`; `curl` → `000`.*
+> **Ajuste del 2026-12-12 (desviación):** el desarrollador borró el proyecto de Pages el 2026-12-11 hacia las 23:30 (hora local), antes del corte. No hubo paso (b) ni reversión posible. Los criterios que suponían Pages vivo se reescriben abajo, marcados «ajustado». Evidencia en la [bitácora 02-05](bitacoras/bitacora-02-05.md), en la [bitácora de cierre](bitacoras/bitacora-02-05-cierre.md) y en la [bitácora de cierre 2](bitacoras/bitacora-02-05-cierre-2.md) (datos del panel declarados por el desarrollador y Workers Builds).
+
+- [ ] *(abierto)* `nataliamartinez.cl` y `www.nataliamartinez.cl` están asignados al Worker como `custom_domain` y el despliegue corresponde al commit anotado por el desarrollador, que queda en `main` (evidencia del desarrollador). *Asignación cumplida: salida de (c) con dos custom domains (versión `e36b7a33-…` del commit `e16c891`) y panel, Domains (declarado, 2026-12-12): apex y `www` en Production, `workers.dev` desactivado. Falta que `e16c891` llegue a `main`: el desarrollador hace el merge ahora, con la iteración en `En revisión`.*
+- [x] *(cumplido)* Las cinco URL limpias responden `200` y sus `.html` responden `308` a la URL limpia (`curl`, cinco páginas). Si el código difiere, aplica lo decidido en la 02-03.
+- [x] *(cumplido)* `/index.html` redirige a `/` y `/galeria/` a `/galeria`, con el código decidido en la 02-03 (`curl -w '%{http_code} %{redirect_url}'`). Motivo: hoy los dos responden `308` (bitácora 02-01). *Ambos `308`.*
+- [x] *(cumplido)* Always Use HTTPS sigue vigente: `http://nataliamartinez.cl/` responde `301` a `https://nataliamartinez.cl/` (`curl`).
+- [x] *(cumplido)* La regla `www` sigue vigente con `www` como `custom_domain` del Worker, con ruta y query: `https://www.nataliamartinez.cl/` responde `301` a `https://nataliamartinez.cl/`, `https://www.nataliamartinez.cl/clases?x=1` a `https://nataliamartinez.cl/clases?x=1`, y `http://www.nataliamartinez.cl/` termina en el canónico con `200` (`curl -L`, saltos comparados con la bitácora 02-01, tabla 4).
+- [x] *(incumplido aceptado)* `tailwind.css`, `index.js`, `favicon.svg` y `og-imagen.jpg` envían `max-age=14400` (Browser Cache TTL de la zona), y ninguna respuesta envía `strict-transport-security`, igual que hoy (`curl -sI`). *Motivo: llega `public, max-age=0, must-revalidate` en las cinco respuestas medidas; HSTS ausente, como se esperaba. Destino: 02-06 (tarea 7), que propone con consulta previa una regla `Cache-Control` para `/static/*` que restituya 4 h; riesgo: sin hash en el nombre, copia vieja hasta 4 h tras cada despliegue. Decisión del desarrollador, 2026-12-12.*
+- [x] *(cumplido)* `nosniff` y `referrer-policy` llegan una sola vez en `/`, en `tailwind.css` y en un recurso de `static/`, y no llega `Access-Control-Allow-Origin` (decisión de la 02-03). Si llega `Link`, se registra con su valor y decide el desarrollador: no es un fallo automático (en Pages volvió tras la 02-04 sin causa conocida; referencia de la 02-03: una línea de cada cabecera, `Access-Control-Allow-Origin: *` presente y `Link` ausente, `bitacora-02-03-produccion.md`).
+- [x] *(cumplido por decisión)* `/index`, `/index/`, `/galeria.html/` y `/Galeria` medidos en el Worker (código, destino, `content-type` y tamaño) y comparados con la referencia de Pages (`/index` y `/index/`: `308` a `/`; `/galeria.html/` y `/Galeria`: `200` con el inicio de 25 170 B) y con `wrangler dev` de la 02-03 (`307`, `307`, `404`, `404`). *El desarrollador acepta `307`, `307`, `404` y `404`, iguales a `wrangler dev` (2026-12-12).*
+- [x] *(cumplido)* La `compatibility_date` `2026-12-07`, inferida en la 02-03, se confirma o se corrige con la primera salida de `wrangler` de esta iteración, la del paso (a). *Datos del panel declarados por el desarrollador (2026-12-12): Settings → Runtime, Compatibility date `2026-12-07`, flags vacío; coincide con `wrangler.jsonc`. La salida de (a) no trae advertencias. `pnpm view wrangler@4.172.1 dependencies.workerd` → `1.20261207.1` (declarado). La fecha máxima admitida sigue inferida. El comentario de `wrangler.jsonc` se corrige solo con el OK del desarrollador (diff propuesto en la bitácora de cierre 2).*
+- [x] *(incumplido aceptado)* `email-decode.min.js` aparece en el HTML publicado de `/` y `/contacto` (`curl` + `grep -c`), como hoy por la ofuscación de correos de la zona. *Motivo: causa externa; 0 en ambas y el correo va en texto plano. `hola@nataliamartinez.cl` no existe y sigue como `PENDIENTE_CLIENTE`. Hipótesis sin verificar: la ofuscación de la zona no actúa sobre respuestas del Worker. Destino: sin acción (decisión del desarrollador, 2026-12-12).*
+- [x] *(cumplido)* `*.workers.dev` del Worker no sirve el sitio: responde un código distinto de `200`, o `301`/`308` al canónico (`curl`). *`natalia-martinez.felipe-cuevas.workers.dev` → `404`; el panel muestra `workers.dev` desactivado (declarado).*
+- [x] *(cumplido)* Los seis documentos internos no devuelven su contenido real, medidos **solo después del cambio de DNS** con la regla de medición del plan técnico (cierra el criterio (b) y el riesgo aceptado de la 02-02, con el vencimiento del 2026-12-18 01:49:46 UTC si corresponde); y `tailwind.css` (referencia `415e474d…d6e0`, 31 910 B) y los 9 módulos JS publicados tienen el mismo SHA-256 que el repositorio. *Medido el 2026-12-12 sobre el despliegue manual `e36b7a33`; se repite tras el merge (criterio de Workers Builds, abajo).*
+- [x] *(cumplido)* Consola de las cinco páginas sin errores propios del sitio (solo el *beacon* bloqueado por `--allowed-origins`, como en la línea base §1.3), y el *beacon* aparece exactamente una vez en el HTML publicado de cada página después del DNS (el de Pages ya no se inyecta; token `c03f3b12…4667`). *Beacon: 1 por página, `c03f3b12` = 1, `14df16cd` = 0. Consola medida el 2026-12-12 15:25 UTC con el DNS normal, Playwright 390 × 844: un solo mensaje por página, `net::ERR_BLOCKED_BY_CLIENT` del `beacon.min.js`; el correo de contacto se ve completo ([bitácora de cierre](bitacoras/bitacora-02-05-cierre.md)).*
+- [ ] *(abierto)* Web Analytics registra visitas después del cambio de dominio en el sitio `nataliamartinez.cl` (evidencia del desarrollador, panel): visita a una página real revisada en Page views, y la ruta inexistente `/zz-prueba-dominio` como control negativo tras el DNS (no debería aparecer). *Lo revisa el desarrollador en el panel, hoy y mañana. Panel del Worker (declarado): Metrics no está disponible para Workers solo con estáticos; Web Analytics es la única fuente de visitas.*
+- [x] *(cumplido por decisión)* (ajustado) El despliegue previo sin dominio (paso (a)) se hizo, con la salida de `wrangler` guardada, y la interrupción quedó anotada con su hora de inicio y de término. *Salida de (a) guardada: `No targets deployed`, versión `3eedec51-…`. La comprobación en el panel no se hizo en su momento; el desarrollador da el criterio por cumplido (2026-12-12). Panel, Deployments (declarado): `e36b7a33` (activa) y `3eedec51`, ambas Ready, Manually deployed, Wrangler, «2h ago». Sin paso (b): la interrupción va del borrado de Pages (~23:30 del 11, hora local) al deploy de (c) (11:31 del 12), unas 12 h, declarada y sin sondeo.*
+- [x] *(incumplido aceptado)* (ajustado) ~~El proyecto de Pages sigue existiendo hasta la verificación y 24 h de visitas.~~ *Motivo: desviación; el desarrollador lo borró antes del corte. Destino: ninguno, queda registrado; el historial del sitio de Web Analytics de Pages puede haberse perdido (no verificado).*
+- [x] *(cumplido)* (ajustado) `https://natalia-martinez.pages.dev/` no sirve el sitio. *`nslookup … 1.1.1.1` → `Non-existent domain`; `curl` → `000`.*
+- [ ] *(abierto)* Despliegue tras el merge (Workers Builds, RDA-014): SHA-256 de `tailwind.css` (referencia `415e474d…d6e0`, 31 910 B) y de los 9 módulos JS publicados iguales a los del repositorio, cabeceras y dominios sin cambios (tarea 8). *Pendiente del merge; el desarrollador pasa el ID y la hora de la versión nueva.*
 
 ## Riesgos
 
@@ -109,15 +113,15 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 
 ## Despliegue
 
-- Lo ejecuta solo el desarrollador (AGENTS.md §7), manual con `pnpm dlx wrangler@4.172.1 deploy` y en el orden del guion.
-- Verificación después de publicar: tareas 3 a 6.
+- El corte lo ejecutó el desarrollador (AGENTS.md §7), manual con `pnpm dlx wrangler@4.172.1 deploy` y en el orden del guion. Desde el 2026-12-12 el repositorio está conectado al Worker con Workers Builds (RDA-014): el merge a `main` despliega; el agente no hace push, merge ni despliegues.
+- Verificación después de publicar: tareas 3 a 6 (corte) y tarea 8 (tras el merge).
 - Reversión: quitar el dominio del Worker y volver a asignarlo al proyecto de Pages, que se conserva hasta cerrar esta iteración (pasos en «Evidencia del desarrollador»).
 
 ## Fuera de alcance
 
 - Medir rendimiento contra la línea base (02-06).
 - Cambios de contenido o diseño.
-- Workers Builds o cualquier despliegue automático.
+- ~~Workers Builds o cualquier despliegue automático.~~ *(Revertido el 2026-12-12: el desarrollador conectó Workers Builds; ver RDA-014. Su configuración la hace el desarrollador; el agente solo verifica el resultado.)*
 - Una página 404 propia (propuesta en el registro).
 
 ## Datos requeridos
@@ -129,7 +133,7 @@ Que `https://nataliamartinez.cl` se sirva desde el Worker de la 02-03, con las m
 ### Del desarrollador
 
 - Subdominio `*.workers.dev` de la cuenta, para medirlo.
-- Decisión final sobre el proyecto de Pages, después de la verificación del agente y de al menos 24 h de visitas: borrarlo o desconectarlo (PENDIENTE_DESARROLLADOR).
+- ~~Decisión final sobre el proyecto de Pages: borrarlo o desconectarlo.~~ Resuelto: se borró el 2026-12-11, antes del corte.
 
 ## Evidencia del desarrollador
 
@@ -233,7 +237,7 @@ curl -s https://nataliamartinez.cl/ | grep -o 'beacon.min.js' | wc -l
 ### Qué necesita del desarrollador
 
 1. **Dato:** salida completa de `wrangler` del paso (a) y comprobación en el panel · **Para qué criterio:** despliegue previo sin dominio y `compatibility_date` · **Cómo obtenerlo:** ejecuta el paso (a) del guion y pega la salida.
-   - **Respuesta:** salida pegada (2026-12-12): `wrangler 4.172.1`, Node v24.16.0, 18 archivos subidos, `No targets deployed`, versión `3eedec51-86fb-455b-bbc5-a6988fccd9ea`, sin advertencias de fecha. No muestra la `compatibility_date`. La comprobación en el panel no se informó.
+   - **Respuesta:** salida pegada (2026-12-12): `wrangler 4.172.1`, Node v24.16.0, 18 archivos subidos, `No targets deployed`, versión `3eedec51-86fb-455b-bbc5-a6988fccd9ea`, sin advertencias de fecha. No muestra la `compatibility_date`. Datos del panel, capturas del desarrollador (2026-12-12, declarados): Settings → Runtime, Compatibility date `2026-12-07`, flags vacío, Cache: Disabled (no se sabe qué controla; va a la 02-06); Deployments con `e36b7a33` (activa) y `3eedec51`, ambas Ready, Manually deployed, Wrangler, «2h ago»; Domains: apex y `www` en Production, `workers.dev` desactivado; Overview: Bindings 0, Logs y Traces desactivados, Metrics no disponible para Workers solo con estáticos. `pnpm view wrangler@4.172.1 dependencies.workerd` → `1.20261207.1`.
 2. **Dato:** despliegue con `routes` hecho, commit desplegado, dominios asignados al Worker y horas de inicio y término de la interrupción · **Para qué criterio:** dominios asignados al Worker, duración de la interrupción · **Cómo obtenerlo:** pasos (b) y (c) del guion; luego, en el Worker → Settings → Domains & Routes, confirma que aparecen los dos dominios.
    - **Respuesta:** sin paso (b): Pages se borró antes (~23:30 del 11, hora local). (c): commit `e16c891`, versión `e36b7a33-6eed-4680-bad7-0271dfb625f7`, 11:31 del 12 (hora local); dos custom domains listados, sin errores ni advertencias. La zona no tenía registros DNS; Cloudflare creó dos registros tipo Worker, proxied. El `000` del sondeo local fue caché negativa de DNS; `curl --resolve` dio `200` con TLS válido.
 3. **Dato:** salidas de las mediciones inmediatas del paso (d) · **Para qué criterio:** redirecciones, cabeceras y *beacon* · **Cómo obtenerlo:** ejecuta los comandos del paso (d) y pégalos.
@@ -244,6 +248,10 @@ curl -s https://nataliamartinez.cl/ | grep -o 'beacon.min.js' | wc -l
    - **Respuesta:** `felipe-cuevas`.
 6. **Dato:** decisión sobre el proyecto de Pages (borrar o desconectar) aplicada · **Para qué criterio:** comportamiento de `pages.dev` · **Cómo obtenerlo:** tras la verificación del agente y al menos 24 h de visitas, aplica la opción elegida y avisa al agente para que mida su código HTTP.
    - **Respuesta:** borrado el 2026-12-11 (~23:30, hora local), antes del corte. `pages.dev` medido: `Non-existent domain`.
+7. **Dato:** ID y hora de la versión que despliega Workers Builds tras el merge, y confirmación de que el *build* terminó sin errores · **Para qué criterio:** despliegue tras el merge (tarea 8) · **Cómo obtenerlo:** Worker → Deployments (y el registro del *build*), después del merge; pasa el ID y la hora sin más datos de la cuenta.
+   - **Respuesta:** pendiente (el desarrollador hace el merge a `main` el 2026-12-12).
+8. **Dato:** descripción del token de API que usa Workers Builds · **Para qué criterio:** ninguno de esta iteración; tema del desarrollador registrado en «Decisiones por tomar» · **Cómo obtenerlo:** el desarrollador la completa en el panel; no se pasa el valor del token.
+   - **Respuesta:** pendiente.
 
 ### Decisiones del desarrollador del 2026-12-12 (cierre)
 
@@ -252,3 +260,10 @@ curl -s https://nataliamartinez.cl/ | grep -o 'beacon.min.js' | wc -l
 3. **Rutas de borde:** acepta `307`, `307`, `404` y `404`.
 4. **RDA-012 `Aceptada` y RDA-003 `Reemplazada`:** se mantienen.
 5. **Datos del panel:** no entregados (llegó el marcador `[PEGAR]`); `compatibility_date` y el paso (a) en el panel siguen abiertos.
+
+### Decisiones del desarrollador del 2026-12-12 (cierre 2)
+
+1. **Fusión:** hace el merge a `main` ahora, con la iteración en `En revisión`; no pasa a `Terminada`.
+2. **Datos del panel:** declarados (capturas del desarrollador); cierran `compatibility_date` como *(cumplido)* y el paso (a) como *(cumplido por decisión)*. El diff del comentario de `compatibility_date` en `wrangler.jsonc` se propone sin aplicar, a la espera de su OK.
+3. **Workers Builds:** conectado al repositorio (rama `main`, build `pnpm run build`, deploy `npx wrangler@4.172.1 deploy`, *Preview builds* habilitados, token de API existente). Revierte el despliegue manual y el «fuera de alcance» de la iteración; RDA-014; P-014.
+4. **Convención de criterios:** etiqueta en cursiva y `[x]` o `[ ]` (propuesta P-015).

@@ -45,7 +45,7 @@ Medir el sitio servido desde Workers con los mismos métodos de la línea base �
 4. Mide el `woff2` por página con Playwright y `curl`.
 5. Agrega la sección 1.8 a la línea base y escribe la comparación en la bitácora con la regla de arriba.
 6. Si es la última iteración pendiente de la épica, sigue con el cierre (AGENTS.md §11.10); si no, actualiza el registro.
-7. (Heredada de la 02-05, decisión del 2026-12-12) Propón, **con consulta previa** (`public/_headers` es archivo de configuración), una regla `Cache-Control` para `/static/*` que restituya 4 h (`max-age=14400`), que la 02-05 midió en `max-age=0, must-revalidate`. Decide con mediciones antes y después (cabeceras con `curl -sI` y Lighthouse en visita repetida); no apliques la regla sin el OK del desarrollador.
+7. (Heredada de la 02-05, decisión del 2026-12-12) Propón, **con consulta previa** (`public/_headers` es archivo de configuración), una regla `Cache-Control` para `/static/*` que restituya 4 h (`max-age=14400`), que la 02-05 midió en `max-age=0, must-revalidate`. Decide con mediciones antes y después (cabeceras con `curl -sI` y Lighthouse en visita repetida); no apliques la regla sin el OK del desarrollador. Antes de elegir la regla de `_headers`, consulta en la documentación oficial de Cloudflare qué controla **«Cache: Disabled»** de Settings → Runtime del Worker (el desarrollador lo vio en el panel el 2026-12-12 y no sabe qué es); anota la fuente y si afecta al `Cache-Control` o a la caché de borde.
 
 ## Criterios de aceptación
 

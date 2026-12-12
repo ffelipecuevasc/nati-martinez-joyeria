@@ -25,6 +25,8 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-011 | `AGENTS.md` · sección 1 (Alcance: seis páginas con la guía de tallas) | Planificación de la Épica 06 | 2026-12-11 | Pendiente |
 | P-012 | `AGENTS.md` · sección 9, reglas 8 y 13 (*beacon* de Web Analytics en cada página) | Iteración 02-04 | 2026-12-12 | Pendiente |
 | P-013 | `AGENTS.md` · sección 11, paso 3; `.claude/commands/iteracion.md` · paso 3 (si la rama es `main`, el agente se detiene antes de editar) | Iteración 02-04 | 2026-12-12 | Pendiente |
+| P-014 | `AGENTS.md` · secciones 5 y 7 (el push a `main` despliega con Workers Builds; el agente sigue sin hacer push ni desplegar) | Iteración 02-05 | 2026-12-12 | Pendiente |
+| P-015 | `_planificacion/plantillas/iteracion.md` · «Criterios de aceptación»; `_planificacion/README.md` · secciones 4.6 y 5.4 (etiquetas de estado de los criterios) | Iteración 02-05 | 2026-12-12 | Pendiente |
 
 ## P-001 · Tabla de permisos al día con `settings.json`
 
@@ -876,4 +878,116 @@ Se activa en dos casos: como paso final de la última iteración de una épica, 
 
 ```text
 3. **Comprueba la rama** con `git branch --show-current`. Si es `main`, detente antes de editar: propón el nombre de la rama (`iteracion/XX-YY-descripcion-corta`) y pide al desarrollador que la cree; sigue solo cuando confirme que estás en ella. Después **marca la iteración `En curso`** en el registro.
+```
+
+---
+
+## P-014 · El push a `main` despliega: reflejarlo en `AGENTS.md`
+
+- **Documento:** `AGENTS.md`
+- **Secciones:** 5 «Stack y versiones» y 7 «Límites de actuación».
+- **Por qué:** el desarrollador conectó el repositorio al Worker con Workers Builds (RDA-014): un push o merge a `main` ejecuta `pnpm run build` y `wrangler deploy` en la nube. Hoy `AGENTS.md` dice que el hosting es Cloudflare Pages y prohíbe `git push` solo por reescribir o publicar historial. Si no se aplica: (1) un agente puede creer que un push es solo historial y no un despliegue a producción; (2) la sección 7 sigue nombrando Cloudflare Pages, que ya no existe (se borró el 2026-12-11); (3) un cambio en la conexión del repositorio, el comando de build o el token de API del Worker no figura como configuración prohibida.
+- **Qué no cambia:** el agente sigue sin hacer `commit`, `push`, `merge` ni despliegues, y sigue sin ejecutar `wrangler`. Si P-008 se aplica antes, revisa que su texto actual de la sección 5 coincida con el de abajo (P-008 cita `Hosting: Cloudflare Pages.`); la línea «Dominio» de la sección 1 también nombra Pages y no se toca aquí.
+- **Estado:** Pendiente.
+
+### 1. `AGENTS.md` · sección 5
+
+**Texto actual** (copiado literalmente):
+
+```text
+- Hosting: Cloudflare Pages, que publica solo la carpeta `public/` (RDA-010).
+```
+
+**Texto propuesto:**
+
+```text
+- Hosting: Cloudflare Workers con recursos estáticos (RDA-012), que publica solo la carpeta `public/` (RDA-010). Workers Builds está conectado al repositorio (RDA-014): un push o merge a `main` ejecuta `pnpm run build` y despliega.
+```
+
+### 2. `AGENTS.md` · sección 7, primer punto de «Prohibido»
+
+**Texto actual** (copiado literalmente):
+
+```text
+- `git commit`, `git push`, `git merge`, `git pull`, `git rebase`, `git reset`, `git tag` y cualquier operación que reescriba o publique historial, también desde PowerShell.
+```
+
+**Texto propuesto:**
+
+```text
+- `git commit`, `git push`, `git merge`, `git pull`, `git rebase`, `git reset`, `git tag` y cualquier operación que reescriba o publique historial, también desde PowerShell. Un push o merge a `main` despliega el sitio en producción (Workers Builds, RDA-014): lo hace solo el desarrollador.
+```
+
+### 3. `AGENTS.md` · sección 7, segundo punto de «Prohibido»
+
+**Texto actual** (copiado literalmente):
+
+```text
+- Desplegar o modificar la configuración del hosting, del DNS o de servicios externos (Cloudflare Pages y Workers, Cloudflare Web Analytics, el DNS del dominio). Eso incluye ejecutar `wrangler` de cualquier forma.
+```
+
+**Texto propuesto:**
+
+```text
+- Desplegar o modificar la configuración del hosting, del DNS o de servicios externos (Cloudflare Workers y Workers Builds, Cloudflare Web Analytics, el DNS del dominio). Eso incluye ejecutar `wrangler` de cualquier forma y cambiar la conexión del repositorio, los comandos de build y de despliegue o el token de API del Worker.
+```
+
+---
+
+## P-015 · Etiquetas de estado en los criterios de aceptación
+
+- **Documentos:** `_planificacion/plantillas/iteracion.md` («Criterios de aceptación») y `_planificacion/README.md` (secciones 4.6 y 5.4).
+- **Por qué:** en la 02-05 la casilla `[x]` y la casilla vacía no distinguían un criterio cumplido de uno incumplido pero aceptado (caché, ofuscación de correos, Pages vivo 24 h) ni de uno cumplido por decisión del desarrollador (rutas de borde). Hoy `_planificacion/README.md` dice «una casilla de criterio se marca solo si se midió» y la auditoría revisa «cada criterio marcado como cumplido»: con solo dos estados, un incumplimiento aceptado se queda sin marcar para siempre o se marca como cumplido sin serlo. Si no se aplica, el estado real de cada criterio depende de leer las notas en cursiva de cada iteración.
+- **Convención (aplicada a mano en la 02-05):** cada criterio empieza con una etiqueta en cursiva y entre paréntesis: *(cumplido)*, *(cumplido por decisión)*, *(incumplido aceptado)* con su motivo y su destino (otra iteración, causa externa o desviación), o *(abierto)*. Las tres primeras llevan `[x]`; las abiertas, `[ ]`.
+- **Riesgo de la convención:** un `[x]` con *(incumplido aceptado)* puede leerse como cumplido si alguien mira solo la casilla; por eso el tercer cambio obliga al auditor a leer la etiqueta.
+- **Estado:** Pendiente.
+
+### 1. `_planificacion/plantillas/iteracion.md` · «Criterios de aceptación»
+
+**Texto actual** (copiado literalmente):
+
+```text
+## Criterios de aceptación
+
+- [ ] CA-01 de la especificación (se cita, no se copia)
+- [ ] … (criterio técnico propio, verificable con una medición o un comando)
+```
+
+**Texto propuesto:**
+
+```text
+## Criterios de aceptación
+
+> Cada criterio empieza con una etiqueta en cursiva y entre paréntesis: *(cumplido)*, *(cumplido por decisión)*, *(incumplido aceptado)* (con motivo y destino) o *(abierto)*. Las tres primeras llevan `[x]`; las abiertas, `[ ]`.
+
+- [ ] *(abierto)* CA-01 de la especificación (se cita, no se copia)
+- [ ] *(abierto)* … (criterio técnico propio, verificable con una medición o un comando)
+```
+
+### 2. `_planificacion/README.md` · sección 5.4
+
+**Texto actual** (copiado literalmente):
+
+```text
+- Una casilla de criterio se marca solo si se midió.
+```
+
+**Texto propuesto:**
+
+```text
+- Una casilla de criterio se marca solo si se midió. Cada criterio lleva su etiqueta (`*(cumplido)*`, `*(cumplido por decisión)*`, `*(incumplido aceptado)*` o `*(abierto)*`): `[x]` para las tres primeras y `[ ]` para las abiertas. «Incumplido aceptado» exige motivo, destino (otra iteración, causa externa o desviación) y el OK del desarrollador.
+```
+
+### 3. `_planificacion/README.md` · sección 4.6, paso 1
+
+**Texto actual** (copiado literalmente):
+
+```text
+1. El auditor lee las fuentes de verdad (iteraciones, bitácoras, RDA, especificaciones, `AGENTS.md`, `DESIGN.md`) y **comprueba con mediciones reales**, no con lo que dicen las bitácoras, cada criterio marcado como cumplido.
+```
+
+**Texto propuesto:**
+
+```text
+1. El auditor lee las fuentes de verdad (iteraciones, bitácoras, RDA, especificaciones, `AGENTS.md`, `DESIGN.md`) y **comprueba con mediciones reales**, no con lo que dicen las bitácoras, cada criterio marcado como cumplido (`*(cumplido)*` o `*(cumplido por decisión)*`). Los `*(incumplido aceptado)*` los lista como excepciones documentadas, aunque lleven `[x]`.
 ```
