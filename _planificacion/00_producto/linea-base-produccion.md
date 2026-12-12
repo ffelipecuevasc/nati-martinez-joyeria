@@ -169,7 +169,7 @@ Medición del sitio servido desde el Worker `natalia-martinez`, con los mismos m
 
 - **Advertencia de CPU** («The tested device appears to have a slower CPU than Lighthouse expects»): apareció en 0 de 15 corridas (`runWarnings` vacío en las 15; `benchmarkIndex` entre 1 207 y 1 899).
 - **Consola** (Playwright, nivel `warning`, 390 × 844): en cada página, 1 error (`ERR_BLOCKED_BY_CLIENT` del *beacon*, el mismo de la sección 1.3) y 0 advertencias.
-- **Peso total:** con la regla de rangos de la iteración, galería, taller y clases pesan más que en §1.7 (+905, +988 y +1 045 B, +0,15 % a +0,38 %); inicio y contacto pesan menos (−37 y −126 B). La causa no está establecida.
+- **Peso total:** con la regla de rangos de la iteración, galería, taller y clases pesan más que en §1.7 (+905, +988 y +1 045 B, +0,15 % a +0,38 %); inicio y contacto pesan menos (−37 y −126 B). La causa no está establecida; el desarrollador aceptó el aumento el 2026-12-12 sin destino. Para futuras mediciones, guardar el desglose por petición (que §1.7 y esta sección no conservaron).
 - **Peticiones:** 29, 25, 24, 24 y 22 (§1.7: 30, 25, 24, 24 y 23): una menos en inicio y contacto.
 - **Datos de campo de Web Analytics:** no se usan como línea base ni como comparación (mezclan el servicio por Pages y por Workers, y tienen muy pocas muestras).
 
